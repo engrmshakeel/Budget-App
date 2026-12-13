@@ -212,9 +212,13 @@ object Screens {
 
     fun billsCard(a: MainActivity): View? {
         val bills = a.db.bills()
-        if (bills.isEmpty()) return null
         val c = a.card()
         c.addView(a.titleRow("Upcoming bills", "All ›") { a.open("bills") })
+        if (bills.isEmpty()) {
+            c.add(a.emptyNote("Add your monthly bills to get reminders before they're due."), t = 6)
+            More.presetRow(a)?.let { c.add(it, t = 8) }
+            return c
+        }
         val upcoming = bills.map { it to More.billDue(it) }.sortedBy { it.second }.take(4)
         upcoming.forEachIndexed { i, (b, due) ->
             if (i > 0) c.add(a.divider(), h = 1)

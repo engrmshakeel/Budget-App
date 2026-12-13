@@ -112,18 +112,37 @@ object More {
         val list = a.db.bills()
         val c = a.card()
         c.addView(a.titleRow("Monthly bills", "Total ${Ui.money(list.sumOf { it.d("amount") })}"))
-        if (list.isEmpty()) c.add(a.emptyNote("Add rent, electricity, gas, internet, school fees or subscriptions. You'll get a reminder before each due date."), t = 6)
+        if (list.isEmpty()) c.add(a.emptyNote("Add Electric, Gas, WiFi, rent, school fees or subscriptions. You'll get a reminder before each due date."), t = 6)
         list.forEachIndexed { i, b -> if (i > 0) c.add(a.divider(), h = 1); c.add(billRow(a, b, billDue(b))) }
+        presetRow(a)?.let { c.add(a.tv("Quick add", 12f, Ui.MUTED), t = 12); c.add(it, t = 6) }
         body.addCard(c)
         return a.pageOf(a.subHeader("Recurring bills", "+ Add") { editBill(a, null) }, body)
     }
 
-    fun editBill(a: MainActivity, b: Row?) {
+    /** Common household bills offered as one-tap presets: name, category name. */
+    val PRESETS = listOf(Triple("⚡", "Electric", "Electricity"), Triple("🔥", "Gas", "Gas"), Triple("📶", "WiFi", "WiFi / Internet"))
+
+    /** Buttons for preset bills not added yet; null when all exist. */
+    fun presetRow(a: MainActivity): View? {
+        val names = a.db.bills().map { it.s("name").lowercase() }
+        val missing = PRESETS.filter { p -> names.none { it.startsWith(p.second.lowercase()) } }
+        if (missing.isEmpty()) return null
+        val r = a.hbox()
+        missing.forEachIndexed { i, p ->
+            r.add(a.button("${p.first} ${p.second}", false) {
+                val cat = a.db.categories().firstOrNull { it.s("name") == p.third }?.s("id") ?: ""
+                editBill(a, null, p.second, cat)
+            }, w = 0, weight = 1f, l = if (i > 0) 4 else 0, r = if (i < missing.size - 1) 4 else 0)
+        }
+        return r
+    }
+
+    fun editBill(a: MainActivity, b: Row?, presetName: String = "", presetCat: String = "") {
         val db = a.db
         val cats = db.categories().map { it.s("id") to (it.s("icon") + " " + it.s("name")) }
-        val util = db.categories().firstOrNull { it.s("name") == "Utilities" }?.s("id") ?: ""
-        Form(a, if (b == null) "Add bill" else "Edit bill")
-            .text("name", "Bill name", b?.s("name") ?: "", hint = "e.g. Electricity (LESCO)")
+        val util = presetCat.ifEmpty { db.categories().firstOrNull { it.s("name") == "Electricity" }?.s("id") ?: "" }
+        Form(a, if (b == null) (if (presetName.isNotEmpty()) "Add $presetName bill" else "Add bill") else "Edit bill")
+            .text("name", "Bill name", b?.s("name") ?: presetName, hint = "e.g. Electric (LESCO)")
             .text("amount", "Usual amount (Rs)", b?.let { Ui.num(it.d("amount")) } ?: "", number = true)
             .text("day", "Due day of month (1-31)", b?.s("due_day") ?: "", number = true)
             .choice("cat", "Category", cats, b?.s("category_id") ?: util)

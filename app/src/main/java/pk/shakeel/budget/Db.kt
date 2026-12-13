@@ -16,7 +16,7 @@ class Row(val m: Map<String, Any?>) {
     fun i(k: String): Int = l(k).toInt()
 }
 
-class Db private constructor(ctx: Context) : SQLiteOpenHelper(ctx, "budget.db", null, 2) {
+class Db private constructor(ctx: Context) : SQLiteOpenHelper(ctx, "budget.db", null, 3) {
 
     companion object {
         const val PLAN_DDL = "CREATE TABLE IF NOT EXISTS plan(id INTEGER PRIMARY KEY AUTOINCREMENT, month TEXT, name TEXT, category_id INTEGER, amount REAL)"
@@ -47,8 +47,8 @@ class Db private constructor(ctx: Context) : SQLiteOpenHelper(ctx, "budget.db", 
         for (s in ddl) db.execSQL(s)
         db.execSQL(PLAN_DDL)
         val cats = listOf(
-            "Groceries" to "🛒", "Rent" to "🏠", "Utilities" to "⚡", "Fuel / Transport" to "⛽",
-            "Mobile / Internet" to "📶", "Food & Dining" to "🍽️", "Health" to "💊", "Education" to "🎓",
+            "Groceries" to "🛒", "Rent" to "🏠", "Electricity" to "⚡", "Gas" to "🔥", "WiFi / Internet" to "📶",
+            "Fuel / Transport" to "⛽", "Mobile" to "📱", "Food & Dining" to "🍽️", "Health" to "💊", "Education" to "🎓",
             "Family support" to "👪", "Shopping" to "🛍️", "Other" to "📦"
         )
         cats.forEachIndexed { i, c ->
@@ -63,6 +63,21 @@ class Db private constructor(ctx: Context) : SQLiteOpenHelper(ctx, "budget.db", 
 
     override fun onUpgrade(db: SQLiteDatabase, oldVersion: Int, newVersion: Int) {
         if (oldVersion < 2) db.execSQL(PLAN_DDL)
+        if (oldVersion < 3) {
+            // v1.2: split Utilities into Electricity, Gas and WiFi
+            db.execSQL("UPDATE category SET name='Electricity', icon='⚡' WHERE name='Utilities'")
+            db.execSQL("UPDATE category SET name='Mobile', icon='📱' WHERE name='Mobile / Internet'")
+            for ((name, icon) in listOf("Electricity" to "⚡", "Gas" to "🔥", "WiFi / Internet" to "📶")) {
+                val c = db.rawQuery("SELECT COUNT(*) FROM category WHERE name=?", arrayOf(name))
+                val exists = c.use { it.moveToFirst() && it.getInt(0) > 0 }
+                if (!exists) {
+                    val n = db.rawQuery("SELECT COUNT(*) FROM category", null).use { if (it.moveToFirst()) it.getInt(0) else 0 }
+                    val cv = ContentValues()
+                    cv.put("name", name); cv.put("icon", icon); cv.put("color", Ui.PALETTE[n % Ui.PALETTE.size]); cv.put("budget", 0.0)
+                    db.insert("category", null, cv)
+                }
+            }
+        }
     }
 
 
