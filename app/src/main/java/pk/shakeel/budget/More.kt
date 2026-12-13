@@ -313,9 +313,26 @@ object More {
 
     private fun loanMenu(a: MainActivity, l: Row) {
         android.app.AlertDialog.Builder(a).setTitle(l.s("person"))
-            .setItems(arrayOf("Record a repayment", "See repayments", "Edit loan")) { _, w ->
-                when (w) { 0 -> loanPayment(a, l, null); 1 -> loanHistory(a, l); else -> editLoan(a, l) }
+            .setItems(arrayOf("Record a repayment", "Add payment to to-do list", "See repayments", "Edit loan")) { _, w ->
+                when (w) { 0 -> loanPayment(a, l, null); 1 -> loanTodo(a, l); 2 -> loanHistory(a, l); else -> editLoan(a, l) }
             }.show()
+    }
+
+    /** Puts the next repayment of a loan on the to-do list. */
+    private fun loanTodo(a: MainActivity, l: Row) {
+        val left = l.d("total") - l.d("paid")
+        if (left <= 0.5) { toast(a, "This loan is fully paid"); return }
+        val amt = if (l.d("installment") > 0) Math.min(l.d("installment"), left) else left
+        Form(a, "Add to to-do list")
+            .text("title", "To-do", "Repay ${Ui.money(amt)} to ${l.s("person")}")
+            .date("due", "Due date", l.s("next_date").ifEmpty { LocalDate.now().toString() })
+            .show(saveLabel = "Add") { v ->
+                if (!Form.required(a, v["title"], "a title")) return@show false
+                val due = Ui.parse(v["due"] ?: "") ?: LocalDate.now()
+                a.db.insert("todo", "title" to v["title"], "due" to due.toString(), "month" to YearMonth.from(due).toString(), "done" to 0)
+                toast(a, "Added to ${YearMonth.from(due).format(Ui.MONTH)} to-do list")
+                a.refresh(); true
+            }
     }
 
     private fun loanHistory(a: MainActivity, l: Row) {
@@ -347,6 +364,7 @@ object More {
             .text("total", "Total amount borrowed (Rs)", l?.let { Ui.num(it.d("total")) } ?: "", number = true)
             .text("inst", "Monthly installment (Rs, optional)", l?.let { Ui.num(it.d("installment")) } ?: "", number = true)
             .date("next", "Next payment date (optional)", l?.s("next_date") ?: "", optional = true)
+            .check("todo", "Add the next payment to my to-do list", false)
             .text("note", "Note (optional)", l?.s("note") ?: "")
             .show(onDelete = if (l == null) null else ({
                 db.exec("DELETE FROM loan_payment WHERE loan_id=?", l.l("id")); db.delete("loan", l.l("id")); a.refresh()
@@ -356,6 +374,12 @@ object More {
                 val p = arrayOf<Pair<String, Any?>>("person" to v["person"], "relation" to v["rel"], "total" to total,
                     "installment" to (v["inst"]?.replace(",", "")?.toDoubleOrNull() ?: 0.0), "next_date" to v["next"], "note" to v["note"])
                 if (l == null) db.insert("loan", *p) else db.update("loan", l.l("id"), *p)
+                if (v["todo"] == "1") {
+                    val inst = v["inst"]?.replace(",", "")?.toDoubleOrNull() ?: 0.0
+                    val amt = if (inst > 0) Math.min(inst, total) else total
+                    val due = Ui.parse(v["next"] ?: "") ?: LocalDate.now()
+                    db.insert("todo", "title" to "Repay ${Ui.money(amt)} to ${v["person"]}", "due" to due.toString(), "month" to YearMonth.from(due).toString(), "done" to 0)
+                }
                 a.refresh(); true
             }
     }

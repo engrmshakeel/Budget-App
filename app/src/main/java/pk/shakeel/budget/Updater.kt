@@ -49,9 +49,16 @@ object Updater {
         Thread {
             try {
                 val info = fetchInfo()
+                val newer = info.code > installedCode(a)
+                val ready = newer && apkAvailable(info)
                 a.runOnUiThread {
-                    if (info.code > installedCode(a)) offer(a, info)
-                    else if (manual) toast(a, "You have the latest version (${installedName(a)})")
+                    when {
+                        ready -> offer(a, info)
+                        newer && manual -> AlertDialog.Builder(a).setTitle("Update coming soon")
+                            .setMessage("Version ${info.name} is on its way, but its file isn't on the server yet. Please try again later.")
+                            .setPositiveButton("OK", null).show()
+                        !newer && manual -> toast(a, "You have the latest version (${installedName(a)})")
+                    }
                 }
             } catch (e: Exception) {
                 if (manual) a.runOnUiThread { toast(a, "Couldn't check for updates. Are you online?") }
@@ -66,6 +73,22 @@ object Updater {
         val o = JSONObject(text)
         return Info(o.getLong("versionCode"), o.optString("versionName"), o.optString("apk", "BudgetApp.apk"),
             o.optString("sha256").lowercase(), o.optString("notes"))
+    }
+
+    /** True when the APK file is actually on the server. */
+    private fun apkAvailable(info: Info): Boolean = try {
+        val c = URL(BASE + info.apk + "?v=" + info.code).openConnection() as HttpURLConnection
+        c.requestMethod = "HEAD"; c.connectTimeout = 10000; c.readTimeout = 10000; c.useCaches = false
+        val ok = c.responseCode == 200
+        c.disconnect(); ok
+    } catch (e: Exception) { false }
+
+    private fun friendly(e: Exception): String = when (e) {
+        is java.io.FileNotFoundException -> "The update file isn't on the server yet. Please try again later."
+        is java.net.UnknownHostException -> "No internet connection. Please connect and try again."
+        is java.net.SocketTimeoutException -> "The connection timed out. Please try again."
+        is java.io.IOException -> "Download problem: " + (e.message ?: "network error") + ". Please try again."
+        else -> e.message ?: "Something went wrong. Please try again."
     }
 
     private fun offer(a: MainActivity, info: Info) {
@@ -93,6 +116,7 @@ object Updater {
                 val file = File(a.cacheDir, "update.apk")
                 val c = URL(BASE + info.apk + "?v=" + info.code).openConnection() as HttpURLConnection
                 c.connectTimeout = 15000; c.readTimeout = 30000; c.useCaches = false
+                if (c.responseCode != 200) throw Exception("The update file isn't on the server yet (error ${c.responseCode}). Please try again later.")
                 val total = c.contentLength
                 val md = MessageDigest.getInstance("SHA-256")
                 c.inputStream.use { inp ->
@@ -111,7 +135,7 @@ object Updater {
                 install(a, file)
                 a.runOnUiThread { dlg.dismiss() }
             } catch (e: Exception) {
-                a.runOnUiThread { dlg.dismiss(); AlertDialog.Builder(a).setTitle("Update failed").setMessage(e.message ?: "Download failed").setPositiveButton("OK", null).show() }
+                a.runOnUiThread { dlg.dismiss(); AlertDialog.Builder(a).setTitle("Update failed").setMessage(friendly(e)).setPositiveButton("OK", null).show() }
             }
         }.start()
     }
