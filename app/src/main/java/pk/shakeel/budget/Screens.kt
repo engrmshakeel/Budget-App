@@ -1,0 +1,547 @@
+package pk.shakeel.budget
+
+import android.graphics.Color
+import android.view.Gravity
+import android.view.View
+import android.widget.CheckBox
+import android.widget.LinearLayout
+import java.time.LocalDate
+import java.time.YearMonth
+import java.time.temporal.ChronoUnit
+
+object Screens {
+
+    // =============================== HOME ===============================
+    fun home(a: MainActivity): View {
+        val db = a.db; val ym = a.ym
+        val today = LocalDate.now()
+        val isCurrent = ym == YearMonth.now()
+        val income = db.income(ym); val spent = db.spent(ym)
+        val loanPaid = db.loanPaid(ym); val saved = db.savedIn(ym)
+        val remaining = income - spent - loanPaid - saved
+        val payday = db.nextPayday(today)
+        val daysToPay = ChronoUnit.DAYS.between(today, payday).toInt()
+        val name = db.userName
+        val hello = if (name.isEmpty()) "Salam!" else "Salam, $name"
+        val outflow = StringBuilder()
+        outflow.append("Income ${Ui.money(income)}")
+        val header = a.header(
+            hello,
+            if (isCurrent) "Payday in $daysToPay day${if (daysToPay == 1) "" else "s"} (${payday.format(Ui.DAY)})" else ym.format(Ui.MONTH),
+            "Remaining this month", Ui.money(remaining),
+            "after expenses, loan payments and savings", extraBottom = true
+        )
+        val body = a.vbox()
+
+        // summary
+        val sum = a.card()
+        val row = a.hbox()
+        fun stat(label: String, v: Double, c: Int) {
+            val b = a.vbox(); b.gravity = Gravity.CENTER_HORIZONTAL
+            b.add(a.tv(label, 11f, Ui.MUTED).also { it.gravity = Gravity.CENTER }, w = WRAP)
+            b.add(a.tv(Ui.money(v), 14.5f, c, true).also { it.gravity = Gravity.CENTER }, w = WRAP, t = 3)
+            row.add(b, w = 0, weight = 1f)
+        }
+        stat("Income", income, Ui.GREEN); stat("Spent", spent + loanPaid, Ui.RED); stat("Saved", saved, Ui.AMBER)
+        sum.add(row)
+        val frac = if (income > 0) ((spent + loanPaid + saved) / income).toFloat() else 0f
+        sum.add(a.progress(frac, if (frac > 0.9f) Ui.RED else Ui.PRIMARY, 10), t = 14)
+        val r2 = a.hbox()
+        r2.add(a.tv("${Math.round(frac * 100)}% of income used", 11f, Ui.MUTED), w = 0, weight = 1f)
+        if (isCurrent) r2.add(a.tv("Day ${today.dayOfMonth} of ${ym.lengthOfMonth()}", 11f, Ui.MUTED), w = WRAP)
+        sum.add(r2, t = 6)
+        val sp = LinearLayout.LayoutParams(MATCH, WRAP)
+        sp.setMargins(a.dp(14), -a.dp(50), a.dp(14), a.dp(12))
+        body.addView(sum, sp)
+
+        // safe per day
+        if (isCurrent) {
+            val days = Math.max(1, daysToPay)
+            val perDay = Math.max(0.0, remaining) / days
+            val c = a.card()
+            c.addView(a.listRow(a.iconBox("📅", Ui.PRIMARY, 42), Ui.money(perDay) + " / day", "Safe to spend each day until payday", null).also {
+                (((it.getChildAt(1) as LinearLayout).getChildAt(0)) as android.widget.TextView).apply { textSize = 18f; setTypeface(typeface, android.graphics.Typeface.BOLD) }
+            })
+            body.addCard(c)
+        }
+
+        body.addCard(todoCard(a, 5))
+        cardSummary(a)?.let { body.addCard(it) }
+        loansSummary(a)?.let { body.addCard(it) }
+        body.addCard(categoryCard(a, ym, "Reports ›") { a.tab = "reports"; a.render() })
+        budgetsCard(a)?.let { body.addCard(it) }
+        billsCard(a)?.let { body.addCard(it) }
+
+        // recent
+        val rc = a.card()
+        rc.addView(a.titleRow("Recent expenses", "See all ›") { a.tab = "expenses"; a.render() })
+        val recent = db.recentExpenses(4)
+        if (recent.isEmpty()) rc.add(a.emptyNote("No expenses yet. Tap + to add your first one."), t = 6)
+        recent.forEachIndexed { i, e ->
+            if (i > 0) rc.add(a.divider(), h = 1)
+            rc.add(expenseRow(a, e))
+        }
+        body.addCard(rc)
+        return a.pageOf(header, body)
+    }
+
+    fun expenseRow(a: MainActivity, e: Row): View {
+        val sub = Ui.nice(e.s("date")) + (if (e.s("note").isNotEmpty()) " · " + e.s("note") else "") +
+            (if (e.s("method") != "Cash" && e.s("method").isNotEmpty()) " · " + e.s("method") else "")
+        val r = a.listRow(a.iconBox(e.s("icon").ifEmpty { "📦" }, e.i("color").takeIf { it != 0 } ?: Ui.MUTED, 36),
+            e.s("cat").ifEmpty { "Uncategorised" }, sub, a.tv("- " + Ui.money(e.d("amount")), 13.5f, Ui.RED, true))
+        r.setOnClickListener { editExpense(a, e) }
+        return r
+    }
+
+    fun todoCard(a: MainActivity, limit: Int): View {
+        val db = a.db
+        val c = a.card()
+        c.addView(a.titleRow("To-do this month", "+ Add") { More.editTodo(a, null) })
+        val list = db.todos(a.ym)
+        if (list.isEmpty()) c.add(a.emptyNote("Nothing planned. Add reminders like bills to pay or money to return."), t = 6)
+        list.take(limit).forEachIndexed { i, t ->
+            if (i > 0) c.add(a.divider(), h = 1)
+            c.add(todoRow(a, t))
+        }
+        if (list.size > limit) c.add(a.tv("See all ${list.size} ›", 13f, Ui.PRIMARY, true).clickable { a.open("todo") }, t = 6)
+        return c
+    }
+
+    fun todoRow(a: MainActivity, t: Row): View {
+        val r = a.hbox()
+        val cb = CheckBox(a)
+        cb.isChecked = t.i("done") == 1
+        cb.setOnCheckedChangeListener { _, on -> a.db.update("todo", t.l("id"), "done" to (if (on) 1 else 0)); a.refresh() }
+        r.add(cb, w = WRAP)
+        val title = a.tv(t.s("title"), 14f, if (t.i("done") == 1) 0xFF9CA3AF.toInt() else Ui.TEXT)
+        if (t.i("done") == 1) title.paintFlags = title.paintFlags or android.graphics.Paint.STRIKE_THRU_TEXT_FLAG
+        r.add(title, w = 0, weight = 1f)
+        val due = Ui.parse(t.s("due"))
+        if (due != null) {
+            val late = t.i("done") == 0 && due.isBefore(LocalDate.now())
+            r.add(a.tv(due.format(Ui.DAY), 11.5f, if (late) Ui.RED else Ui.MUTED), w = WRAP)
+        }
+        r.setOnClickListener { More.editTodo(a, t) }
+        return r
+    }
+
+    fun cardSummary(a: MainActivity): View? {
+        val cards = a.db.cards()
+        if (cards.isEmpty()) return null
+        val c = a.card()
+        c.addView(a.titleRow("Credit card", "Details ›") { a.open("cards") })
+        for (cd in cards) c.add(More.cardVisual(a, cd), t = 10)
+        return c
+    }
+
+    fun loansSummary(a: MainActivity): View? {
+        val loans = a.db.loans().filter { it.d("total") - it.d("paid") > 0.5 }
+        if (loans.isEmpty()) return null
+        val c = a.card()
+        c.addView(a.titleRow("Loans to pay", "All ›") { a.open("loans") })
+        val total = loans.sumOf { it.d("total") - it.d("paid") }
+        val tot = a.hbox()
+        tot.background = rounded(0xFFFDECEC.toInt(), a.dpf(10f))
+        tot.setPadding(a.dp(12), a.dp(8), a.dp(12), a.dp(8))
+        tot.add(a.tv("Total you owe", 12.5f, 0xFFB83232.toInt()), w = 0, weight = 1f)
+        tot.add(a.tv(Ui.money(total), 13f, 0xFFB83232.toInt(), true), w = WRAP)
+        c.add(tot, t = 10, b = 4)
+        loans.take(4).forEachIndexed { i, l ->
+            if (i > 0) c.add(a.divider(), h = 1)
+            c.add(More.loanRow(a, l, i))
+        }
+        return c
+    }
+
+    fun categoryCard(a: MainActivity, ym: YearMonth, action: String?, onAction: (() -> Unit)?): View {
+        val rows = a.db.spentByCategory(ym).filter { it.d("spent") > 0 }
+        val total = rows.sumOf { it.d("spent") }
+        val c = a.card()
+        c.addView(a.titleRow("Spending by category", action, onAction))
+        if (rows.isEmpty()) { c.add(a.emptyNote("No spending recorded this month."), t = 6); return c }
+        val r = a.hbox()
+        val top = rows.take(5)
+        val others = rows.drop(5).sumOf { it.d("spent") }
+        val vals = top.map { it.d("spent") to it.i("color") }.toMutableList()
+        if (others > 0) vals.add(others to 0xFFCBD5E1.toInt())
+        val donut = DonutView(a, vals, "Spent", Ui.money(total))
+        r.add(donut, w = a.dp(124), h = a.dp(124), r = 14)
+        val legend = a.vbox()
+        for (x in top) {
+            val lr = a.hbox()
+            val dot = View(a); dot.background = rounded(x.i("color"), a.dpf(3f))
+            lr.add(dot, w = a.dp(9), h = a.dp(9), r = 6)
+            lr.add(a.tv(x.s("name"), 12.5f).ellipsize1(), w = 0, weight = 1f)
+            lr.add(a.tv(Ui.plain(x.d("spent")), 12.5f, Ui.TEXT, true), w = WRAP)
+            legend.add(lr, t = 3, b = 3)
+        }
+        if (others > 0) {
+            val lr = a.hbox()
+            val dot = View(a); dot.background = rounded(0xFFCBD5E1.toInt(), a.dpf(3f))
+            lr.add(dot, w = a.dp(9), h = a.dp(9), r = 6)
+            lr.add(a.tv("Others", 12.5f), w = 0, weight = 1f)
+            lr.add(a.tv(Ui.plain(others), 12.5f, Ui.TEXT, true), w = WRAP)
+            legend.add(lr, t = 3, b = 3)
+        }
+        r.add(legend, w = 0, weight = 1f)
+        c.add(r, t = 10)
+        return c
+    }
+
+    fun budgetsCard(a: MainActivity): View? {
+        val rows = a.db.spentByCategory(a.ym).filter { it.d("budget") > 0 }
+        val c = a.card()
+        c.addView(a.titleRow("Budgets", "Edit ›") { a.open("categories") })
+        if (rows.isEmpty()) { c.add(a.emptyNote("Set a monthly limit for categories like Groceries or Fuel to get warnings."), t = 6); return c }
+        for (x in rows.sortedByDescending { it.d("spent") / it.d("budget") }) {
+            val f = (x.d("spent") / x.d("budget")).toFloat()
+            val col = when { f >= 1f -> Ui.RED; f >= 0.8f -> Ui.ORANGE; else -> Ui.PRIMARY }
+            val t = a.hbox()
+            t.add(a.tv(x.s("icon") + " " + x.s("name"), 13.5f, Ui.TEXT, true), w = WRAP)
+            if (f >= 1f) t.add(a.pill("Over budget", Ui.RED, 0xFFFDECEC.toInt()), w = WRAP, l = 6)
+            else if (f >= 0.8f) t.add(a.pill("${Math.round(f * 100)}% used", Ui.AMBER, 0xFFFDF2E1.toInt()), w = WRAP, l = 6)
+            t.add(a.spacer(), w = 0, weight = 1f)
+            t.add(a.tv(Ui.plain(x.d("spent")) + " / " + Ui.plain(x.d("budget")), 12.5f, Ui.MUTED), w = WRAP)
+            c.add(t, t = 10)
+            c.add(a.progress(f, col, 7), t = 5)
+        }
+        return c
+    }
+
+    fun billsCard(a: MainActivity): View? {
+        val bills = a.db.bills()
+        if (bills.isEmpty()) return null
+        val c = a.card()
+        c.addView(a.titleRow("Upcoming bills", "All ›") { a.open("bills") })
+        val upcoming = bills.map { it to More.billDue(it) }.sortedBy { it.second }.take(4)
+        upcoming.forEachIndexed { i, (b, due) ->
+            if (i > 0) c.add(a.divider(), h = 1)
+            c.add(More.billRow(a, b, due))
+        }
+        return c
+    }
+
+    // =============================== EXPENSES ===============================
+    var expenseMode = "expenses"
+    var catFilter = 0L
+
+    fun expenses(a: MainActivity): View {
+        val db = a.db; val ym = a.ym
+        val isExp = expenseMode == "expenses"
+        val header = a.header(
+            if (isExp) "Expenses" else "Income", "",
+            if (isExp) "Spent in ${ym.format(Ui.MONTH)}" else "Income in ${ym.format(Ui.MONTH)}",
+            Ui.money(if (isExp) db.spent(ym) else db.income(ym)), null
+        )
+        val body = a.vbox()
+        // segmented control
+        val seg = a.hbox()
+        seg.background = rounded(0xFFE9ECF1.toInt(), a.dpf(12f))
+        seg.setPadding(a.dp(4), a.dp(4), a.dp(4), a.dp(4))
+        for ((k, label) in listOf("expenses" to "Expenses", "income" to "Income")) {
+            val on = expenseMode == k
+            val t = a.tv(label, 14f, if (on) Ui.PRIMARY else Ui.MUTED, true)
+            t.gravity = Gravity.CENTER
+            t.setPadding(0, a.dp(8), 0, a.dp(8))
+            if (on) t.background = rounded(Color.WHITE, a.dpf(10f))
+            t.setOnClickListener { expenseMode = k; a.render() }
+            seg.add(t, w = 0, weight = 1f)
+        }
+        body.add(seg, l = 14, t = 12, r = 14, b = 12)
+
+        if (isExp) {
+            // category chips
+            val chips = android.widget.HorizontalScrollView(a)
+            chips.isHorizontalScrollBarEnabled = false
+            val cr = a.hbox(); cr.setPadding(a.dp(14), 0, a.dp(14), 0)
+            val cats = listOf(Row(mapOf("id" to 0L, "name" to "All", "icon" to ""))) + db.categories()
+            for (cat in cats) {
+                val on = catFilter == cat.l("id")
+                val t = a.tv((cat.s("icon") + " " + cat.s("name")).trim(), 12.5f, if (on) Color.WHITE else Ui.TEXT)
+                t.background = rounded(if (on) Ui.PRIMARY else Color.WHITE, a.dpf(16f), if (on) 0 else 1, Ui.TRACK)
+                t.setPadding(a.dp(12), a.dp(6), a.dp(12), a.dp(6))
+                t.setOnClickListener { catFilter = cat.l("id"); a.render() }
+                cr.add(t, w = WRAP, r = 6)
+            }
+            chips.addView(cr)
+            body.add(chips, b = 10)
+
+            val list = db.expenses(ym).filter { catFilter == 0L || it.l("category_id") == catFilter }
+            if (list.isEmpty()) {
+                val c = a.card(); c.add(a.emptyNote("No expenses for this month yet. Tap + to add one.")); body.addCard(c)
+            }
+            for ((date, items) in list.groupBy { it.s("date") }) {
+                val c = a.card()
+                val h = a.hbox()
+                h.add(a.tv(Ui.nice(date), 13f, Ui.MUTED, true), w = 0, weight = 1f)
+                h.add(a.tv(Ui.money(items.sumOf { it.d("amount") }), 13f, Ui.MUTED), w = WRAP)
+                c.add(h)
+                items.forEachIndexed { i, e -> if (i > 0) c.add(a.divider(), h = 1); c.add(expenseRow(a, e)) }
+                body.addCard(c)
+            }
+        } else {
+            val c = a.card()
+            c.addView(a.titleRow("Monthly salary", "Edit ›") { More.editSalary(a, false) })
+            c.add(a.listRow(a.iconBox("💼", Ui.PRIMARY), Ui.money(db.salary), "Counted every month · payday on day ${db.payday}", null), t = 4)
+            body.addCard(c)
+            val c2 = a.card()
+            c2.addView(a.titleRow("Other income", "+ Add") { editIncome(a, null) })
+            val list = db.q("SELECT * FROM income WHERE date LIKE ? ORDER BY date DESC", db.mk(ym))
+            if (list.isEmpty()) c2.add(a.emptyNote("Bonus, freelance, profit or gifts go here."), t = 6)
+            list.forEachIndexed { i, x ->
+                if (i > 0) c2.add(a.divider(), h = 1)
+                val r = a.listRow(a.iconBox("💵", Ui.GREEN, 36), x.s("source"), Ui.nice(x.s("date")) + if (x.s("note").isNotEmpty()) " · " + x.s("note") else "",
+                    a.tv("+ " + Ui.money(x.d("amount")), 13.5f, Ui.GREEN, true))
+                r.setOnClickListener { editIncome(a, x) }
+                c2.add(r)
+            }
+            body.addCard(c2)
+        }
+        return a.pageOf(header, body)
+    }
+
+    fun addExpense(a: MainActivity) = if (expenseMode == "income" && a.tab == "expenses") editIncome(a, null) else editExpense(a, null)
+
+    fun editExpense(a: MainActivity, e: Row?) {
+        val db = a.db
+        val cats = db.categories().map { it.s("id") to (it.s("icon") + " " + it.s("name")) }
+        val methods = mutableListOf("Cash" to "Cash", "Bank" to "Bank / Debit card", "Wallet" to "JazzCash / Easypaisa")
+        for (cd in db.cards()) methods.add("card:" + cd.s("id") to "💳 " + cd.s("name"))
+        val curMethod = if (e != null && e.l("card_id") > 0) "card:" + e.s("card_id") else e?.s("method") ?: "Cash"
+        val defDate = if (a.ym == YearMonth.now()) LocalDate.now().toString() else a.ym.atDay(1).toString()
+        val f = Form(a, if (e == null) "Add expense" else "Edit expense")
+            .text("amount", "Amount (Rs)", e?.let { Ui.num(it.d("amount")) } ?: "", number = true)
+            .choice("cat", "Category", cats, e?.s("category_id") ?: (if (catFilter > 0) catFilter.toString() else ""))
+            .date("date", "Date", e?.s("date") ?: defDate)
+            .choice("method", "Paid with", methods, curMethod)
+            .text("note", "Note (optional)", e?.s("note") ?: "", hint = "e.g. Imtiaz Mart")
+        f.show(onDelete = if (e == null) null else ({ db.delete("expense", e.l("id")); a.refresh() })) { v ->
+            val amt = Form.amount(a, v["amount"]) ?: return@show false
+            if (amt == 0.0) { toast(a, "Amount can't be zero"); return@show false }
+            val m = v["method"] ?: "Cash"
+            val cardId = if (m.startsWith("card:")) m.removePrefix("card:").toLong() else 0L
+            val method = if (cardId > 0) "Credit card" else m
+            val pairs = arrayOf<Pair<String, Any?>>(
+                "amount" to amt, "category_id" to (v["cat"]?.toLongOrNull() ?: 0L), "date" to v["date"],
+                "note" to v["note"], "method" to method, "card_id" to cardId
+            )
+            if (e == null) db.insert("expense", *pairs) else db.update("expense", e.l("id"), *pairs)
+            if (e == null) checkBudget(a, v["cat"]?.toLongOrNull() ?: 0L, v["date"] ?: "")
+            a.refresh(); true
+        }
+    }
+
+    private fun checkBudget(a: MainActivity, catId: Long, date: String) {
+        val cat = a.db.category(catId) ?: return
+        val budget = cat.d("budget"); if (budget <= 0) return
+        val ym = Ui.parse(date)?.let { YearMonth.from(it) } ?: return
+        val spent = a.db.num("SELECT SUM(amount) FROM expense WHERE category_id=? AND date LIKE ?", catId, a.db.mk(ym))
+        val f = spent / budget
+        if (f >= 1.0) toast(a, "⚠️ ${cat.s("name")} is over budget (${Ui.money(spent)} of ${Ui.money(budget)})")
+        else if (f >= 0.8) toast(a, "${cat.s("name")}: ${Math.round(f * 100)}% of budget used")
+    }
+
+    fun editIncome(a: MainActivity, x: Row?) {
+        val db = a.db
+        Form(a, if (x == null) "Add income" else "Edit income")
+            .text("amount", "Amount (Rs)", x?.let { Ui.num(it.d("amount")) } ?: "", number = true)
+            .text("source", "Source", x?.s("source") ?: "", hint = "Bonus, freelance, profit…")
+            .date("date", "Date", x?.s("date") ?: LocalDate.now().toString())
+            .text("note", "Note (optional)", x?.s("note") ?: "")
+            .show(onDelete = if (x == null) null else ({ db.delete("income", x.l("id")); a.refresh() })) { v ->
+                val amt = Form.amount(a, v["amount"]) ?: return@show false
+                val src = v["source"].takeUnless { it.isNullOrBlank() } ?: "Other income"
+                val p = arrayOf<Pair<String, Any?>>("amount" to amt, "source" to src, "date" to v["date"], "note" to v["note"])
+                if (x == null) db.insert("income", *p) else db.update("income", x.l("id"), *p)
+                a.refresh(); true
+            }
+    }
+
+    // =============================== SAVINGS ===============================
+    fun savings(a: MainActivity): View {
+        val db = a.db; val ym = a.ym
+        val total = db.totalSavings(); val month = db.savedIn(ym); val target = db.saveTarget
+        val header = a.header("Savings", "Your money set aside", "Total savings", Ui.money(total),
+            "${if (month >= 0) "+ " else ""}${Ui.money(month)} this month" + (if (target > 0) " · target ${Ui.money(target)}" else ""), extraBottom = true)
+        val body = a.vbox()
+        val tc = a.card()
+        tc.addView(a.titleRow("This month's target", "Edit ›") { editSaveTarget(a) })
+        if (target > 0) {
+            val r = a.hbox()
+            r.add(a.tv("${Ui.money(month)} of ${Ui.plain(target)}", 14f, Ui.TEXT, true), w = 0, weight = 1f)
+            r.add(a.tv("${Math.round(month / target * 100)}%", 13f, Ui.MUTED), w = WRAP)
+            tc.add(r, t = 8)
+            tc.add(a.progress((month / target).toFloat(), Ui.PRIMARY, 8), t = 6)
+        } else tc.add(a.emptyNote("Set how much you want to save every month."), t = 6)
+        val btns = a.hbox()
+        btns.add(a.button("+ Add to savings") { savingTxn(a, null, true) }, w = 0, weight = 1f, r = 5)
+        btns.add(a.button("− Withdraw", false) { savingTxn(a, null, false) }, w = 0, weight = 1f, l = 5)
+        tc.add(btns, t = 14)
+        val sp = LinearLayout.LayoutParams(MATCH, WRAP)
+        sp.setMargins(a.dp(14), -a.dp(50), a.dp(14), a.dp(12))
+        body.addView(tc, sp)
+
+        val gc = a.card()
+        gc.addView(a.titleRow("Savings goals", "+ New goal") { editGoal(a, null) })
+        val goals = db.goals()
+        goals.forEachIndexed { i, g ->
+            if (i > 0) gc.add(a.divider(), h = 1)
+            val col = Ui.PALETTE[(i + 3) % Ui.PALETTE.size]
+            val saved = g.d("saved"); val tgt = g.d("target")
+            val r = a.hbox(); r.setPadding(0, a.dp(10), 0, a.dp(10))
+            r.add(a.iconBox(g.s("icon").ifEmpty { "🎯" }, col, 40), w = WRAP, r = 12)
+            val mid = a.vbox()
+            mid.add(a.tv(g.s("name"), 14f))
+            val d = Ui.parse(g.s("target_date"))
+            val sub = if (tgt > 0) "${Ui.money(saved)} of ${Ui.plain(tgt)}" + (if (d != null) " · by ${d.format(Ui.MONTH)}" else "") else Ui.money(saved) + " · no fixed target"
+            mid.add(a.tv(sub, 11.5f, Ui.MUTED), t = 2)
+            if (tgt > 0 && d != null && saved < tgt) {
+                val months = Math.max(1L, ChronoUnit.MONTHS.between(YearMonth.now(), YearMonth.from(d)))
+                mid.add(a.tv("Save ${Ui.money((tgt - saved) / months)}/month to reach it", 11f, Ui.PRIMARY), t = 1)
+            }
+            mid.add(a.progress(if (tgt > 0) (saved / tgt).toFloat() else 0.08f, col, 7), t = 6)
+            r.add(mid, w = 0, weight = 1f)
+            r.add(a.tv(if (tgt > 0) "${Math.round(saved / tgt * 100)}%" else "—", 13f, Ui.PRIMARY, true), w = WRAP, l = 10)
+            r.setOnClickListener { goalMenu(a, g) }
+            gc.add(r)
+        }
+        if (goals.isEmpty()) gc.add(a.emptyNote("Create goals like Emergency fund, Bike or Umrah."), t = 6)
+        body.addCard(gc)
+
+        // per-month chart (last 6 months)
+        val ch = a.card()
+        ch.addView(a.titleRow("Saved per month"))
+        val months = (5 downTo 0).map { ym.minusMonths(it.toLong()) }
+        val vals = months.map { Math.max(0.0, db.savedIn(it)) }
+        ch.add(BarsView(a, months.map { it.month.name.take(3).lowercase().replaceFirstChar { c -> c.uppercase() } }, listOf(vals), listOf(Ui.PRIMARY), true), h = a.dp(130), t = 10)
+        body.addCard(ch)
+
+        val act = a.card()
+        act.addView(a.titleRow("Recent activity"))
+        val tx = db.q("SELECT s.*, g.name AS goal FROM saving s LEFT JOIN goal g ON g.id=s.goal_id ORDER BY s.date DESC, s.id DESC LIMIT 8")
+        if (tx.isEmpty()) act.add(a.emptyNote("No savings yet."), t = 6)
+        tx.forEachIndexed { i, x ->
+            if (i > 0) act.add(a.divider(), h = 1)
+            val inc = x.d("amount") >= 0
+            val r = a.listRow(a.iconBox(if (inc) "⬆️" else "⬇️", if (inc) Ui.GREEN else Ui.RED, 36),
+                (if (inc) "Added to " else "Withdrawn from ") + x.s("goal").ifEmpty { "savings" },
+                Ui.nice(x.s("date")) + if (x.s("note").isNotEmpty()) " · " + x.s("note") else "",
+                a.tv((if (inc) "+ " else "") + Ui.money(x.d("amount")), 13.5f, if (inc) Ui.GREEN else Ui.RED, true))
+            r.setOnClickListener { savingTxn(a, x, inc) }
+            act.add(r)
+        }
+        body.addCard(act)
+        return a.pageOf(header, body)
+    }
+
+    private fun editSaveTarget(a: MainActivity) {
+        Form(a, "Monthly savings target")
+            .text("t", "Amount to save each month (Rs)", Ui.num(a.db.saveTarget), number = true)
+            .show { v -> val x = Form.amount(a, v["t"]) ?: return@show false; a.db.setSetting("save_target", x.toString()); a.refresh(); true }
+    }
+
+    private fun goalMenu(a: MainActivity, g: Row) {
+        android.app.AlertDialog.Builder(a).setTitle(g.s("name"))
+            .setItems(arrayOf("Add money", "Withdraw", "Edit goal")) { _, w ->
+                when (w) { 0 -> savingTxn(a, null, true, g.l("id")); 1 -> savingTxn(a, null, false, g.l("id")); else -> editGoal(a, g) }
+            }.show()
+    }
+
+    fun savingTxn(a: MainActivity, x: Row?, deposit: Boolean, goalId: Long = 0L) {
+        val db = a.db
+        val goals = db.goals().map { it.s("id") to (it.s("icon") + " " + it.s("name")) }
+        if (goals.isEmpty()) { toast(a, "Create a savings goal first"); editGoal(a, null); return }
+        Form(a, if (x != null) "Edit entry" else if (deposit) "Add to savings" else "Withdraw from savings")
+            .text("amount", "Amount (Rs)", x?.let { Ui.num(Math.abs(it.d("amount"))) } ?: "", number = true)
+            .choice("goal", "Goal", goals, x?.s("goal_id") ?: (if (goalId > 0) goalId.toString() else ""))
+            .date("date", "Date", x?.s("date") ?: LocalDate.now().toString())
+            .text("note", "Note (optional)", x?.s("note") ?: "")
+            .show(onDelete = if (x == null) null else ({ db.delete("saving", x.l("id")); a.refresh() })) { v ->
+                val amt = Form.amount(a, v["amount"]) ?: return@show false
+                val signed = if (deposit) amt else -amt
+                val p = arrayOf<Pair<String, Any?>>("amount" to signed, "goal_id" to (v["goal"]?.toLongOrNull() ?: 0L), "date" to v["date"], "note" to v["note"])
+                if (x == null) db.insert("saving", *p) else db.update("saving", x.l("id"), *p)
+                a.refresh(); true
+            }
+    }
+
+    fun editGoal(a: MainActivity, g: Row?) {
+        val db = a.db
+        Form(a, if (g == null) "New savings goal" else "Edit goal")
+            .text("name", "Goal name", g?.s("name") ?: "", hint = "e.g. New bike")
+            .text("icon", "Emoji icon", g?.s("icon") ?: "🎯")
+            .text("target", "Target amount (Rs, optional)", g?.let { Ui.num(it.d("target")) } ?: "", number = true)
+            .date("td", "Target date (optional)", g?.s("target_date") ?: "", optional = true)
+            .show(onDelete = if (g == null) null else ({
+                db.exec("DELETE FROM saving WHERE goal_id=?", g.l("id")); db.delete("goal", g.l("id")); a.refresh()
+            })) { v ->
+                if (!Form.required(a, v["name"], "a goal name")) return@show false
+                val tgt = v["target"]?.replace(",", "")?.toDoubleOrNull() ?: 0.0
+                val p = arrayOf<Pair<String, Any?>>("name" to v["name"], "icon" to v["icon"], "target" to tgt, "target_date" to v["td"])
+                if (g == null) db.insert("goal", *p) else db.update("goal", g.l("id"), *p)
+                a.refresh(); true
+            }
+    }
+
+    // =============================== REPORTS ===============================
+    fun reports(a: MainActivity): View {
+        val db = a.db; val ym = a.ym
+        val inc = db.income(ym); val sp = db.spent(ym); val sv = db.savedIn(ym); val lp = db.loanPaid(ym)
+        val header = a.header("Reports", "Where your money goes", "Net for ${ym.format(Ui.MONTH)}", Ui.money(inc - sp - lp - sv),
+            "Income ${Ui.money(inc)} · Spent ${Ui.money(sp)}")
+        val body = a.vbox()
+        body.add(View(a), h = a.dp(12))
+        body.addCard(categoryCard(a, ym, null, null))
+
+        // category table with % and change vs last month
+        val tc = a.card()
+        tc.addView(a.titleRow("Category details"))
+        val prev = db.spentByCategory(ym.minusMonths(1)).associate { it.l("id") to it.d("spent") }
+        val rows = db.spentByCategory(ym).filter { it.d("spent") > 0 || (prev[it.l("id")] ?: 0.0) > 0 }
+        if (rows.isEmpty()) tc.add(a.emptyNote("No data for this month."), t = 6)
+        rows.forEachIndexed { i, r ->
+            if (i > 0) tc.add(a.divider(), h = 1)
+            val p = prev[r.l("id")] ?: 0.0
+            val diff = r.d("spent") - p
+            val sub = if (sp > 0) "${Math.round(r.d("spent") / sp * 100)}% of spending" else ""
+            val ch = if (p > 0) (if (diff >= 0) "▲ " else "▼ ") + Ui.money(Math.abs(diff)) + " vs last month" else "new this month"
+            val right = a.vbox(); right.gravity = Gravity.END
+            right.add(a.tv(Ui.money(r.d("spent")), 13.5f, Ui.TEXT, true).also { it.gravity = Gravity.END }, w = WRAP)
+            right.add(a.tv(ch, 10.5f, if (diff > 0) Ui.RED else Ui.GREEN).also { it.gravity = Gravity.END }, w = WRAP)
+            tc.add(a.listRow(a.iconBox(r.s("icon"), r.i("color"), 34), r.s("name"), sub, right))
+        }
+        body.addCard(tc)
+
+        // 6-month trend
+        val trend = a.card()
+        trend.addView(a.titleRow("Last 6 months"))
+        val months = (5 downTo 0).map { ym.minusMonths(it.toLong()) }
+        val lbl = months.map { it.month.name.take(3).lowercase().replaceFirstChar { c -> c.uppercase() } }
+        trend.add(BarsView(a, lbl, listOf(months.map { db.income(it) }, months.map { db.spent(it) + db.loanPaid(it) }, months.map { Math.max(0.0, db.savedIn(it)) }),
+            listOf(Ui.PRIMARY, Ui.RED, Ui.ORANGE)), h = a.dp(150), t = 10)
+        val lg = a.hbox(); lg.gravity = Gravity.CENTER
+        for ((n, c) in listOf("Income" to Ui.PRIMARY, "Spent" to Ui.RED, "Saved" to Ui.ORANGE)) {
+            val dot = View(a); dot.background = rounded(c, a.dpf(3f))
+            lg.add(dot, w = a.dp(9), h = a.dp(9), r = 5); lg.add(a.tv(n, 12f, Ui.MUTED), w = WRAP, r = 14)
+        }
+        trend.add(lg, t = 8)
+        for (m in months.reversed()) {
+            val i = db.income(m); val s = db.spent(m) + db.loanPaid(m); val v = db.savedIn(m)
+            if (i == 0.0 && s == 0.0) continue
+            val r = a.hbox(); r.setPadding(0, a.dp(6), 0, a.dp(6))
+            r.add(a.tv(m.format(Ui.MONTH), 13f), w = 0, weight = 1f)
+            r.add(a.tv("Spent ${Ui.plain(s)}", 12f, Ui.RED), w = WRAP, r = 10)
+            r.add(a.tv("Saved ${Ui.plain(v)}", 12f, Ui.AMBER), w = WRAP)
+            trend.add(r)
+        }
+        body.addCard(trend)
+
+        val ex = a.card()
+        ex.addView(a.titleRow("Export"))
+        ex.add(a.tv("Save all your expenses as a CSV file you can open in Excel or Google Sheets.", 12.5f, Ui.MUTED), t = 6)
+        ex.add(a.button("Export expenses to Excel (CSV)") { Backup.exportCsv(a) }, t = 10)
+        body.addCard(ex)
+        return a.pageOf(header, body)
+    }
+}

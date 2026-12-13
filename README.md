@@ -1,2 +1,30 @@
-# Budget-App
-Personal Budget App
+# Budget App
+
+A simple, private, **offline** budget planner for salaried people (Android). All data stays on the phone, with no account and no internet needed. Amounts are in Pakistani Rupees (Rs).
+
+Built by **Muhammad Shakeel** · WhatsApp 03184097608
+
+## Features
+- **Home dashboard**: remaining money this month, income / spent / saved, safe-to-spend per day until payday, plus a month switcher
+- **Monthly salary** counted automatically, plus extra income (bonus, freelance, etc.)
+- **Expenses** by category, paid with cash, bank, JazzCash/Easypaisa or a credit card
+- **Category budgets** with warnings at 80% and when you go over
+- **Recurring bills** (rent, utilities, internet, fees). "Mark as paid" adds the expense automatically
+- **Credit cards**: outstanding balance, limit used, due date, minimum due and payments
+- **Loans to pay, per person**: total owed, repayments, next payment date
+- **To-do list** for the month, with unfinished items carried over
+- **Savings** tab: monthly target, goals with progress, add / withdraw, and a monthly chart
+- **Reports**: category donut, change vs last month, and a 6-month income / spent / saved trend
+- **Daily reminders** (9 AM) for bills, card payments, loan repayments and to-dos
+- **Backup & restore** (JSON file, can be saved to Google Drive) and **CSV export** for Excel
+- **App lock** with a PIN
+
+## Build
+Android Studio: open the project and run `app`. From the command line: `./gradlew assembleDebug`.
+
+GitHub Actions builds a debug APK on every push (see the *Actions* tab → *BudgetApp-debug* artifact).
+
+`tools/offline-build/build_apk.sh` builds a signed APK without the Android Gradle Plugin (it uses Ubuntu's `aapt`, `dalvik-exchange`, `zipalign` and `apksigner`). It's for machines that can't reach Google's SDK servers.
+
+## Tech
+Kotlin, Android framework views (no external libraries), SQLite. minSdk 26 (Android 8.0), targetSdk 34.

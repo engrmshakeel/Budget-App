@@ -1,0 +1,10 @@
+.gradle/
+build/
+local.properties
+.idea/
+*.iml
+tools/offline-build/libs/
+tools/offline-build/out/
+tools/offline-build/keystore/
+*.jks
+*.apk
