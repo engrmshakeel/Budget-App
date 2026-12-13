@@ -73,6 +73,7 @@ class MainActivity : Activity() {
         }
         Reminders.schedule(this)
         render()
+        Updater.autoCheck(this)
     }
 
     /** Rebuilds the current screen, keeping the scroll position. */

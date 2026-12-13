@@ -13,11 +13,23 @@ Built by **Muhammad Shakeel** · WhatsApp 03184097608
 - **Credit cards**: outstanding balance, limit used, due date, minimum due and payments
 - **Loans to pay, per person**: total owed, repayments, next payment date
 - **To-do list** for the month, with unfinished items carried over
+- **Next month expense plan**: planned items per category, income vs plan, plan vs actual, quick fill from bills / last plan / last month's spending, and turn a plan into budgets
 - **Savings** tab: monthly target, goals with progress, add / withdraw, and a monthly chart
 - **Reports**: category donut, change vs last month, and a 6-month income / spent / saved trend
 - **Daily reminders** (9 AM) for bills, card payments, loan repayments and to-dos
 - **Backup & restore** (JSON file, can be saved to Google Drive) and **CSV export** for Excel
 - **App lock** with a PIN
+- **In-app updates** from https://budget.learnfastacademy.site/ (see *Releasing an update*)
+
+## Releasing an update
+1. Bump `versionCode` and `versionName` in `app/build.gradle.kts`.
+2. Build a signed APK with the **same signing key** as before (`tools/offline-build/build_apk.sh` with `KEYSTORE=...`). Android refuses updates signed with a different key.
+3. Upload it to the site's `public_html/budget/` as `BudgetApp.apk`.
+4. Update `version.json` in the same folder:
+   ```json
+   {"versionCode": 2, "versionName": "1.1", "apk": "BudgetApp.apk", "sha256": "<sha256 of the APK>", "notes": "What's new"}
+   ```
+   The app checks this file once a day and from *More → Check for updates*. It only installs an APK whose SHA-256 matches.
 
 ## Build
 Android Studio: open the project and run `app`. From the command line: `./gradlew assembleDebug`.

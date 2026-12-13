@@ -33,16 +33,18 @@ object More {
             Triple("🔔", "Recurring bills", "bills"),
             Triple("💳", "Credit cards", "cards"),
             Triple("🤝", "Loans to pay (per person)", "loans"),
-            Triple("✅", "To-do list", "todo")
+            Triple("✅", "To-do list", "todo"),
+            Triple("🗓️", "Next month expense plan", "plan")
         ))
         group(listOf(
             Triple("🏷️", "Categories & budgets", "categories"),
             Triple("💼", "Salary & profile", "salary"),
             Triple("☁️", "Backup, restore & export", "backup"),
             Triple("🔒", "App lock (PIN)", "lock"),
+            Triple("⬆️", "Check for updates", "update"),
             Triple("ℹ️", "About Budget App", "about")
         ))
-        body.add(a.tv("Budget App v1.0 · $CREDIT", 12f, Ui.MUTED).also { it.gravity = Gravity.CENTER }, t = 6)
+        body.add(a.tv("Budget App v${Updater.installedName(a)} · $CREDIT", 12f, Ui.MUTED).also { it.gravity = Gravity.CENTER }, t = 6)
         return a.pageOf(header, body)
     }
 
@@ -54,6 +56,8 @@ object More {
         "categories" -> categories(a)
         "backup" -> Backup.page(a)
         "about" -> about(a)
+        "plan" -> Plan.page(a)
+        "update" -> { a.stack.removeAt(a.stack.size - 1); Updater.check(a, manual = true); menu(a) }
         "salary" -> { a.stack.removeAt(a.stack.size - 1); editSalary(a, false); menu(a) }
         "lock" -> { a.stack.removeAt(a.stack.size - 1); Security.setup(a); menu(a) }
         else -> menu(a)
@@ -464,7 +468,7 @@ object More {
         icon.setImageDrawable(a.packageManager.getApplicationIcon(a.packageName))
         c.add(icon, w = a.dp(84), h = a.dp(84), t = 8)
         c.add(a.tv("Budget App", 22f, Ui.TEXT, true).also { it.gravity = Gravity.CENTER }, w = WRAP, t = 8)
-        c.add(a.tv("Version 1.0", 13f, Ui.MUTED), w = WRAP, t = 2)
+        c.add(a.tv("Version " + Updater.installedName(a), 13f, Ui.MUTED), w = WRAP, t = 2)
         c.add(a.tv("A simple, private budget planner for salaried people. All your data stays on this phone. No account, no internet needed.", 13.5f, Ui.TEXT).also { it.gravity = Gravity.CENTER }, t = 14)
         body.addCard(c)
         val cr = a.card()
@@ -477,6 +481,7 @@ object More {
         }
         cr.add(wa)
         body.addCard(cr)
+        body.add(a.button("Check for updates", false) { Updater.check(a, manual = true) }, l = 14, r = 14)
         return a.pageOf(a.subHeader("About"), body)
     }
 }

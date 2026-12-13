@@ -70,6 +70,7 @@ object Screens {
         loansSummary(a)?.let { body.addCard(it) }
         body.addCard(categoryCard(a, ym, "Reports ›") { a.tab = "reports"; a.render() })
         budgetsCard(a)?.let { body.addCard(it) }
+        body.addCard(Plan.homeCard(a))
         billsCard(a)?.let { body.addCard(it) }
 
         // recent

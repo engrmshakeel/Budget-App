@@ -16,15 +16,16 @@ class Row(val m: Map<String, Any?>) {
     fun i(k: String): Int = l(k).toInt()
 }
 
-class Db private constructor(ctx: Context) : SQLiteOpenHelper(ctx, "budget.db", null, 1) {
+class Db private constructor(ctx: Context) : SQLiteOpenHelper(ctx, "budget.db", null, 2) {
 
     companion object {
+        const val PLAN_DDL = "CREATE TABLE IF NOT EXISTS plan(id INTEGER PRIMARY KEY AUTOINCREMENT, month TEXT, name TEXT, category_id INTEGER, amount REAL)"
         @Volatile private var inst: Db? = null
         fun get(ctx: Context): Db = inst ?: synchronized(this) { inst ?: Db(ctx.applicationContext).also { inst = it } }
 
         val TABLES = listOf(
             "settings", "category", "expense", "income", "bill", "card", "card_payment",
-            "loan", "loan_payment", "todo", "goal", "saving"
+            "loan", "loan_payment", "todo", "goal", "saving", "plan"
         )
     }
 
@@ -44,6 +45,7 @@ class Db private constructor(ctx: Context) : SQLiteOpenHelper(ctx, "budget.db", 
             "CREATE TABLE saving(id INTEGER PRIMARY KEY AUTOINCREMENT, goal_id INTEGER, amount REAL, date TEXT, note TEXT)"
         )
         for (s in ddl) db.execSQL(s)
+        db.execSQL(PLAN_DDL)
         val cats = listOf(
             "Groceries" to "🛒", "Rent" to "🏠", "Utilities" to "⚡", "Fuel / Transport" to "⛽",
             "Mobile / Internet" to "📶", "Food & Dining" to "🍽️", "Health" to "💊", "Education" to "🎓",
@@ -59,7 +61,10 @@ class Db private constructor(ctx: Context) : SQLiteOpenHelper(ctx, "budget.db", 
         db.insert("goal", null, g)
     }
 
-    override fun onUpgrade(db: SQLiteDatabase, oldVersion: Int, newVersion: Int) {}
+    override fun onUpgrade(db: SQLiteDatabase, oldVersion: Int, newVersion: Int) {
+        if (oldVersion < 2) db.execSQL(PLAN_DDL)
+    }
+
 
     // ---------- generic helpers ----------
     private fun read(c: Cursor): List<Row> {
