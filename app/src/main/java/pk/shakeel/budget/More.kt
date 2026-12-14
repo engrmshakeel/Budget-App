@@ -35,7 +35,7 @@ object More {
             Triple("🤝", "Loans to pay (per person)", "loans"),
             Triple("✅", "To-do list", "todo"),
             Triple("🗓️", "Next month expense plan", "plan"),
-            Triple("💻", "Freelance work & PDF reports", "work")
+            Triple("💻", "Company work & PDF reports", "work")
         ))
         group(listOf(
             Triple("🏷️", "Categories & budgets", "categories"),
