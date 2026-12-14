@@ -16,7 +16,7 @@ class Row(val m: Map<String, Any?>) {
     fun i(k: String): Int = l(k).toInt()
 }
 
-class Db private constructor(ctx: Context) : SQLiteOpenHelper(ctx, "budget.db", null, 3) {
+class Db private constructor(ctx: Context) : SQLiteOpenHelper(ctx, "budget.db", null, 4) {
 
     companion object {
         const val PLAN_DDL = "CREATE TABLE IF NOT EXISTS plan(id INTEGER PRIMARY KEY AUTOINCREMENT, month TEXT, name TEXT, category_id INTEGER, amount REAL)"
@@ -25,7 +25,7 @@ class Db private constructor(ctx: Context) : SQLiteOpenHelper(ctx, "budget.db", 
 
         val TABLES = listOf(
             "settings", "category", "expense", "income", "bill", "card", "card_payment",
-            "loan", "loan_payment", "todo", "goal", "saving", "plan"
+            "loan", "loan_payment", "todo", "goal", "saving", "plan", "client", "work", "client_payment"
         )
     }
 
@@ -46,6 +46,7 @@ class Db private constructor(ctx: Context) : SQLiteOpenHelper(ctx, "budget.db", 
         )
         for (s in ddl) db.execSQL(s)
         db.execSQL(PLAN_DDL)
+        db.execSQL(Freelance.DDL_CLIENT); db.execSQL(Freelance.DDL_WORK); db.execSQL(Freelance.DDL_PAY)
         val cats = listOf(
             "Groceries" to "🛒", "Rent" to "🏠", "Electricity" to "⚡", "Gas" to "🔥", "WiFi / Internet" to "📶",
             "Fuel / Transport" to "⛽", "Mobile" to "📱", "Food & Dining" to "🍽️", "Health" to "💊", "Education" to "🎓",
@@ -63,6 +64,7 @@ class Db private constructor(ctx: Context) : SQLiteOpenHelper(ctx, "budget.db", 
 
     override fun onUpgrade(db: SQLiteDatabase, oldVersion: Int, newVersion: Int) {
         if (oldVersion < 2) db.execSQL(PLAN_DDL)
+        if (oldVersion < 4) { db.execSQL(Freelance.DDL_CLIENT); db.execSQL(Freelance.DDL_WORK); db.execSQL(Freelance.DDL_PAY) }
         if (oldVersion < 3) {
             // v1.2: split Utilities into Electricity, Gas and WiFi
             db.execSQL("UPDATE category SET name='Electricity', icon='⚡' WHERE name='Utilities'")
@@ -145,7 +147,8 @@ class Db private constructor(ctx: Context) : SQLiteOpenHelper(ctx, "budget.db", 
     fun category(id: Long) = q("SELECT * FROM category WHERE id=?", id).firstOrNull()
 
     fun extraIncome(ym: YearMonth) = num("SELECT SUM(amount) FROM income WHERE date LIKE ?", mk(ym))
-    fun income(ym: YearMonth) = salary + extraIncome(ym)
+    fun freelanceIncome(ym: YearMonth) = num("SELECT SUM(amount) FROM client_payment WHERE date LIKE ?", mk(ym))
+    fun income(ym: YearMonth) = salary + extraIncome(ym) + freelanceIncome(ym)
     fun spent(ym: YearMonth) = num("SELECT SUM(amount) FROM expense WHERE date LIKE ?", mk(ym))
     fun loanPaid(ym: YearMonth) = num("SELECT SUM(amount) FROM loan_payment WHERE date LIKE ?", mk(ym))
     fun savedIn(ym: YearMonth) = num("SELECT SUM(amount) FROM saving WHERE date LIKE ?", mk(ym))

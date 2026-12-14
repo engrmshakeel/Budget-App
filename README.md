@@ -19,6 +19,8 @@ Built by **Muhammad Shakeel** · WhatsApp 03184097608
 - **Daily reminders** (9 AM) for bills, card payments, loan repayments and to-dos
 - **Backup & restore** (JSON file, can be saved to Google Drive) and **CSV export** for Excel
 - **App lock** with a PIN
+- **Freelance work**: clients (name, website, price), work log through the month, advances and payments with amount due per client, and freelance income counted in monthly income
+- **PDF work reports**: pick from–to dates and one client or all, then send on WhatsApp in one tap
 - **In-app updates** from https://budget.learnfastacademy.site/ (see *Releasing an update*)
 
 ## Releasing an update

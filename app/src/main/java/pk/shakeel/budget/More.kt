@@ -34,7 +34,8 @@ object More {
             Triple("💳", "Credit cards", "cards"),
             Triple("🤝", "Loans to pay (per person)", "loans"),
             Triple("✅", "To-do list", "todo"),
-            Triple("🗓️", "Next month expense plan", "plan")
+            Triple("🗓️", "Next month expense plan", "plan"),
+            Triple("💻", "Freelance work & PDF reports", "work")
         ))
         group(listOf(
             Triple("🏷️", "Categories & budgets", "categories"),
@@ -57,10 +58,11 @@ object More {
         "backup" -> Backup.page(a)
         "about" -> about(a)
         "plan" -> Plan.page(a)
+        "work" -> Freelance.page(a)
         "update" -> { a.stack.removeAt(a.stack.size - 1); Updater.check(a, manual = true); menu(a) }
         "salary" -> { a.stack.removeAt(a.stack.size - 1); editSalary(a, false); menu(a) }
         "lock" -> { a.stack.removeAt(a.stack.size - 1); Security.setup(a); menu(a) }
-        else -> menu(a)
+        else -> if (key.startsWith("client:")) Freelance.clientPage(a, key.removePrefix("client:").toLongOrNull() ?: 0L) else menu(a)
     }
 
     // ---------------- Bills ----------------

@@ -65,6 +65,7 @@ object Screens {
             body.addCard(c)
         }
 
+        Freelance.homeCard(a)?.let { body.addCard(it) }
         body.addCard(todoCard(a, 5))
         cardSummary(a)?.let { body.addCard(it) }
         loansSummary(a)?.let { body.addCard(it) }
@@ -290,6 +291,11 @@ object Screens {
             c.addView(a.titleRow("Monthly salary", "Edit ›") { More.editSalary(a, false) })
             c.add(a.listRow(a.iconBox("💼", Ui.PRIMARY), Ui.money(db.salary), "Counted every month · payday on day ${db.payday}", null), t = 4)
             body.addCard(c)
+            val fl = db.freelanceIncome(ym)
+            val fc = a.card()
+            fc.addView(a.titleRow("Freelance payments", "Open ›") { a.open("work") })
+            fc.add(a.listRow(a.iconBox("💻", Ui.PRIMARY), Ui.money(fl), "Received from clients in ${ym.format(Ui.MONTH)}", null), t = 4)
+            body.addCard(fc)
             val c2 = a.card()
             c2.addView(a.titleRow("Other income", "+ Add") { editIncome(a, null) })
             val list = db.q("SELECT * FROM income WHERE date LIKE ? ORDER BY date DESC", db.mk(ym))
