@@ -74,6 +74,7 @@ class MainActivity : Activity() {
         Reminders.schedule(this)
         render()
         Updater.autoCheck(this)
+        if (db.setting("setup_done").isNotEmpty()) Changelog.maybeShow(this) else db.setSetting("seen_version", Updater.installedName(this))
     }
 
     /** Rebuilds the current screen, keeping the scroll position. */

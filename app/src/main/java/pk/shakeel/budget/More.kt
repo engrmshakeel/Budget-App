@@ -276,15 +276,25 @@ object More {
 
     private fun cardPayment(a: MainActivity, cd: Row, p: Row?) {
         val db = a.db
-        Form(a, if (p == null) "Pay ${cd.s("name")}" else "Edit payment")
+        val f = Form(a, if (p == null) "Pay ${cd.s("name")}" else "Edit payment")
             .text("amount", "Amount paid (Rs)", p?.let { Ui.num(it.d("amount")) } ?: Ui.num(Math.max(0.0, Math.round(db.cardOutstanding(cd.l("id"))).toDouble())), number = true)
             .date("date", "Date", p?.s("date") ?: LocalDate.now().toString())
             .text("note", "Note (optional)", p?.s("note") ?: "")
-            .note("Card purchases were already counted as expenses, so this payment doesn't reduce your monthly balance again.")
-            .show(onDelete = if (p == null) null else ({ db.delete("card_payment", p.l("id")); a.refresh() })) { v ->
+        val linked = p?.l("expense_id") ?: 0L
+        if (p == null) f.check("asExpense", "Add as an expense (Credit card bill)", true)
+            .note("Tip: if you already added your card purchases as expenses, untick this so they aren't counted twice.")
+        f.show(onDelete = if (p == null) null else ({ db.delete("card_payment", p.l("id")); if (linked > 0) db.delete("expense", linked); a.refresh() })) { v ->
                 val amt = Form.amount(a, v["amount"]) ?: return@show false
                 val x = arrayOf<Pair<String, Any?>>("card_id" to cd.l("id"), "amount" to amt, "date" to v["date"], "note" to v["note"])
-                if (p == null) db.insert("card_payment", *x) else db.update("card_payment", p.l("id"), *x)
+                if (p == null) {
+                    var expId = 0L
+                    if (v["asExpense"] == "1") expId = db.insert("expense", "amount" to amt, "category_id" to CardBill.categoryId(db), "date" to v["date"],
+                        "note" to cd.s("name") + " bill", "method" to "Bank", "card_id" to 0L)
+                    db.insert("card_payment", *x, "expense_id" to expId)
+                } else {
+                    db.update("card_payment", p.l("id"), *x)
+                    if (linked > 0) db.update("expense", linked, "amount" to amt, "date" to v["date"])
+                }
                 a.refresh(); true
             }
     }
@@ -526,6 +536,7 @@ object More {
         }
         cr.add(wa)
         body.addCard(cr)
+        body.add(a.button("What's new", false) { Changelog.showAll(a) }, l = 14, r = 14, b = 8)
         body.add(a.button("Check for updates", false) { Updater.check(a, manual = true) }, l = 14, r = 14)
         return a.pageOf(a.subHeader("About"), body)
     }

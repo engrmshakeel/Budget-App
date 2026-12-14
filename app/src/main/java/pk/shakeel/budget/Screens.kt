@@ -327,7 +327,7 @@ object Screens {
             .date("date", "Date", e?.s("date") ?: defDate)
             .choice("method", "Paid with", methods, curMethod)
             .text("note", "Note (optional)", e?.s("note") ?: "", hint = "e.g. Imtiaz Mart")
-        f.show(onDelete = if (e == null) null else ({ db.delete("expense", e.l("id")); a.refresh() })) { v ->
+        f.show(onDelete = if (e == null) null else ({ db.delete("expense", e.l("id")); CardBill.onExpenseDeleted(db, e.l("id")); a.refresh() })) { v ->
             val amt = Form.amount(a, v["amount"]) ?: return@show false
             if (amt == 0.0) { toast(a, "Amount can't be zero"); return@show false }
             val m = v["method"] ?: "Cash"
@@ -337,9 +337,10 @@ object Screens {
                 "amount" to amt, "category_id" to (v["cat"]?.toLongOrNull() ?: 0L), "date" to v["date"],
                 "note" to v["note"], "method" to method, "card_id" to cardId
             )
-            if (e == null) db.insert("expense", *pairs) else db.update("expense", e.l("id"), *pairs)
+            val id = if (e == null) db.insert("expense", *pairs) else { db.update("expense", e.l("id"), *pairs); e.l("id") }
             if (e == null) checkBudget(a, v["cat"]?.toLongOrNull() ?: 0L, v["date"] ?: "")
-            a.refresh(); true
+            CardBill.afterExpenseSaved(a, id, v["cat"]?.toLongOrNull() ?: 0L, amt, v["date"] ?: "") { a.refresh() }
+            true
         }
     }
 

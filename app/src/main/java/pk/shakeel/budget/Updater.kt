@@ -94,7 +94,7 @@ object Updater {
     private fun offer(a: MainActivity, info: Info) {
         if (a.isFinishing) return
         AlertDialog.Builder(a).setTitle("Update available: v${info.name}")
-            .setMessage((if (info.notes.isNotEmpty()) info.notes + "\n\n" else "") + "Your data stays safe. It's a good idea to make a backup first (More → Backup).")
+            .setMessage((if (info.notes.isNotEmpty()) "What's new:\n" + info.notes + "\n\n" else "") + "Your data stays safe. It's a good idea to make a backup first (More → Backup).")
             .setPositiveButton("Update now") { _, _ -> download(a, info) }
             .setNegativeButton("Later", null).show()
     }
