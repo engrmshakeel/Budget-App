@@ -1,0 +1,140 @@
+package pk.shakeel.budget
+
+import android.app.AlertDialog
+import android.database.sqlite.SQLiteDatabase
+
+/**
+ * Credit card bill as an expense. An expense in the "Credit card bill" category is linked to a
+ * payment on a card (card_payment.expense_id), so the card's outstanding balance goes down too.
+ */
+object CardBill {
+    const val CATEGORY = "Credit card bill"
+    const val SPENDING = "Credit card spending"
+
+    /** v1.10: a card's outstanding balance becomes an expense on that card, so it shows in Expenses. */
+    fun migrateV9(db: SQLiteDatabase) {
+        try { db.execSQL("ALTER TABLE card ADD COLUMN opening_expense_id INTEGER DEFAULT 0") } catch (e: Exception) { }
+        ensureCategory(db, SPENDING, "🛍️")
+        val catId = db.rawQuery("SELECT id FROM category WHERE name=?", arrayOf(SPENDING)).use { if (it.moveToFirst()) it.getLong(0) else 0L }
+        val today = java.time.LocalDate.now().toString()
+        val rows = db.rawQuery("SELECT id, name, opening FROM card WHERE opening > 0", null).use { c ->
+            val l = mutableListOf<Triple<Long, String, Double>>()
+            while (c.moveToNext()) l.add(Triple(c.getLong(0), c.getString(1) ?: "Card", c.getDouble(2)))
+            l
+        }
+        for ((id, name, amt) in rows) {
+            val cv = android.content.ContentValues()
+            cv.put("amount", amt); cv.put("category_id", catId); cv.put("date", today)
+            cv.put("note", "$name balance"); cv.put("method", "Credit card"); cv.put("card_id", id)
+            val expId = db.insert("expense", null, cv)
+            db.execSQL("UPDATE card SET opening=0, opening_expense_id=? WHERE id=?", arrayOf<Any>(expId, id))
+        }
+    }
+
+    /** Saves the balance typed on the card form as an expense on that card (added, changed or removed). */
+    fun saveBalance(db: Db, cardId: Long, name: String, amount: Double) {
+        val linkedId = db.q("SELECT opening_expense_id FROM card WHERE id=?", cardId).firstOrNull()?.l("opening_expense_id") ?: 0L
+        val linked = if (linkedId > 0) db.q("SELECT * FROM expense WHERE id=?", linkedId).firstOrNull() else null
+        when {
+            amount <= 0.0 -> { if (linked != null) db.delete("expense", linkedId); db.exec("UPDATE card SET opening=0, opening_expense_id=0 WHERE id=?", cardId) }
+            linked != null -> db.update("expense", linkedId, "amount" to amount, "card_id" to cardId)
+            else -> {
+                val catId = db.q("SELECT id FROM category WHERE name=?", SPENDING).firstOrNull()?.l("id") ?: 0L
+                val id = db.insert("expense", "amount" to amount, "category_id" to catId, "date" to java.time.LocalDate.now().toString(),
+                    "note" to "$name balance", "method" to "Credit card", "card_id" to cardId)
+                db.exec("UPDATE card SET opening=0, opening_expense_id=? WHERE id=?", id, cardId)
+            }
+        }
+    }
+
+    /** The balance shown on the card form: its linked expense, or an old opening amount. */
+    fun balanceOf(db: Db, cd: Row): Double {
+        val id = cd.l("opening_expense_id")
+        val e = if (id > 0) db.q("SELECT amount FROM expense WHERE id=?", id).firstOrNull() else null
+        return e?.d("amount") ?: cd.d("opening")
+    }
+
+    fun migrateV8(db: SQLiteDatabase) {
+        try { db.execSQL("ALTER TABLE card_payment ADD COLUMN expense_id INTEGER DEFAULT 0") } catch (e: Exception) { }
+        ensureCategory(db)
+    }
+
+    fun ensureCategory(db: SQLiteDatabase, name: String = CATEGORY, icon: String = "💳") {
+        val exists = db.rawQuery("SELECT COUNT(*) FROM category WHERE name=?", arrayOf(name)).use { it.moveToFirst() && it.getInt(0) > 0 }
+        if (!exists) {
+            val n = db.rawQuery("SELECT COUNT(*) FROM category", null).use { if (it.moveToFirst()) it.getInt(0) else 0 }
+            val cv = android.content.ContentValues()
+            cv.put("name", name); cv.put("icon", icon); cv.put("color", Ui.PALETTE[n % Ui.PALETTE.size]); cv.put("budget", 0.0)
+            db.insert("category", null, cv)
+        }
+    }
+
+    fun spendingId(db: Db): Long = db.q("SELECT id FROM category WHERE name=?", SPENDING).firstOrNull()?.l("id") ?: 0L
+
+    fun categoryId(db: Db): Long = db.q("SELECT id FROM category WHERE name=?", CATEGORY).firstOrNull()?.l("id") ?: 0L
+
+    /** Called after an expense is saved: keep its linked card payment in step. */
+    fun afterExpenseSaved(a: MainActivity, expenseId: Long, catId: Long, amount: Double, date: String, done: () -> Unit) {
+        val db = a.db
+        val linked = db.q("SELECT * FROM card_payment WHERE expense_id=?", expenseId).firstOrNull()
+        if (catId != categoryId(db)) {
+            if (linked != null) db.delete("card_payment", linked.l("id"))
+            done(); return
+        }
+        if (linked != null) { db.update("card_payment", linked.l("id"), "amount" to amount, "date" to date); done(); return }
+        val cards = db.cards()
+        when {
+            cards.isEmpty() -> done()
+            cards.size == 1 -> { pay(db, cards[0].l("id"), expenseId, amount, date); toast(a, "${cards[0].s("name")} balance reduced"); done() }
+            else -> AlertDialog.Builder(a).setTitle("Which card did you pay?")
+                .setItems(cards.map { it.s("name") }.toTypedArray()) { _, i -> pay(db, cards[i].l("id"), expenseId, amount, date); toast(a, "${cards[i].s("name")} balance reduced"); done() }
+                .setNegativeButton("None") { _, _ -> done() }.setOnCancelListener { done() }.show()
+        }
+    }
+
+    private fun pay(db: Db, cardId: Long, expenseId: Long, amount: Double, date: String) {
+        db.insert("card_payment", "card_id" to cardId, "amount" to amount, "date" to date, "note" to "Credit card bill", "expense_id" to expenseId)
+    }
+
+    fun onExpenseDeleted(db: Db, expenseId: Long) { db.exec("DELETE FROM card_payment WHERE expense_id=?", expenseId) }
+}
+
+/** What's new, per version; shown once after an update and from About. */
+object Changelog {
+    val NOTES = linkedMapOf(
+        "1.10" to listOf("Credit card spending now goes to Expenses automatically, including your card's current balance.",
+            "New \"+ Add spending\" button on each credit card.",
+            "Paying the card bill no longer counts as an expense by default, so nothing is counted twice."),
+        "1.9" to listOf("Credit card bill: record paying your card bill as an expense. The card's balance goes down automatically.",
+            "What's new: see what changed after every update (also in About)."),
+        "1.8" to listOf("Project description is now a dropdown, with Other for your own text.", "PDF reports include your name and WhatsApp."),
+        "1.7" to listOf("Projects are simply Paid or Not Paid."),
+        "1.6" to listOf("Projects have a description."),
+        "1.5" to listOf("Companies and website projects with totals and PDF reports."),
+        "1.4" to listOf("Freelance work and PDF reports on WhatsApp."),
+        "1.3" to listOf("Add loan payments to your to-do list."),
+        "1.2" to listOf("Separate Electric, Gas and WiFi bills."),
+        "1.1" to listOf("Next month expense plan and in-app updates.")
+    )
+
+    fun text(version: String): String = (NOTES[version] ?: emptyList()).joinToString("\n\n") { "• $it" }
+
+    fun show(a: MainActivity, version: String) {
+        val t = text(version); if (t.isEmpty()) return
+        AlertDialog.Builder(a).setTitle("What's new in v$version").setMessage(t).setPositiveButton("OK", null).show()
+    }
+
+    fun showAll(a: MainActivity) {
+        val all = NOTES.entries.joinToString("\n\n") { (v, l) -> "v$v\n" + l.joinToString("\n") { "• $it" } }
+        AlertDialog.Builder(a).setTitle("What's new").setMessage(all).setPositiveButton("OK", null).show()
+    }
+
+    /** Once per new version, after the app has been set up. */
+    fun maybeShow(a: MainActivity) {
+        val cur = Updater.installedName(a)
+        val seen = a.db.setting("seen_version")
+        if (seen == cur) return
+        a.db.setSetting("seen_version", cur)
+        if (seen.isNotEmpty() || a.db.setting("setup_done").isNotEmpty()) show(a, cur)
+    }
+}
