@@ -28,7 +28,7 @@ import java.time.format.DateTimeFormatter
  */
 object Freelance {
     const val DDL_CLIENT = "CREATE TABLE IF NOT EXISTS client(id INTEGER PRIMARY KEY AUTOINCREMENT, name TEXT, website TEXT, price REAL DEFAULT 0)"
-    const val DDL_WORK = "CREATE TABLE IF NOT EXISTS work(id INTEGER PRIMARY KEY AUTOINCREMENT, client_id INTEGER, date TEXT, title TEXT, amount REAL, status TEXT DEFAULT 'Not Paid', paid_date TEXT DEFAULT '')"
+    const val DDL_WORK = "CREATE TABLE IF NOT EXISTS work(id INTEGER PRIMARY KEY AUTOINCREMENT, client_id INTEGER, date TEXT, title TEXT, amount REAL, status TEXT DEFAULT 'Not Paid', paid_date TEXT DEFAULT '', description TEXT DEFAULT '')"
     const val DDL_PAY = "CREATE TABLE IF NOT EXISTS client_payment(id INTEGER PRIMARY KEY AUTOINCREMENT, client_id INTEGER, date TEXT, amount REAL, kind TEXT, note TEXT)"
 
     const val NOT_PAID = "Not Paid"; const val PAID = "Paid"; const val SETTLED = "Settled"
@@ -55,6 +55,11 @@ object Freelance {
                 }
             }
         }
+    }
+
+    /** v1.6: project description. */
+    fun migrateV6(db: SQLiteDatabase) {
+        try { db.execSQL("ALTER TABLE work ADD COLUMN description TEXT DEFAULT ''") } catch (e: Exception) { }
     }
 
     fun statusColor(s: String) = when (s) { PAID -> Ui.GREEN; SETTLED -> 0xFF4F7CFF.toInt(); else -> Ui.RED }
@@ -185,7 +190,7 @@ object Freelance {
 
     private fun projectRow(a: MainActivity, w: Row, showCompany: Boolean): View {
         val status = w.s("status").ifEmpty { NOT_PAID }
-        val sub = Ui.nice(w.s("date")) + if (showCompany) " · " + w.s("company") else ""
+        val sub = (if (w.s("description").isNotEmpty()) w.s("description") + "\n" else "") + Ui.nice(w.s("date")) + if (showCompany) " · " + w.s("company") else ""
         val right = a.vbox(); right.gravity = Gravity.END
         right.add(a.tv(Ui.money(w.d("amount")), 13.5f, Ui.TEXT, true).also { it.gravity = Gravity.END }, w = WRAP)
         right.add(a.pill(status, statusColor(status), statusBg(status)), w = WRAP, t = 3)
@@ -235,6 +240,7 @@ object Freelance {
         Form(a, if (w == null) "Add project" else "Edit project")
             .choice("company", "Company", opts, cid)
             .text("title", "Website / project", w?.s("title") ?: "", hint = "e.g. abcstore.com")
+            .text("desc", "Description", w?.s("description") ?: "", hint = "e.g. Home page redesign, SEO fixes")
             .text("amount", "Amount (Rs)", w?.let { Ui.num(it.d("amount")) } ?: "", number = true)
             .date("date", "Date", w?.s("date") ?: defDate)
             .choice("status", "Status", STATUSES.map { it to it }, oldStatus)
@@ -244,7 +250,7 @@ object Freelance {
                 val st = v["status"] ?: NOT_PAID
                 val paidDate = if (st != PAID) "" else if (oldStatus == PAID && !w?.s("paid_date").isNullOrEmpty()) w!!.s("paid_date") else LocalDate.now().toString()
                 val p = arrayOf<Pair<String, Any?>>("client_id" to (v["company"]?.toLongOrNull() ?: 0L), "date" to v["date"],
-                    "title" to v["title"], "amount" to amt, "status" to st, "paid_date" to paidDate)
+                    "title" to v["title"], "description" to (v["desc"] ?: ""), "amount" to amt, "status" to st, "paid_date" to paidDate)
                 if (w == null) db.insert("work", *p) else db.update("work", w.l("id"), *p)
                 a.refresh(); true
             }
@@ -355,13 +361,15 @@ object Freelance {
         newPage(true)
         if (work.isEmpty()) { text("No projects in this period.", M, 11f, muted); y += 18 }
         for (w in work) {
-            ensure(20f)
+            val desc = w.s("description")
+            ensure(if (desc.isNotEmpty()) 34f else 20f)
             val st = w.s("status").ifEmpty { NOT_PAID }
             text(Ui.parse(w.s("date"))?.format(sdf) ?: w.s("date"), colDate, 10.5f)
             if (co == null) text(w.s("company"), colCo, 10.5f, maxW = colProj - colCo - 8)
             text(w.s("title").ifEmpty { "Website project" }, colProj, 10.5f, maxW = colStatus - colProj - 8)
             text(st, colStatus, 10.5f, statusColor(st), true)
             text(Ui.plain(w.d("amount")), colAmt, 10.5f, right = true)
+            if (desc.isNotEmpty()) { y += 13; text(desc, colProj, 9.5f, muted, maxW = colStatus - colProj - 8) }
             y += 8; hline(0xFFF1F2F5.toInt()); y += 14
         }
         // totals at the end
