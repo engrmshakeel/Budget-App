@@ -75,6 +75,30 @@ class Form(private val a: Activity, private val title: String) {
         return this
     }
 
+    /** Dropdown of [options] plus "Other" as the last item, which shows a text field. */
+    fun choiceOther(key: String, label: String, options: List<String>, value: String): Form {
+        label(label)
+        val all = options + "Other"
+        val sp = Spinner(a)
+        sp.adapter = ArrayAdapter(a, android.R.layout.simple_spinner_dropdown_item, all)
+        val e = EditText(a)
+        e.hint = "Type the description"; e.textSize = 16f
+        e.inputType = InputType.TYPE_CLASS_TEXT or InputType.TYPE_TEXT_FLAG_CAP_SENTENCES
+        val idx = options.indexOf(value)
+        if (idx >= 0) sp.setSelection(idx)
+        else if (value.isNotEmpty()) { sp.setSelection(all.size - 1); e.setText(value) }
+        e.visibility = if (sp.selectedItemPosition == all.size - 1) android.view.View.VISIBLE else android.view.View.GONE
+        sp.onItemSelectedListener = object : android.widget.AdapterView.OnItemSelectedListener {
+            override fun onItemSelected(p: android.widget.AdapterView<*>?, v: android.view.View?, pos: Int, id: Long) {
+                e.visibility = if (pos == all.size - 1) android.view.View.VISIBLE else android.view.View.GONE
+            }
+            override fun onNothingSelected(p: android.widget.AdapterView<*>?) {}
+        }
+        root.add(sp); root.add(e)
+        getters[key] = { if (sp.selectedItemPosition == all.size - 1) e.text.toString().trim() else all[sp.selectedItemPosition] }
+        return this
+    }
+
     fun check(key: String, label: String, value: Boolean): Form {
         val c = CheckBox(a); c.text = label; c.isChecked = value
         root.add(c, t = 8)

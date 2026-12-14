@@ -33,6 +33,7 @@ object Freelance {
 
     const val NOT_PAID = "Not Paid"; const val PAID = "Paid"
     val STATUSES = listOf(NOT_PAID, PAID)
+    val DESCRIPTIONS = listOf("New website", "Website redesign", "Website migration", "Website fix", "Website maintenance")
 
     /** v1.4 → v1.5: add status columns; mark projects Paid oldest-first while old payments cover them. */
     fun migrateV5(db: SQLiteDatabase) {
@@ -244,7 +245,7 @@ object Freelance {
         Form(a, if (w == null) "Add project" else "Edit project")
             .choice("company", "Company", opts, cid)
             .text("title", "Website / project", w?.s("title") ?: "", hint = "e.g. abcstore.com")
-            .text("desc", "Description", w?.s("description") ?: "", hint = "e.g. Home page redesign, SEO fixes")
+            .choiceOther("desc", "Description", DESCRIPTIONS, w?.s("description") ?: "")
             .text("amount", "Amount (Rs)", w?.let { Ui.num(it.d("amount")) } ?: "", number = true)
             .date("date", "Date", w?.s("date") ?: defDate)
             .choice("status", "Status", STATUSES.map { it to it }, oldStatus)
@@ -345,8 +346,13 @@ object Freelance {
             text("Status", colStatus, 10f, muted, true); text("Amount (Rs)", colAmt, 10f, muted, true, right = true)
             y += 8; hline(); y += 16
         }
+        fun footer() {
+            y = H - 28f
+            text("Generated on ${LocalDate.now().format(df)}", M, 9f, muted)
+            text("Muhammad Shakeel · WhatsApp ${More.WHATSAPP}", colAmt, 9f, muted, right = true)
+        }
         fun newPage(first: Boolean) {
-            if (pageNo > 0) doc.finishPage(page)
+            if (pageNo > 0) { footer(); doc.finishPage(page) }
             pageNo++
             page = doc.startPage(PdfDocument.PageInfo.Builder(W, H, pageNo).create()); c = page.canvas
             y = M
@@ -383,7 +389,7 @@ object Freelance {
         y += 16; text("Total (${tot.count} project${if (tot.count == 1) "" else "s"})", M + 12, 12f, dark, true); text("Rs " + Ui.plain(tot.all), colAmt - 12, 12.5f, dark, true, right = true)
         y += 22; text("Paid", M + 12, 11.5f); text("Rs " + Ui.plain(tot.paid), colAmt - 12, 11.5f, statusColor(PAID), true, right = true)
         y += 22; text("Not Paid", M + 12, 11.5f); text("Rs " + Ui.plain(tot.unpaid), colAmt - 12, 11.5f, statusColor(NOT_PAID), true, right = true)
-        y = H - 28f; text("Generated on ${LocalDate.now().format(df)}", M, 9f, muted)
+        footer()
         doc.finishPage(page)
 
         val dir = File(a.cacheDir, "reports"); dir.mkdirs()

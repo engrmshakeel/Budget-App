@@ -45,7 +45,7 @@ object More {
             Triple("⬆️", "Check for updates", "update"),
             Triple("ℹ️", "About Budget App", "about")
         ))
-        body.add(a.tv("Budget App v${Updater.installedName(a)}\n$CREDIT · WhatsApp $WHATSAPP", 12f, Ui.MUTED).also { it.gravity = Gravity.CENTER }, t = 6)
+        body.add(a.tv("Budget App v${Updater.installedName(a)}", 12f, Ui.MUTED).also { it.gravity = Gravity.CENTER }, t = 6)
         return a.pageOf(header, body)
     }
 
