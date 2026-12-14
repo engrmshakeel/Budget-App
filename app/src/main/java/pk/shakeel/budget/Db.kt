@@ -16,7 +16,7 @@ class Row(val m: Map<String, Any?>) {
     fun i(k: String): Int = l(k).toInt()
 }
 
-class Db private constructor(ctx: Context) : SQLiteOpenHelper(ctx, "budget.db", null, 8) {
+class Db private constructor(ctx: Context) : SQLiteOpenHelper(ctx, "budget.db", null, 9) {
 
     companion object {
         const val PLAN_DDL = "CREATE TABLE IF NOT EXISTS plan(id INTEGER PRIMARY KEY AUTOINCREMENT, month TEXT, name TEXT, category_id INTEGER, amount REAL)"
@@ -36,7 +36,7 @@ class Db private constructor(ctx: Context) : SQLiteOpenHelper(ctx, "budget.db", 
             "CREATE TABLE expense(id INTEGER PRIMARY KEY AUTOINCREMENT, amount REAL, category_id INTEGER, date TEXT, note TEXT, method TEXT DEFAULT 'Cash', card_id INTEGER DEFAULT 0)",
             "CREATE TABLE income(id INTEGER PRIMARY KEY AUTOINCREMENT, amount REAL, source TEXT, date TEXT, note TEXT)",
             "CREATE TABLE bill(id INTEGER PRIMARY KEY AUTOINCREMENT, name TEXT, amount REAL, due_day INTEGER, category_id INTEGER, last_paid TEXT DEFAULT '')",
-            "CREATE TABLE card(id INTEGER PRIMARY KEY AUTOINCREMENT, name TEXT, last4 TEXT, card_limit REAL, due_day INTEGER, min_pct REAL DEFAULT 5, opening REAL DEFAULT 0)",
+            "CREATE TABLE card(id INTEGER PRIMARY KEY AUTOINCREMENT, name TEXT, last4 TEXT, card_limit REAL, due_day INTEGER, min_pct REAL DEFAULT 5, opening REAL DEFAULT 0, opening_expense_id INTEGER DEFAULT 0)",
             "CREATE TABLE card_payment(id INTEGER PRIMARY KEY AUTOINCREMENT, card_id INTEGER, amount REAL, date TEXT, note TEXT, expense_id INTEGER DEFAULT 0)",
             "CREATE TABLE loan(id INTEGER PRIMARY KEY AUTOINCREMENT, person TEXT, relation TEXT, total REAL, next_date TEXT, installment REAL DEFAULT 0, note TEXT)",
             "CREATE TABLE loan_payment(id INTEGER PRIMARY KEY AUTOINCREMENT, loan_id INTEGER, amount REAL, date TEXT, note TEXT)",
@@ -47,6 +47,7 @@ class Db private constructor(ctx: Context) : SQLiteOpenHelper(ctx, "budget.db", 
         for (s in ddl) db.execSQL(s)
         db.execSQL(PLAN_DDL)
         CardBill.ensureCategory(db)
+        CardBill.ensureCategory(db, CardBill.SPENDING, "🛍️")
         db.execSQL(Freelance.DDL_CLIENT); db.execSQL(Freelance.DDL_WORK); db.execSQL(Freelance.DDL_PAY)
         val cats = listOf(
             "Groceries" to "🛒", "Rent" to "🏠", "Electricity" to "⚡", "Gas" to "🔥", "WiFi / Internet" to "📶",
@@ -70,6 +71,7 @@ class Db private constructor(ctx: Context) : SQLiteOpenHelper(ctx, "budget.db", 
         if (oldVersion < 6) Freelance.migrateV6(db)
         if (oldVersion < 7) Freelance.migrateV7(db)
         if (oldVersion < 8) CardBill.migrateV8(db)
+        if (oldVersion < 9) CardBill.migrateV9(db)
         if (oldVersion < 3) {
             // v1.2: split Utilities into Electricity, Gas and WiFi
             db.execSQL("UPDATE category SET name='Electricity', icon='⚡' WHERE name='Utilities'")

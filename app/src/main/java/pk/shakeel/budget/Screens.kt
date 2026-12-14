@@ -314,16 +314,17 @@ object Screens {
 
     fun addExpense(a: MainActivity) = if (expenseMode == "income" && a.tab == "expenses") editIncome(a, null) else editExpense(a, null)
 
-    fun editExpense(a: MainActivity, e: Row?) {
+    fun editExpense(a: MainActivity, e: Row?, presetCard: Long = 0L) {
         val db = a.db
         val cats = db.categories().map { it.s("id") to (it.s("icon") + " " + it.s("name")) }
         val methods = mutableListOf("Cash" to "Cash", "Bank" to "Bank / Debit card", "Wallet" to "JazzCash / Easypaisa")
         for (cd in db.cards()) methods.add("card:" + cd.s("id") to "💳 " + cd.s("name"))
-        val curMethod = if (e != null && e.l("card_id") > 0) "card:" + e.s("card_id") else e?.s("method") ?: "Cash"
+        val curMethod = if (e != null && e.l("card_id") > 0) "card:" + e.s("card_id") else if (e == null && presetCard > 0) "card:$presetCard" else e?.s("method") ?: "Cash"
         val defDate = if (a.ym == YearMonth.now()) LocalDate.now().toString() else a.ym.atDay(1).toString()
         val f = Form(a, if (e == null) "Add expense" else "Edit expense")
             .text("amount", "Amount (Rs)", e?.let { Ui.num(it.d("amount")) } ?: "", number = true)
-            .choice("cat", "Category", cats, e?.s("category_id") ?: (if (catFilter > 0) catFilter.toString() else ""))
+            .choice("cat", "Category", cats, e?.s("category_id") ?: (if (catFilter > 0) catFilter.toString()
+                else if (presetCard > 0) CardBill.spendingId(db).let { if (it > 0) it.toString() else "" } else ""))
             .date("date", "Date", e?.s("date") ?: defDate)
             .choice("method", "Paid with", methods, curMethod)
             .text("note", "Note (optional)", e?.s("note") ?: "", hint = "e.g. Imtiaz Mart")

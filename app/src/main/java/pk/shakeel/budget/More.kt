@@ -221,7 +221,7 @@ object More {
         val list = db.cards()
         if (list.isEmpty()) {
             val c = a.card()
-            c.add(a.emptyNote("Add your credit card to track its outstanding balance, limit and payment due date. Purchases you make with it are added when you pick the card under \"Paid with\"."))
+            c.add(a.emptyNote("Add your credit card to track its outstanding balance, limit and payment due date. Spending on the card, and its current balance, also goes to Expenses."))
             c.add(a.button("+ Add credit card") { editCard(a, null) }, t = 10)
             body.addCard(c)
         }
@@ -230,11 +230,12 @@ object More {
             c.add(cardVisual(a, cd))
             val pay = db.q("SELECT * FROM card_payment WHERE card_id=? ORDER BY date DESC, id DESC LIMIT 5", cd.l("id"))
             val charges = db.q("SELECT e.*, c.name AS cat, c.icon AS icon, c.color AS color FROM expense e LEFT JOIN category c ON c.id=e.category_id WHERE e.card_id=? ORDER BY e.date DESC, e.id DESC LIMIT 5", cd.l("id"))
-            c.add(a.titleRow("Recent purchases", "+ Payment") { cardPayment(a, cd, null) }, t = 14)
-            if (charges.isEmpty()) c.add(a.emptyNote("No purchases on this card yet."))
+            c.add(a.titleRow("Recent spending", "+ Add spending") { Screens.editExpense(a, null, cd.l("id")) }, t = 14)
+            if (charges.isEmpty()) c.add(a.emptyNote("No spending on this card yet. Everything you add here also goes to Expenses."))
             for (e in charges) c.add(Screens.expenseRow(a, e))
-            if (pay.isNotEmpty()) {
-                c.add(a.titleRow("Payments made"), t = 10)
+            c.add(a.titleRow("Payments made", "+ Pay bill") { cardPayment(a, cd, null) }, t = 10)
+            if (pay.isEmpty()) c.add(a.emptyNote("No bill payments yet."))
+            run {
                 for (p in pay) {
                     val r = a.listRow(a.iconBox("✅", Ui.GREEN, 34), "Payment", Ui.nice(p.s("date")) + if (p.s("note").isNotEmpty()) " · " + p.s("note") else "",
                         a.tv("+ " + Ui.money(p.d("amount")), 13.5f, Ui.GREEN, true))
@@ -255,7 +256,8 @@ object More {
             .text("limit", "Credit limit (Rs)", cd?.let { Ui.num(it.d("card_limit")) } ?: "", number = true)
             .text("due", "Payment due day of month", cd?.s("due_day") ?: "", number = true)
             .text("min", "Minimum payment %", cd?.let { Ui.num(it.d("min_pct")) } ?: "5", number = true)
-            .text("opening", "Current outstanding before using this app (Rs)", cd?.let { Ui.num(it.d("opening")) } ?: "0", number = true)
+            .text("opening", "Current outstanding balance (Rs)", cd?.let { Ui.num(CardBill.balanceOf(db, it)) } ?: "0", number = true)
+            .note("This balance is added to Expenses as Credit card spending.")
             .show(onDelete = if (cd == null) null else ({
                 db.exec("DELETE FROM card_payment WHERE card_id=?", cd.l("id"))
                 db.exec("UPDATE expense SET card_id=0, method='Cash' WHERE card_id=?", cd.l("id"))
@@ -267,9 +269,11 @@ object More {
                 val p = arrayOf<Pair<String, Any?>>(
                     "name" to v["name"], "last4" to (v["last4"] ?: "").takeLast(4),
                     "card_limit" to (v["limit"]?.replace(",", "")?.toDoubleOrNull() ?: 0.0), "due_day" to day,
-                    "min_pct" to (v["min"]?.toDoubleOrNull() ?: 5.0), "opening" to (v["opening"]?.replace(",", "")?.toDoubleOrNull() ?: 0.0)
+                    "min_pct" to (v["min"]?.toDoubleOrNull() ?: 5.0)
                 )
-                if (cd == null) db.insert("card", *p) else db.update("card", cd.l("id"), *p)
+                val bal = v["opening"]?.replace(",", "")?.toDoubleOrNull() ?: 0.0
+                val id = if (cd == null) db.insert("card", *p) else { db.update("card", cd.l("id"), *p); cd.l("id") }
+                CardBill.saveBalance(db, id, v["name"] ?: "Card", bal)
                 a.refresh(); true
             }
     }
@@ -281,8 +285,8 @@ object More {
             .date("date", "Date", p?.s("date") ?: LocalDate.now().toString())
             .text("note", "Note (optional)", p?.s("note") ?: "")
         val linked = p?.l("expense_id") ?: 0L
-        if (p == null) f.check("asExpense", "Add as an expense (Credit card bill)", true)
-            .note("Tip: if you already added your card purchases as expenses, untick this so they aren't counted twice.")
+        if (p == null) f.check("asExpense", "Also count this payment as an expense", false)
+            .note("Your card spending is already in Expenses, so leave this off to avoid counting it twice.")
         f.show(onDelete = if (p == null) null else ({ db.delete("card_payment", p.l("id")); if (linked > 0) db.delete("expense", linked); a.refresh() })) { v ->
                 val amt = Form.amount(a, v["amount"]) ?: return@show false
                 val x = arrayOf<Pair<String, Any?>>("card_id" to cd.l("id"), "amount" to amt, "date" to v["date"], "note" to v["note"])

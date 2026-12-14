@@ -9,21 +9,67 @@ import android.database.sqlite.SQLiteDatabase
  */
 object CardBill {
     const val CATEGORY = "Credit card bill"
+    const val SPENDING = "Credit card spending"
+
+    /** v1.10: a card's outstanding balance becomes an expense on that card, so it shows in Expenses. */
+    fun migrateV9(db: SQLiteDatabase) {
+        try { db.execSQL("ALTER TABLE card ADD COLUMN opening_expense_id INTEGER DEFAULT 0") } catch (e: Exception) { }
+        ensureCategory(db, SPENDING, "🛍️")
+        val catId = db.rawQuery("SELECT id FROM category WHERE name=?", arrayOf(SPENDING)).use { if (it.moveToFirst()) it.getLong(0) else 0L }
+        val today = java.time.LocalDate.now().toString()
+        val rows = db.rawQuery("SELECT id, name, opening FROM card WHERE opening > 0", null).use { c ->
+            val l = mutableListOf<Triple<Long, String, Double>>()
+            while (c.moveToNext()) l.add(Triple(c.getLong(0), c.getString(1) ?: "Card", c.getDouble(2)))
+            l
+        }
+        for ((id, name, amt) in rows) {
+            val cv = android.content.ContentValues()
+            cv.put("amount", amt); cv.put("category_id", catId); cv.put("date", today)
+            cv.put("note", "$name balance"); cv.put("method", "Credit card"); cv.put("card_id", id)
+            val expId = db.insert("expense", null, cv)
+            db.execSQL("UPDATE card SET opening=0, opening_expense_id=? WHERE id=?", arrayOf<Any>(expId, id))
+        }
+    }
+
+    /** Saves the balance typed on the card form as an expense on that card (added, changed or removed). */
+    fun saveBalance(db: Db, cardId: Long, name: String, amount: Double) {
+        val linkedId = db.q("SELECT opening_expense_id FROM card WHERE id=?", cardId).firstOrNull()?.l("opening_expense_id") ?: 0L
+        val linked = if (linkedId > 0) db.q("SELECT * FROM expense WHERE id=?", linkedId).firstOrNull() else null
+        when {
+            amount <= 0.0 -> { if (linked != null) db.delete("expense", linkedId); db.exec("UPDATE card SET opening=0, opening_expense_id=0 WHERE id=?", cardId) }
+            linked != null -> db.update("expense", linkedId, "amount" to amount, "card_id" to cardId)
+            else -> {
+                val catId = db.q("SELECT id FROM category WHERE name=?", SPENDING).firstOrNull()?.l("id") ?: 0L
+                val id = db.insert("expense", "amount" to amount, "category_id" to catId, "date" to java.time.LocalDate.now().toString(),
+                    "note" to "$name balance", "method" to "Credit card", "card_id" to cardId)
+                db.exec("UPDATE card SET opening=0, opening_expense_id=? WHERE id=?", id, cardId)
+            }
+        }
+    }
+
+    /** The balance shown on the card form: its linked expense, or an old opening amount. */
+    fun balanceOf(db: Db, cd: Row): Double {
+        val id = cd.l("opening_expense_id")
+        val e = if (id > 0) db.q("SELECT amount FROM expense WHERE id=?", id).firstOrNull() else null
+        return e?.d("amount") ?: cd.d("opening")
+    }
 
     fun migrateV8(db: SQLiteDatabase) {
         try { db.execSQL("ALTER TABLE card_payment ADD COLUMN expense_id INTEGER DEFAULT 0") } catch (e: Exception) { }
         ensureCategory(db)
     }
 
-    fun ensureCategory(db: SQLiteDatabase) {
-        val exists = db.rawQuery("SELECT COUNT(*) FROM category WHERE name=?", arrayOf(CATEGORY)).use { it.moveToFirst() && it.getInt(0) > 0 }
+    fun ensureCategory(db: SQLiteDatabase, name: String = CATEGORY, icon: String = "💳") {
+        val exists = db.rawQuery("SELECT COUNT(*) FROM category WHERE name=?", arrayOf(name)).use { it.moveToFirst() && it.getInt(0) > 0 }
         if (!exists) {
             val n = db.rawQuery("SELECT COUNT(*) FROM category", null).use { if (it.moveToFirst()) it.getInt(0) else 0 }
             val cv = android.content.ContentValues()
-            cv.put("name", CATEGORY); cv.put("icon", "💳"); cv.put("color", Ui.PALETTE[n % Ui.PALETTE.size]); cv.put("budget", 0.0)
+            cv.put("name", name); cv.put("icon", icon); cv.put("color", Ui.PALETTE[n % Ui.PALETTE.size]); cv.put("budget", 0.0)
             db.insert("category", null, cv)
         }
     }
+
+    fun spendingId(db: Db): Long = db.q("SELECT id FROM category WHERE name=?", SPENDING).firstOrNull()?.l("id") ?: 0L
 
     fun categoryId(db: Db): Long = db.q("SELECT id FROM category WHERE name=?", CATEGORY).firstOrNull()?.l("id") ?: 0L
 
@@ -56,6 +102,9 @@ object CardBill {
 /** What's new, per version; shown once after an update and from About. */
 object Changelog {
     val NOTES = linkedMapOf(
+        "1.10" to listOf("Credit card spending now goes to Expenses automatically, including your card's current balance.",
+            "New \"+ Add spending\" button on each credit card.",
+            "Paying the card bill no longer counts as an expense by default, so nothing is counted twice."),
         "1.9" to listOf("Credit card bill: record paying your card bill as an expense. The card's balance goes down automatically.",
             "What's new: see what changed after every update (also in About)."),
         "1.8" to listOf("Project description is now a dropdown, with Other for your own text.", "PDF reports include your name and WhatsApp."),
