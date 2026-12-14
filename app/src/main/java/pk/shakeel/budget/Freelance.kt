@@ -23,7 +23,7 @@ import java.time.format.DateTimeFormatter
 
 /**
  * Company work: companies you build websites for, projects under each company with an amount
- * and a status (Not Paid, Paid, Settled), totals, and PDF reports.
+ * and a status (Not Paid, Paid), totals, and PDF reports.
  * Tables keep their v1.4 names: client = company, work = project.
  */
 object Freelance {
@@ -31,8 +31,8 @@ object Freelance {
     const val DDL_WORK = "CREATE TABLE IF NOT EXISTS work(id INTEGER PRIMARY KEY AUTOINCREMENT, client_id INTEGER, date TEXT, title TEXT, amount REAL, status TEXT DEFAULT 'Not Paid', paid_date TEXT DEFAULT '', description TEXT DEFAULT '')"
     const val DDL_PAY = "CREATE TABLE IF NOT EXISTS client_payment(id INTEGER PRIMARY KEY AUTOINCREMENT, client_id INTEGER, date TEXT, amount REAL, kind TEXT, note TEXT)"
 
-    const val NOT_PAID = "Not Paid"; const val PAID = "Paid"; const val SETTLED = "Settled"
-    val STATUSES = listOf(NOT_PAID, PAID, SETTLED)
+    const val NOT_PAID = "Not Paid"; const val PAID = "Paid"
+    val STATUSES = listOf(NOT_PAID, PAID)
 
     /** v1.4 → v1.5: add status columns; mark projects Paid oldest-first while old payments cover them. */
     fun migrateV5(db: SQLiteDatabase) {
@@ -62,8 +62,13 @@ object Freelance {
         try { db.execSQL("ALTER TABLE work ADD COLUMN description TEXT DEFAULT ''") } catch (e: Exception) { }
     }
 
-    fun statusColor(s: String) = when (s) { PAID -> Ui.GREEN; SETTLED -> 0xFF4F7CFF.toInt(); else -> Ui.RED }
-    fun statusBg(s: String) = when (s) { PAID -> 0xFFE7F5F0.toInt(); SETTLED -> 0xFFEEF3FF.toInt(); else -> 0xFFFDECEC.toInt() }
+    /** v1.7: Settled removed; Settled projects become Paid. */
+    fun migrateV7(db: SQLiteDatabase) {
+        db.execSQL("UPDATE work SET status='Paid', paid_date=CASE WHEN IFNULL(paid_date,'')='' THEN date ELSE paid_date END WHERE status='Settled'")
+    }
+
+    fun statusColor(s: String) = when (s) { PAID -> Ui.GREEN; else -> Ui.RED }
+    fun statusBg(s: String) = when (s) { PAID -> 0xFFE7F5F0.toInt(); else -> 0xFFFDECEC.toInt() }
 
     // ---------- data ----------
     fun companies(db: Db) = db.q(
@@ -82,7 +87,6 @@ object Freelance {
         val all = rows.sumOf { it.d("amount") }
         val paid = rows.filter { it.s("status") == PAID }.sumOf { it.d("amount") }
         val unpaid = rows.filter { it.s("status").ifEmpty { NOT_PAID } == NOT_PAID }.sumOf { it.d("amount") }
-        val settled = rows.filter { it.s("status") == SETTLED }.sumOf { it.d("amount") }
         val count = rows.size
     }
 
@@ -97,7 +101,7 @@ object Freelance {
             box.add(r)
         }
         line("Total (${t.count} project${if (t.count == 1) "" else "s"})", t.all, Ui.TEXT, true)
-        line("Paid", t.paid, statusColor(PAID)); line("Not Paid", t.unpaid, statusColor(NOT_PAID)); line("Settled", t.settled, statusColor(SETTLED))
+        line("Paid", t.paid, statusColor(PAID)); line("Not Paid", t.unpaid, statusColor(NOT_PAID))
         return box
     }
 
@@ -375,11 +379,10 @@ object Freelance {
         // totals at the end
         ensure(120f)
         y += 12
-        p.color = 0xFFF6F7FB.toInt(); c.drawRect(M, y - 4, W - M, y + 96, p)
+        p.color = 0xFFF6F7FB.toInt(); c.drawRect(M, y - 4, W - M, y + 74, p)
         y += 16; text("Total (${tot.count} project${if (tot.count == 1) "" else "s"})", M + 12, 12f, dark, true); text("Rs " + Ui.plain(tot.all), colAmt - 12, 12.5f, dark, true, right = true)
         y += 22; text("Paid", M + 12, 11.5f); text("Rs " + Ui.plain(tot.paid), colAmt - 12, 11.5f, statusColor(PAID), true, right = true)
         y += 22; text("Not Paid", M + 12, 11.5f); text("Rs " + Ui.plain(tot.unpaid), colAmt - 12, 11.5f, statusColor(NOT_PAID), true, right = true)
-        y += 22; text("Settled", M + 12, 11.5f); text("Rs " + Ui.plain(tot.settled), colAmt - 12, 11.5f, statusColor(SETTLED), true, right = true)
         y = H - 28f; text("Generated on ${LocalDate.now().format(df)}", M, 9f, muted)
         doc.finishPage(page)
 

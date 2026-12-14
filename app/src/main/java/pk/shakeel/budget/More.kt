@@ -12,7 +12,7 @@ import java.time.YearMonth
 import java.time.temporal.ChronoUnit
 
 object More {
-    const val CREDIT = "Built by Muhammad Shakeel"
+    const val CREDIT = "App design by Muhammad Shakeel"
     const val WHATSAPP = "03184097608"
 
     fun menu(a: MainActivity): View {
@@ -45,7 +45,7 @@ object More {
             Triple("⬆️", "Check for updates", "update"),
             Triple("ℹ️", "About Budget App", "about")
         ))
-        body.add(a.tv("Budget App v${Updater.installedName(a)} · $CREDIT", 12f, Ui.MUTED).also { it.gravity = Gravity.CENTER }, t = 6)
+        body.add(a.tv("Budget App v${Updater.installedName(a)}\n$CREDIT · WhatsApp $WHATSAPP", 12f, Ui.MUTED).also { it.gravity = Gravity.CENTER }, t = 6)
         return a.pageOf(header, body)
     }
 
@@ -518,7 +518,7 @@ object More {
         body.addCard(c)
         val cr = a.card()
         cr.addView(a.titleRow("Credits"))
-        cr.add(a.listRow(a.iconBox("👨‍💻", Ui.PRIMARY, 40), CREDIT, "Developer", null), t = 4)
+        cr.add(a.listRow(a.iconBox("👨‍💻", Ui.PRIMARY, 40), CREDIT, "WhatsApp $WHATSAPP", null), t = 4)
         val wa = a.listRow(a.iconBox("💬", 0xFF25D366.toInt(), 40), "WhatsApp $WHATSAPP", "Tap to chat on WhatsApp", a.tv("›", 20f, Ui.MUTED))
         wa.setOnClickListener {
             try { a.startActivity(Intent(Intent.ACTION_VIEW, Uri.parse("https://wa.me/92" + WHATSAPP.removePrefix("0")))) }

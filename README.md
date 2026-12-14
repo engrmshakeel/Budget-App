@@ -2,7 +2,7 @@
 
 A simple, private, **offline** budget planner for salaried people (Android). All data stays on the phone, with no account and no internet needed. Amounts are in Pakistani Rupees (Rs).
 
-Built by **Muhammad Shakeel** · WhatsApp 03184097608
+App design by **Muhammad Shakeel** · WhatsApp 03184097608
 
 ## Features
 - **Home dashboard**: remaining money this month, income / spent / saved, safe-to-spend per day until payday, plus a month switcher
@@ -19,7 +19,7 @@ Built by **Muhammad Shakeel** · WhatsApp 03184097608
 - **Daily reminders** (9 AM) for bills, card payments, loan repayments and to-dos
 - **Backup & restore** (JSON file, can be saved to Google Drive) and **CSV export** for Excel
 - **App lock** with a PIN
-- **Company work**: companies you build websites for, projects under each with an amount and a status (Not Paid / Paid / Settled), totals at the end of every list; Paid projects count as income
+- **Company work**: companies you build websites for, projects under each with an amount and a status (Not Paid / Paid), totals at the end of every list; Paid projects count as income
 - **PDF reports**: pick from–to dates and one company or all, with status and totals, then send on WhatsApp in one tap
 - **In-app updates** from https://budget.learnfastacademy.site/ (see *Releasing an update*)
 

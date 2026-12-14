@@ -16,7 +16,7 @@ class Row(val m: Map<String, Any?>) {
     fun i(k: String): Int = l(k).toInt()
 }
 
-class Db private constructor(ctx: Context) : SQLiteOpenHelper(ctx, "budget.db", null, 6) {
+class Db private constructor(ctx: Context) : SQLiteOpenHelper(ctx, "budget.db", null, 7) {
 
     companion object {
         const val PLAN_DDL = "CREATE TABLE IF NOT EXISTS plan(id INTEGER PRIMARY KEY AUTOINCREMENT, month TEXT, name TEXT, category_id INTEGER, amount REAL)"
@@ -67,6 +67,7 @@ class Db private constructor(ctx: Context) : SQLiteOpenHelper(ctx, "budget.db", 
         if (oldVersion < 4) { db.execSQL(Freelance.DDL_CLIENT); db.execSQL(Freelance.DDL_WORK); db.execSQL(Freelance.DDL_PAY) }
         if (oldVersion < 5) Freelance.migrateV5(db)
         if (oldVersion < 6) Freelance.migrateV6(db)
+        if (oldVersion < 7) Freelance.migrateV7(db)
         if (oldVersion < 3) {
             // v1.2: split Utilities into Electricity, Gas and WiFi
             db.execSQL("UPDATE category SET name='Electricity', icon='⚡' WHERE name='Utilities'")
