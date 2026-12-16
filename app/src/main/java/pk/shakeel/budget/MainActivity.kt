@@ -41,6 +41,7 @@ class MainActivity : Activity() {
         val root = FrameLayout(this)
         root.setBackgroundColor(Ui.BG)
         val col = vbox()
+        col.setBackgroundColor(Ui.BG)
         content = FrameLayout(this)
         col.add(content, h = 0, weight = 1f)
         nav = hbox()
@@ -67,14 +68,32 @@ class MainActivity : Activity() {
         fp.setMargins(0, 0, dp(20), dp(80))
         root.addView(fab, fp)
         setContentView(root)
+        if (Build.VERSION.SDK_INT >= 35) edgeToEdge(root, fp)
 
         if (Build.VERSION.SDK_INT >= 33 && checkSelfPermission("android.permission.POST_NOTIFICATIONS") != android.content.pm.PackageManager.PERMISSION_GRANTED) {
             requestPermissions(arrayOf("android.permission.POST_NOTIFICATIONS"), 7)
         }
         Reminders.schedule(this)
         render()
-        Updater.autoCheck(this)
+        if (!Store.PLAY) Updater.autoCheck(this)
         if (db.setting("setup_done").isNotEmpty()) Changelog.maybeShow(this) else db.setSetting("seen_version", Updater.installedName(this))
+    }
+
+    /** Android 15+ draws apps behind the status and navigation bars: pad the layout so nothing is hidden. */
+    private fun edgeToEdge(root: FrameLayout, fp: FrameLayout.LayoutParams) {
+        root.setBackgroundColor(Ui.DARK)
+        window.insetsController?.setSystemBarsAppearance(0,
+            android.view.WindowInsetsController.APPEARANCE_LIGHT_STATUS_BARS or android.view.WindowInsetsController.APPEARANCE_LIGHT_NAVIGATION_BARS)
+        root.setOnApplyWindowInsetsListener { v, insets ->
+            val bars = insets.getInsets(android.view.WindowInsets.Type.systemBars() or android.view.WindowInsets.Type.displayCutout())
+            val ime = insets.getInsets(android.view.WindowInsets.Type.ime())
+            val navBottom = if (ime.bottom > 0) 0 else bars.bottom
+            v.setPadding(bars.left, bars.top, bars.right, if (ime.bottom > 0) ime.bottom else 0)
+            nav.setPadding(0, dp(6), 0, dp(8) + navBottom)
+            fp.bottomMargin = dp(80) + navBottom
+            fab.layoutParams = fp
+            insets
+        }
     }
 
     /** Rebuilds the current screen, keeping the scroll position. */

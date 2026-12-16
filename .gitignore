@@ -8,3 +8,4 @@ tools/offline-build/out/
 tools/offline-build/keystore/
 *.jks
 *.apk
+.kotlin/

@@ -293,8 +293,19 @@ object Screens {
             body.addCard(c)
             val fl = db.freelanceIncome(ym)
             val fc = a.card()
-            fc.addView(a.titleRow("Company projects paid", "Open ›") { a.open("work") })
-            fc.add(a.listRow(a.iconBox("💻", Ui.PRIMARY), Ui.money(fl), "Projects marked Paid in ${ym.format(Ui.MONTH)}", null), t = 4)
+            fc.addView(a.titleRow("Company projects", "Open ›") { a.open("work") })
+            val projs = Freelance.incomeProjects(db, ym)
+            if (projs.isEmpty()) fc.add(a.emptyNote("Every company project you add is counted here as income, in the month of its date."), t = 6)
+            else {
+                fc.add(a.listRow(a.iconBox("💻", Ui.PRIMARY), Ui.money(fl), "${projs.size} project${if (projs.size == 1) "" else "s"} in ${ym.format(Ui.MONTH)}", null), t = 4)
+                projs.forEach { w ->
+                    fc.add(a.divider(), h = 1)
+                    val r = a.listRow(a.iconBox("💵", Ui.GREEN, 36), w.s("company").ifEmpty { "Company" } + " · " + w.s("title").ifEmpty { "Website project" },
+                        Ui.nice(w.s("date")) + " · " + w.s("status").ifEmpty { Freelance.NOT_PAID }, a.tv("+ " + Ui.money(w.d("amount")), 13.5f, Ui.GREEN, true))
+                    r.setOnClickListener { Freelance.projectMenu(a, w) }
+                    fc.add(r)
+                }
+            }
             body.addCard(fc)
             val c2 = a.card()
             c2.addView(a.titleRow("Other income", "+ Add") { editIncome(a, null) })

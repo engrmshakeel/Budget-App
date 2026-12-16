@@ -18,7 +18,7 @@ object Backup {
         val body = a.vbox(); body.add(View(a), h = a.dp(12))
         val c = a.card()
         c.addView(a.titleRow("Backup"))
-        c.add(a.tv("Save a backup file of all your data. Choose Google Drive in the file picker to keep it safe in the cloud, or save it to your phone.", 12.5f, Ui.MUTED), t = 6)
+        c.add(a.tv("Save a backup file of all your data to your phone.", 12.5f, Ui.MUTED), t = 6)
         val last = a.db.setting("last_backup")
         if (last.isNotEmpty()) c.add(a.tv("Last backup: ${Ui.nice(last)}", 12.5f, Ui.PRIMARY), t = 6)
         c.add(a.button("Create backup file") { exportJson(a) }, t = 10)
@@ -87,6 +87,7 @@ object Backup {
         for (t in Db.TABLES) {
             val arr = JSONArray()
             for (r in db.q("SELECT * FROM $t")) {
+                if (t == "settings" && r.s("k").startsWith("drive_")) continue  // this phone's cloud link stays out of backups
                 val o = JSONObject()
                 for ((k, v) in r.m) o.put(k, v ?: JSONObject.NULL)
                 arr.put(o)
@@ -99,6 +100,7 @@ object Backup {
 
     fun fromJson(db: Db, root: JSONObject) {
         val data = root.getJSONObject("data")
+        val keep = listOf("drive_uri", "drive_last", "drive_error").associateWith { db.setting(it) }
         val w = db.writableDatabase
         w.beginTransaction()
         try {
@@ -125,6 +127,7 @@ object Backup {
             }
             w.setTransactionSuccessful()
         } finally { w.endTransaction() }
+        keep.forEach { (k, v) -> db.setSetting(k, v) }
     }
 
     private fun esc(s: String) = if (s.contains(',') || s.contains('"') || s.contains('\n')) "\"" + s.replace("\"", "\"\"") + "\"" else s

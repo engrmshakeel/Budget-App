@@ -7,7 +7,7 @@ dependencies {
     compileOnly(files(androidJar))
     implementation("org.jetbrains.kotlin:kotlin-stdlib:2.0.21")
 }
-sourceSets { main { kotlin.srcDir("../../app/src/main/java") } }
+sourceSets { main { kotlin.srcDir("../../app/src/main/java"); kotlin.srcDir("../../app/src/site/java") } }
 kotlin { jvmToolchain(21) }
 java { sourceCompatibility = JavaVersion.VERSION_1_8; targetCompatibility = JavaVersion.VERSION_1_8 }
 tasks.withType<org.jetbrains.kotlin.gradle.tasks.KotlinCompile>().configureEach {

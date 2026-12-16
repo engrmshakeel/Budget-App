@@ -78,11 +78,13 @@ object Freelance {
             "(SELECT COUNT(*) FROM work w WHERE w.client_id=c.id) AS projects FROM client c ORDER BY c.name COLLATE NOCASE"
     )
     fun company(db: Db, id: Long) = companies(db).firstOrNull { it.l("id") == id }
-    /** Paid projects count as income in the month they were marked paid. */
-    fun paidIn(db: Db, ym: YearMonth) = db.num("SELECT SUM(amount) FROM work WHERE status='Paid' AND paid_date LIKE ?", db.mk(ym))
+    /** v1.12: every project counts as income in the month of its date, Paid or Not Paid. Status is only a record. */
+    fun incomeIn(db: Db, ym: YearMonth) = db.num("SELECT SUM(amount) FROM work WHERE date LIKE ?", db.mk(ym))
+    /** The projects behind incomeIn, for the Income list. */
+    fun incomeProjects(db: Db, ym: YearMonth) = db.q("$WORK_SQL WHERE w.date LIKE ? ORDER BY w.date DESC, w.id DESC", db.mk(ym))
     fun totalUnpaid(db: Db) = db.num("SELECT SUM(amount) FROM work WHERE status='Not Paid'")
 
-    private const val WORK_SQL = "SELECT w.*, c.name AS company FROM work w LEFT JOIN client c ON c.id=w.client_id"
+    const val WORK_SQL = "SELECT w.*, c.name AS company FROM work w LEFT JOIN client c ON c.id=w.client_id"
 
     class Totals(rows: List<Row>) {
         val all = rows.sumOf { it.d("amount") }
@@ -204,7 +206,7 @@ object Freelance {
         return r
     }
 
-    private fun projectMenu(a: MainActivity, w: Row) {
+    fun projectMenu(a: MainActivity, w: Row) {
         val cur = w.s("status").ifEmpty { NOT_PAID }
         val others = STATUSES.filter { it != cur }
         val items = others.map { "Mark as $it" } + "Edit project"
@@ -257,6 +259,7 @@ object Freelance {
                 val p = arrayOf<Pair<String, Any?>>("client_id" to (v["company"]?.toLongOrNull() ?: 0L), "date" to v["date"],
                     "title" to v["title"], "description" to (v["desc"] ?: ""), "amount" to amt, "status" to st, "paid_date" to paidDate)
                 if (w == null) db.insert("work", *p) else db.update("work", w.l("id"), *p)
+                if (w == null) toast(a, "${Ui.money(amt)} added to income")
                 a.refresh(); true
             }
     }
