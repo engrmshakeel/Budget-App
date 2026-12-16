@@ -102,6 +102,12 @@ object CardBill {
 /** What's new, per version; shown once after an update and from About. */
 object Changelog {
     val NOTES = linkedMapOf(
+        "1.15" to listOf("Updated for Android 15 and 16: screens now fit neatly around the status bar, navigation bar and keyboard on new phones."),
+        "1.14" to listOf("Google Drive backup has been removed. Save backups as a file on your phone (More → Backup)."),
+        "1.12" to listOf("Every company project now counts as income as soon as you add it, in the month of its date. Paid / Not Paid is only for your record in Company work.",
+            "What's new has moved to the More menu, right after Check for updates."),
+        "1.11" to listOf("Company projects you mark Paid are added to your income automatically, in the month you mark them.",
+            "Income now lists each paid project by company and name, and you get a message when a project's amount is added."),
         "1.10" to listOf("Credit card spending now goes to Expenses automatically, including your card's current balance.",
             "New \"+ Add spending\" button on each credit card.",
             "Paying the card bill no longer counts as an expense by default, so nothing is counted twice."),

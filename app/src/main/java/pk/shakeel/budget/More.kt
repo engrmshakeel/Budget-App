@@ -43,8 +43,9 @@ object More {
             Triple("☁️", "Backup, restore & export", "backup"),
             Triple("🔒", "App lock (PIN)", "lock"),
             Triple("⬆️", "Check for updates", "update"),
+            Triple("✨", "What's new", "whatsnew"),
             Triple("ℹ️", "About Budget App", "about")
-        ))
+        ).filter { !(Store.PLAY && it.third == "update") })
         body.add(a.tv("Budget App v${Updater.installedName(a)}", 12f, Ui.MUTED).also { it.gravity = Gravity.CENTER }, t = 6)
         return a.pageOf(header, body)
     }
@@ -59,7 +60,8 @@ object More {
         "about" -> about(a)
         "plan" -> Plan.page(a)
         "work" -> Freelance.page(a)
-        "update" -> { a.stack.removeAt(a.stack.size - 1); Updater.check(a, manual = true); menu(a) }
+        "whatsnew" -> { a.stack.removeAt(a.stack.size - 1); Changelog.showAll(a); menu(a) }
+        "update" -> { a.stack.removeAt(a.stack.size - 1); if (!Store.PLAY) Updater.check(a, manual = true); menu(a) }
         "salary" -> { a.stack.removeAt(a.stack.size - 1); editSalary(a, false); menu(a) }
         "lock" -> { a.stack.removeAt(a.stack.size - 1); Security.setup(a); menu(a) }
         else -> if (key.startsWith("client:")) Freelance.clientPage(a, key.removePrefix("client:").toLongOrNull() ?: 0L) else menu(a)
@@ -540,8 +542,7 @@ object More {
         }
         cr.add(wa)
         body.addCard(cr)
-        body.add(a.button("What's new", false) { Changelog.showAll(a) }, l = 14, r = 14, b = 8)
-        body.add(a.button("Check for updates", false) { Updater.check(a, manual = true) }, l = 14, r = 14)
+        if (!Store.PLAY) body.add(a.button("Check for updates", false) { Updater.check(a, manual = true) }, l = 14, r = 14)
         return a.pageOf(a.subHeader("About"), body)
     }
 }

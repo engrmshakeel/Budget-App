@@ -154,7 +154,7 @@ class Db private constructor(ctx: Context) : SQLiteOpenHelper(ctx, "budget.db", 
     fun category(id: Long) = q("SELECT * FROM category WHERE id=?", id).firstOrNull()
 
     fun extraIncome(ym: YearMonth) = num("SELECT SUM(amount) FROM income WHERE date LIKE ?", mk(ym))
-    fun freelanceIncome(ym: YearMonth) = Freelance.paidIn(this, ym)
+    fun freelanceIncome(ym: YearMonth) = Freelance.incomeIn(this, ym)
     fun income(ym: YearMonth) = salary + extraIncome(ym) + freelanceIncome(ym)
     fun spent(ym: YearMonth) = num("SELECT SUM(amount) FROM expense WHERE date LIKE ?", mk(ym))
     fun loanPaid(ym: YearMonth) = num("SELECT SUM(amount) FROM loan_payment WHERE date LIKE ?", mk(ym))
