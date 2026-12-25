@@ -37,18 +37,22 @@ object Ui {
     )
 
     private val fmt = DecimalFormat("#,##0")
-    fun money(v: Double): String = (if (v < 0) "- " else "") + "Rs " + fmt.format(Math.abs(Math.round(v)))
+    fun money(v: Double): String = Lang.ltr((if (v < 0) "- " else "") + "Rs " + fmt.format(Math.abs(Math.round(v))))
+    /** An amount with a "+ " or "- " in front, kept in that order in Urdu too. */
+    fun signed(sign: String, v: Double): String = Lang.ltr(sign + money(v))
     fun plain(v: Double): String = fmt.format(Math.round(v))
     fun num(v: Double): String = if (v == Math.floor(v)) Math.round(v).toString() else v.toString()
 
-    val DAY: DateTimeFormatter = DateTimeFormatter.ofPattern("d MMM")
-    val DAYY: DateTimeFormatter = DateTimeFormatter.ofPattern("d MMM yyyy")
-    val MONTH: DateTimeFormatter = DateTimeFormatter.ofPattern("MMM yyyy")
+    val DAY: DateTimeFormatter get() = DateTimeFormatter.ofPattern("d MMM", Lang.locale)
+    val DAYY: DateTimeFormatter get() = DateTimeFormatter.ofPattern("d MMM yyyy", Lang.locale)
+    val MONTH: DateTimeFormatter get() = DateTimeFormatter.ofPattern("MMM yyyy", Lang.locale)
+    /** Short month name for charts. */
+    val MON: DateTimeFormatter get() = DateTimeFormatter.ofPattern("MMM", Lang.locale)
     fun parse(s: String): LocalDate? = try { LocalDate.parse(s) } catch (e: Exception) { null }
     fun nice(s: String): String {
         val d = parse(s) ?: return s
         val t = LocalDate.now()
-        return when (d) { t -> "Today"; t.minusDays(1) -> "Yesterday"; else -> d.format(if (d.year == t.year) DAY else DAYY) }
+        return when (d) { t -> tr("Today"); t.minusDays(1) -> tr("Yesterday"); else -> d.format(if (d.year == t.year) DAY else DAYY) }
     }
 
     /** light tint of a colour, for icon backgrounds */
@@ -68,9 +72,12 @@ fun rounded(color: Int, radius: Float, stroke: Int = 0, strokeColor: Int = 0): G
     return g
 }
 
+/** Fixed app texts are translated here, so callers pass plain English. */
 fun Context.tv(text: CharSequence, size: Float = 14f, color: Int = Ui.TEXT, bold: Boolean = false): TextView {
     val t = TextView(this)
-    t.text = text; t.textSize = size; t.setTextColor(color)
+    t.text = tr(text.toString())
+    if (Lang.urdu) t.gravity = Gravity.RIGHT  // also for Latin names, which would otherwise align left
+    t.textSize = size; t.setTextColor(color)
     if (bold) t.typeface = Typeface.create("sans-serif-medium", Typeface.BOLD)
     return t
 }
@@ -88,7 +95,8 @@ fun LinearLayout.add(
 ): View {
     val p = LinearLayout.LayoutParams(w, h, weight)
     val c = context
-    p.setMargins(c.dp(l), c.dp(t), c.dp(r), c.dp(b))
+    p.setMargins(0, c.dp(t), 0, c.dp(b))
+    p.marginStart = c.dp(l); p.marginEnd = c.dp(r)
     addView(v, p)
     return v
 }
@@ -99,7 +107,7 @@ fun Context.spacer(): View { val v = View(this); return v }
 fun Context.card(): LinearLayout {
     val c = vbox()
     c.background = rounded(Color.WHITE, dpf(18f))
-    c.setPadding(dp(16), dp(14), dp(16), dp(14))
+    c.setPaddingRelative(dp(16), dp(14), dp(16), dp(14))
     c.elevation = dpf(1.5f)
     return c
 }
@@ -112,7 +120,7 @@ fun Context.titleRow(title: String, action: String? = null, onAction: (() -> Uni
     r.add(tv(title, 15f, Ui.TEXT, true), w = 0, weight = 1f)
     if (action != null) {
         val a = tv(action, 13f, Ui.PRIMARY, true)
-        a.setPadding(dp(8), dp(4), 0, dp(4))
+        a.setPaddingRelative(dp(8), dp(4), 0, dp(4))
         if (onAction != null) a.setOnClickListener { onAction() }
         r.add(a, w = WRAP)
     }
@@ -131,7 +139,7 @@ fun Context.iconBox(emoji: String, color: Int, size: Int = 38): TextView {
 fun Context.pill(text: String, fg: Int, bg: Int): TextView {
     val t = tv(text, 11f, fg, true)
     t.background = rounded(bg, dpf(10f))
-    t.setPadding(dp(8), dp(2), dp(8), dp(2))
+    t.setPaddingRelative(dp(8), dp(2), dp(8), dp(2))
     return t
 }
 
@@ -140,7 +148,7 @@ fun Context.divider(): View { val v = View(this); v.setBackgroundColor(Ui.LINE);
 /** A list row: icon | title+subtitle | right text. */
 fun Context.listRow(icon: View?, title: String, sub: String?, right: View?): LinearLayout {
     val r = hbox()
-    r.setPadding(0, dp(8), 0, dp(8))
+    r.setPaddingRelative(0, dp(8), 0, dp(8))
     if (icon != null) r.add(icon, w = WRAP, r = 12)
     val mid = vbox()
     mid.add(tv(title, 14f).ellipsize1())
@@ -151,14 +159,14 @@ fun Context.listRow(icon: View?, title: String, sub: String?, right: View?): Lin
 }
 
 fun Context.emptyNote(text: String): TextView {
-    val t = tv(text, 13f, Ui.MUTED); t.setPadding(0, dp(6), 0, dp(6)); return t
+    val t = tv(text, 13f, Ui.MUTED); t.setPaddingRelative(0, dp(6), 0, dp(6)); return t
 }
 
 fun Context.button(text: String, primary: Boolean = true, onClick: () -> Unit): TextView {
     val b = tv(text, 14f, if (primary) Color.WHITE else Ui.TEXT, true)
     b.gravity = Gravity.CENTER
     b.background = rounded(if (primary) Ui.PRIMARY else 0xFFEEF0F3.toInt(), dpf(12f))
-    b.setPadding(dp(14), dp(11), dp(14), dp(11))
+    b.setPaddingRelative(dp(14), dp(11), dp(14), dp(11))
     b.setOnClickListener { onClick() }
     return b
 }
@@ -173,6 +181,7 @@ class ProgressBarView(ctx: Context, var fraction: Float, var color: Int, var tra
     }
     override fun onDraw(c: Canvas) {
         val h = height.toFloat(); val rad = h / 2
+        if (layoutDirection == LAYOUT_DIRECTION_RTL) c.scale(-1f, 1f, width / 2f, 0f)
         p.color = track; r.set(0f, 0f, width.toFloat(), h); c.drawRoundRect(r, rad, rad, p)
         val f = fraction.coerceIn(0f, 1f)
         if (f > 0f) { p.color = color; r.set(0f, 0f, Math.max(h, width * f), h); c.drawRoundRect(r, rad, rad, p) }
@@ -201,7 +210,7 @@ class DonutView(ctx: Context, val values: List<Pair<Double, Int>>, val center1: 
         }
         p.style = Paint.Style.FILL; p.textAlign = Paint.Align.CENTER
         p.color = Ui.MUTED; p.textSize = s * 0.085f
-        c.drawText(center1, s / 2, s / 2 - s * 0.02f, p)
+        c.drawText(tr(center1), s / 2, s / 2 - s * 0.02f, p)
         p.color = Ui.TEXT; p.textSize = s * 0.1f; p.isFakeBoldText = true
         c.drawText(center2, s / 2, s / 2 + s * 0.1f, p)
         p.isFakeBoldText = false

@@ -20,7 +20,7 @@ object More {
         val body = a.vbox()
         body.add(View(a), h = a.dp(12))
         fun group(items: List<Triple<String, String, String>>) {
-            val c = a.card(); c.setPadding(a.dp(16), a.dp(4), a.dp(16), a.dp(4))
+            val c = a.card(); c.setPaddingRelative(a.dp(16), a.dp(4), a.dp(16), a.dp(4))
             items.forEachIndexed { i, (icon, title, key) ->
                 if (i > 0) c.add(a.divider(), h = 1)
                 val r = a.listRow(a.iconBox(icon, Ui.PALETTE[(i + key.length) % Ui.PALETTE.size], 36), title, null, a.tv("›", 20f, Ui.MUTED))
@@ -42,11 +42,12 @@ object More {
             Triple("💼", "Salary & profile", "salary"),
             Triple("☁️", "Backup, restore & export", "backup"),
             Triple("🔒", "App lock (PIN)", "lock"),
+            Triple("🌐", if (Lang.urdu) "زبان / Language" else "Language / زبان", "language"),
             Triple("⬆️", "Check for updates", "update"),
             Triple("✨", "What's new", "whatsnew"),
             Triple("ℹ️", "About Budget App", "about")
         ).filter { !(Store.PLAY && it.third == "update") })
-        body.add(a.tv("Budget App v${Updater.installedName(a)}", 12f, Ui.MUTED).also { it.gravity = Gravity.CENTER }, t = 6)
+        body.add(a.tv(tr("Budget App v{0}", Updater.installedName(a)), 12f, Ui.MUTED).also { it.gravity = Gravity.CENTER }, t = 6)
         return a.pageOf(header, body)
     }
 
@@ -63,6 +64,7 @@ object More {
         "whatsnew" -> { a.stack.removeAt(a.stack.size - 1); Changelog.showAll(a); menu(a) }
         "update" -> { a.stack.removeAt(a.stack.size - 1); if (!Store.PLAY) Updater.check(a, manual = true); menu(a) }
         "salary" -> { a.stack.removeAt(a.stack.size - 1); editSalary(a, false); menu(a) }
+        "language" -> { a.stack.removeAt(a.stack.size - 1); Lang.choose(a); menu(a) }
         "lock" -> { a.stack.removeAt(a.stack.size - 1); Security.setup(a); menu(a) }
         else -> if (key.startsWith("client:")) Freelance.clientPage(a, key.removePrefix("client:").toLongOrNull() ?: 0L) else menu(a)
     }
@@ -83,20 +85,20 @@ object More {
             paid -> a.pill("Paid", Ui.GREEN, 0xFFE7F5F0.toInt())
             days < 0 -> a.pill("Overdue", Ui.RED, 0xFFFDECEC.toInt())
             days == 0L -> a.pill("Today", Ui.RED, 0xFFFDECEC.toInt())
-            days <= 5 -> a.pill("$days day${if (days == 1L) "" else "s"}", Ui.AMBER, 0xFFFDF2E1.toInt())
-            else -> a.pill("$days days", Ui.MUTED, 0xFFEEF0F3.toInt())
+            days <= 5 -> a.pill(tr("{0} day{1}", days, if (days == 1L) "" else "s"), Ui.AMBER, 0xFFFDF2E1.toInt())
+            else -> a.pill(tr("{0} days", days), Ui.MUTED, 0xFFEEF0F3.toInt())
         }
         val right = a.hbox()
         right.add(a.tv(Ui.money(b.d("amount")), 13.5f, Ui.TEXT, true), w = WRAP, r = 8)
         right.add(pill, w = WRAP)
         val r = a.listRow(a.iconBox(cat?.s("icon") ?: "🔔", cat?.i("color") ?: Ui.PRIMARY, 36), b.s("name"),
-            if (paid) "Paid for ${YearMonth.now().format(Ui.MONTH)} · next ${due.format(Ui.DAY)}" else "Due ${due.format(Ui.DAY)}", right)
+            if (paid) tr("Paid for {0} · next {1}", YearMonth.now().format(Ui.MONTH), due.format(Ui.DAY)) else tr("Due {0}", due.format(Ui.DAY)), right)
         r.setOnClickListener { billMenu(a, b, paid) }
         return r
     }
 
     private fun billMenu(a: MainActivity, b: Row, paid: Boolean) {
-        val opts = if (paid) arrayOf("Mark as not paid", "Edit bill") else arrayOf("Mark as paid (adds an expense)", "Edit bill")
+        val opts = if (paid) arrayOf(tr("Mark as not paid"), tr("Edit bill")) else arrayOf(tr("Mark as paid (adds an expense)"), tr("Edit bill"))
         android.app.AlertDialog.Builder(a).setTitle(b.s("name")).setItems(opts) { _, w ->
             if (w == 0) {
                 if (paid) a.db.update("bill", b.l("id"), "last_paid" to "")
@@ -104,7 +106,7 @@ object More {
                     a.db.insert("expense", "amount" to b.d("amount"), "category_id" to b.l("category_id"), "date" to LocalDate.now().toString(),
                         "note" to b.s("name"), "method" to "Cash", "card_id" to 0L)
                     a.db.update("bill", b.l("id"), "last_paid" to YearMonth.now().toString())
-                    toast(a, "${b.s("name")} paid · expense added")
+                    toast(a, tr("{0} paid · expense added", b.s("name")))
                 }
                 a.refresh()
             } else editBill(a, b)
@@ -115,7 +117,7 @@ object More {
         val body = a.vbox(); body.add(View(a), h = a.dp(12))
         val list = a.db.bills()
         val c = a.card()
-        c.addView(a.titleRow("Monthly bills", "Total ${Ui.money(list.sumOf { it.d("amount") })}"))
+        c.addView(a.titleRow("Monthly bills", tr("Total {0}", Ui.money(list.sumOf { it.d("amount") }))))
         if (list.isEmpty()) c.add(a.emptyNote("Add Electric, Gas, Water, WiFi, rent, school fees or subscriptions. You'll get a reminder before each due date."), t = 6)
         list.forEachIndexed { i, b -> if (i > 0) c.add(a.divider(), h = 1); c.add(billRow(a, b, billDue(b))) }
         presetRow(a)?.let { c.add(a.tv("Quick add", 12f, Ui.MUTED), t = 12); c.add(it, t = 6) }
@@ -129,15 +131,15 @@ object More {
     /** Buttons for preset bills not added yet; null when all exist. */
     fun presetRow(a: MainActivity): View? {
         val names = a.db.bills().map { it.s("name").lowercase() }
-        val missing = PRESETS.filter { p -> names.none { it.startsWith(p.second.lowercase()) } }
+        val missing = PRESETS.filter { p -> names.none { it.startsWith(p.second.lowercase()) || it.startsWith(Lang.UR.getValue(p.second)) } }
         if (missing.isEmpty()) return null
         val box = a.vbox()
         missing.chunked(2).forEachIndexed { n, pair ->
             val r = a.hbox()
             pair.forEachIndexed { i, p ->
-                r.add(a.button("${p.first} ${p.second}", false) {
+                r.add(a.button("${p.first} ${tr(p.second)}", false) {
                     val cat = a.db.categories().firstOrNull { it.s("name") == p.third }?.s("id") ?: ""
-                    editBill(a, null, p.second, cat)
+                    editBill(a, null, tr(p.second), cat)
                 }, w = 0, weight = 1f, l = if (i > 0) 4 else 0, r = if (i < pair.size - 1) 4 else 0)
             }
             box.add(r, t = if (n > 0) 8 else 0)
@@ -147,9 +149,9 @@ object More {
 
     fun editBill(a: MainActivity, b: Row?, presetName: String = "", presetCat: String = "") {
         val db = a.db
-        val cats = db.categories().map { it.s("id") to (it.s("icon") + " " + it.s("name")) }
+        val cats = db.categories().map { it.s("id") to (it.s("icon") + " " + tr(it.s("name"))) }
         val util = presetCat.ifEmpty { db.categories().firstOrNull { it.s("name") == "Electricity" }?.s("id") ?: "" }
-        Form(a, if (b == null) (if (presetName.isNotEmpty()) "Add $presetName bill" else "Add bill") else "Edit bill")
+        Form(a, if (b == null) (if (presetName.isNotEmpty()) tr("Add {0} bill", presetName) else "Add bill") else "Edit bill")
             .text("name", "Bill name", b?.s("name") ?: presetName, hint = "e.g. Electric (LESCO)")
             .text("amount", "Usual amount (Rs)", b?.let { Ui.num(it.d("amount")) } ?: "", number = true)
             .text("day", "Due day of month (1-31)", b?.s("due_day") ?: "", number = true)
@@ -180,24 +182,24 @@ object More {
         val g = GradientDrawable(GradientDrawable.Orientation.TL_BR, intArrayOf(Ui.NAVY, 0xFF3B4F7A.toInt()))
         g.cornerRadius = a.dpf(16f)
         v.background = g
-        v.setPadding(a.dp(16), a.dp(14), a.dp(16), a.dp(14))
+        v.setPaddingRelative(a.dp(16), a.dp(14), a.dp(16), a.dp(14))
         val r1 = a.hbox()
         r1.add(a.tv(cd.s("name") + (if (cd.s("last4").isNotEmpty()) " •••• " + cd.s("last4") else ""), 12.5f, 0xD9FFFFFF.toInt()), w = 0, weight = 1f)
-        if (limit > 0) r1.add(a.tv("Limit ${Ui.money(limit)}", 12f, 0xD9FFFFFF.toInt()), w = WRAP)
+        if (limit > 0) r1.add(a.tv(tr("Limit {0}", Ui.money(limit)), 12f, 0xD9FFFFFF.toInt()), w = WRAP)
         v.add(r1)
         v.add(a.tv(Ui.money(out), 22f, Color.WHITE, true), t = 6)
         v.add(a.tv("Outstanding balance", 11f, 0xD9FFFFFF.toInt()), b = 8)
         if (limit > 0) {
             v.add(a.progress((out / limit).toFloat(), Ui.ORANGE, 7, 0x33FFFFFF))
             val r2 = a.hbox()
-            r2.add(a.tv("${Math.round(out / limit * 100)}% of limit used", 11f, 0xE6FFFFFF.toInt()), w = 0, weight = 1f)
-            r2.add(a.tv("Available ${Ui.money(limit - out)}", 11f, 0xE6FFFFFF.toInt()), w = WRAP)
+            r2.add(a.tv(tr("{0}% of limit used", Math.round(out / limit * 100)), 11f, 0xE6FFFFFF.toInt()), w = 0, weight = 1f)
+            r2.add(a.tv(tr("Available {0}", Ui.money(limit - out)), 11f, 0xE6FFFFFF.toInt()), w = WRAP)
             v.add(r2, t = 8)
         }
         w.add(v)
         val bt = a.hbox()
         fun box(label: String, value: String, color: Int) {
-            val b = a.vbox(); b.background = rounded(Ui.BG, a.dpf(12f)); b.setPadding(a.dp(10), a.dp(8), a.dp(10), a.dp(8))
+            val b = a.vbox(); b.background = rounded(Ui.BG, a.dpf(12f)); b.setPaddingRelative(a.dp(10), a.dp(8), a.dp(10), a.dp(8))
             b.add(a.tv(label, 11f, Ui.MUTED)); b.add(a.tv(value, 13f, color, true), t = 2)
             bt.add(b, w = 0, weight = 1f, r = 4, l = 4)
         }
@@ -212,7 +214,7 @@ object More {
 
     private fun cardMenu(a: MainActivity, cd: Row) {
         android.app.AlertDialog.Builder(a).setTitle(cd.s("name"))
-            .setItems(arrayOf("Record a payment to the card", "Add a card purchase", "Edit card")) { _, w ->
+            .setItems(arrayOf(tr("Record a payment to the card"), tr("Add a card purchase"), tr("Edit card"))) { _, w ->
                 when (w) {
                     0 -> cardPayment(a, cd, null)
                     1 -> { toast(a, "Choose this card under \"Paid with\""); Screens.editExpense(a, null) }
@@ -244,7 +246,7 @@ object More {
             run {
                 for (p in pay) {
                     val r = a.listRow(a.iconBox("✅", Ui.GREEN, 34), "Payment", Ui.nice(p.s("date")) + if (p.s("note").isNotEmpty()) " · " + p.s("note") else "",
-                        a.tv("+ " + Ui.money(p.d("amount")), 13.5f, Ui.GREEN, true))
+                        a.tv(Ui.signed("+ ", p.d("amount")), 13.5f, Ui.GREEN, true))
                     r.setOnClickListener { cardPayment(a, cd, p) }
                     c.add(r)
                 }
@@ -286,7 +288,7 @@ object More {
 
     private fun cardPayment(a: MainActivity, cd: Row, p: Row?) {
         val db = a.db
-        val f = Form(a, if (p == null) "Pay ${cd.s("name")}" else "Edit payment")
+        val f = Form(a, if (p == null) tr("Pay {0}", cd.s("name")) else "Edit payment")
             .text("amount", "Amount paid (Rs)", p?.let { Ui.num(it.d("amount")) } ?: Ui.num(Math.max(0.0, Math.round(db.cardOutstanding(cd.l("id"))).toDouble())), number = true)
             .date("date", "Date", p?.s("date") ?: LocalDate.now().toString())
             .text("note", "Note (optional)", p?.s("note") ?: "")
@@ -299,7 +301,7 @@ object More {
                 if (p == null) {
                     var expId = 0L
                     if (v["asExpense"] == "1") expId = db.insert("expense", "amount" to amt, "category_id" to CardBill.categoryId(db), "date" to v["date"],
-                        "note" to cd.s("name") + " bill", "method" to "Bank", "card_id" to 0L)
+                        "note" to Lang.plain(tr("{0} bill", cd.s("name"))), "method" to "Bank", "card_id" to 0L)
                     db.insert("card_payment", *x, "expense_id" to expId)
                 } else {
                     db.update("card_payment", p.l("id"), *x)
@@ -311,10 +313,9 @@ object More {
 
     // ---------------- Loans (per person) ----------------
     fun loanRow(a: MainActivity, l: Row, i: Int, side: LoanSide): View {
-        val paidWord = if (side == LoanSide.OWE) "paid" else "received"
         val col = Ui.PALETTE[(i + 2) % Ui.PALETTE.size]
         val left = l.d("total") - l.d("paid")
-        val r = a.hbox(); r.setPadding(0, a.dp(8), 0, a.dp(8))
+        val r = a.hbox(); r.setPaddingRelative(0, a.dp(8), 0, a.dp(8))
         val av = a.tv(l.s("person").take(1).uppercase(), 15f, Color.WHITE, true)
         av.gravity = Gravity.CENTER
         val ov = GradientDrawable(); ov.shape = GradientDrawable.OVAL; ov.setColor(col); av.background = ov
@@ -322,10 +323,10 @@ object More {
         val mid = a.vbox()
         mid.add(a.tv(l.s("person") + if (l.s("relation").isNotEmpty()) " (${l.s("relation")})" else "", 14f).ellipsize1())
         val next = Ui.parse(l.s("next_date"))
-        val sub = StringBuilder("${Ui.money(l.d("paid"))} of ${Ui.plain(l.d("total"))} $paidWord")
-        if (left <= 0.5) sub.append(" · fully $paidWord ✓")
-        else if (next != null) sub.append(" · next" + (if (l.d("installment") > 0) " ${Ui.money(l.d("installment"))}" else "") + " on ${next.format(Ui.DAY)}")
-        else if (l.d("installment") > 0) sub.append(" · ${Ui.money(l.d("installment"))}/month")
+        val sub = StringBuilder(tr(if (side == LoanSide.OWE) "{0} of {1} paid" else "{0} of {1} received", Ui.money(l.d("paid")), Ui.plain(l.d("total"))))
+        if (left <= 0.5) sub.append(tr(if (side == LoanSide.OWE) " · fully paid ✓" else " · fully received ✓"))
+        else if (next != null) sub.append(if (l.d("installment") > 0) tr(" · next {0} on {1}", Ui.money(l.d("installment")), next.format(Ui.DAY)) else tr(" · next on {0}", next.format(Ui.DAY)))
+        else if (l.d("installment") > 0) sub.append(tr(" · {0}/month", Ui.money(l.d("installment"))))
         mid.add(a.tv(sub.toString(), 11.5f, if (next != null && left > 0.5 && next.isBefore(LocalDate.now())) Ui.RED else Ui.MUTED), t = 2)
         mid.add(a.progress(if (l.d("total") > 0) (l.d("paid") / l.d("total")).toFloat() else 0f, col, 6), t = 6)
         r.add(mid, w = 0, weight = 1f)
@@ -336,14 +337,14 @@ object More {
 
     private fun loanMenu(a: MainActivity, l: Row, side: LoanSide) {
         android.app.AlertDialog.Builder(a).setTitle(l.s("person"))
-            .setItems(if (side == LoanSide.OWE) arrayOf("Record a repayment", "Add payment to to-do list", "See repayments", "Edit loan")
-                else arrayOf("Record money received", "Add to to-do list", "See money received", "Edit loan")) { _, w ->
+            .setItems(if (side == LoanSide.OWE) arrayOf(tr("Record a repayment"), tr("Add payment to to-do list"), tr("See repayments"), tr("Edit loan"))
+                else arrayOf(tr("Record money received"), tr("Add to to-do list"), tr("See money received"), tr("Edit loan"))) { _, w ->
                 when (w) { 0 -> loanPayment(a, l, null, side); 1 -> loanTodo(a, l, side); 2 -> loanHistory(a, l, side); else -> editLoan(a, l, side) }
             }.show()
     }
 
     private fun loanTodoTitle(amount: Double, person: String, side: LoanSide) =
-        if (side == LoanSide.OWE) "Repay ${Ui.money(amount)} to $person" else "Collect ${Ui.money(amount)} from $person"
+        Lang.plain(if (side == LoanSide.OWE) tr("Repay {0} to {1}", Ui.money(amount), person) else tr("Collect {0} from {1}", Ui.money(amount), person))
 
     /** Puts the next repayment of a loan on the to-do list. */
     private fun loanTodo(a: MainActivity, l: Row, side: LoanSide) {
@@ -357,7 +358,7 @@ object More {
                 if (!Form.required(a, v["title"], "a title")) return@show false
                 val due = Ui.parse(v["due"] ?: "") ?: LocalDate.now()
                 a.db.insert("todo", "title" to v["title"], "due" to due.toString(), "month" to YearMonth.from(due).toString(), "done" to 0)
-                toast(a, "Added to ${YearMonth.from(due).format(Ui.MONTH)} to-do list")
+                toast(a, tr("Added to {0} to-do list", YearMonth.from(due).format(Ui.MONTH)))
                 a.refresh(); true
             }
     }
@@ -366,8 +367,8 @@ object More {
         val pays = a.db.q("SELECT * FROM ${side.payTable} WHERE loan_id=? ORDER BY date DESC, id DESC", l.l("id"))
         if (pays.isEmpty()) { toast(a, if (side == LoanSide.OWE) "No repayments yet" else "Nothing received yet"); return }
         val labels = pays.map { Ui.nice(it.s("date")) + "  ·  " + Ui.money(it.d("amount")) + if (it.s("note").isNotEmpty()) "  ·  " + it.s("note") else "" }.toTypedArray()
-        android.app.AlertDialog.Builder(a).setTitle(if (side == LoanSide.OWE) "Repayments to ${l.s("person")}" else "Received from ${l.s("person")}")
-            .setItems(labels) { _, w -> loanPayment(a, l, pays[w], side) }.setNegativeButton("Close", null).show()
+        android.app.AlertDialog.Builder(a).setTitle(if (side == LoanSide.OWE) tr("Repayments to {0}", l.s("person")) else tr("Received from {0}", l.s("person")))
+            .setItems(labels) { _, w -> loanPayment(a, l, pays[w], side) }.setNegativeButton(tr("Close"), null).show()
     }
 
     fun loans(a: MainActivity): View {
@@ -390,8 +391,8 @@ object More {
     }
 
     private fun addLoan(a: MainActivity) {
-        android.app.AlertDialog.Builder(a).setTitle("Add loan")
-            .setItems(arrayOf("I borrowed money", "Someone borrowed from me")) { _, w -> editLoan(a, null, if (w == 0) LoanSide.OWE else LoanSide.LENT) }.show()
+        android.app.AlertDialog.Builder(a).setTitle(tr("Add loan"))
+            .setItems(arrayOf(tr("I borrowed money"), tr("Someone borrowed from me"))) { _, w -> editLoan(a, null, if (w == 0) LoanSide.OWE else LoanSide.LENT) }.show()
     }
 
     fun editLoan(a: MainActivity, l: Row?, side: LoanSide) {
@@ -426,8 +427,8 @@ object More {
     private fun loanPayment(a: MainActivity, l: Row, p: Row?, side: LoanSide) {
         val db = a.db
         val left = l.d("total") - l.d("paid")
-        Form(a, if (side == LoanSide.OWE) (if (p == null) "Repay ${l.s("person")}" else "Edit repayment")
-            else (if (p == null) "Received from ${l.s("person")}" else "Edit money received"))
+        Form(a, if (side == LoanSide.OWE) (if (p == null) tr("Repay {0}", l.s("person")) else "Edit repayment")
+            else (if (p == null) tr("Received from {0}", l.s("person")) else "Edit money received"))
             .text("amount", "Amount (Rs)", p?.let { Ui.num(it.d("amount")) } ?: Ui.num(if (l.d("installment") > 0) Math.min(l.d("installment"), left) else Math.max(0.0, left)), number = true)
             .date("date", "Date", p?.s("date") ?: LocalDate.now().toString())
             .text("note", "Note (optional)", p?.s("note") ?: "")
@@ -451,14 +452,14 @@ object More {
         val c = a.card()
         val list = db.todos(a.ym)
         val done = list.count { it.i("done") == 1 }
-        c.addView(a.titleRow(a.ym.format(Ui.MONTH), "$done of ${list.size} done"))
+        c.addView(a.titleRow(a.ym.format(Ui.MONTH), tr("{0} of {1} done", done, list.size)))
         if (list.isEmpty()) c.add(a.emptyNote("Nothing yet. Add things like \"Pay electricity bill\" or \"Return Rs 10,000 to Imran\"."), t = 6)
         list.forEachIndexed { i, t -> if (i > 0) c.add(a.divider(), h = 1); c.add(Screens.todoRow(a, t)) }
         body.addCard(c)
         val prev = db.todos(a.ym.minusMonths(1)).filter { it.i("done") == 0 }
         if (prev.isNotEmpty()) {
             val pc = a.card()
-            pc.addView(a.titleRow("${prev.size} unfinished from last month", "Move here") {
+            pc.addView(a.titleRow(tr("{0} unfinished from last month", prev.size), "Move here") {
                 for (t in prev) db.update("todo", t.l("id"), "month" to a.ym.toString())
                 a.refresh()
             })
@@ -488,7 +489,7 @@ object More {
         val body = a.vbox(); body.add(View(a), h = a.dp(12))
         val rows = a.db.spentByCategory(a.ym).sortedBy { it.s("name") }
         val c = a.card()
-        c.addView(a.titleRow("Monthly budgets", "Total ${Ui.money(rows.sumOf { it.d("budget") })}"))
+        c.addView(a.titleRow("Monthly budgets", tr("Total {0}", Ui.money(rows.sumOf { it.d("budget") }))))
         c.add(a.tv("Tap a category to set its monthly limit. You'll be warned at 80% and when you go over.", 12f, Ui.MUTED), t = 4, b = 4)
         rows.forEachIndexed { i, x ->
             if (i > 0) c.add(a.divider(), h = 1)
@@ -505,7 +506,7 @@ object More {
     private fun editCategory(a: MainActivity, x: Row?) {
         val db = a.db
         Form(a, if (x == null) "New category" else "Edit category")
-            .text("name", "Name", x?.s("name") ?: "")
+            .text("name", "Name", tr(x?.s("name") ?: ""))
             .text("icon", "Emoji icon", x?.s("icon") ?: "📦")
             .text("budget", "Monthly budget (Rs, 0 = no limit)", x?.let { Ui.num(it.d("budget")) } ?: "0", number = true)
             .show(onDelete = if (x == null) null else ({
@@ -513,11 +514,13 @@ object More {
                 db.delete("category", x.l("id")); a.refresh()
             })) { v ->
                 if (!Form.required(a, v["name"], "a name")) return@show false
+                // Built-in categories are stored in English and only shown in Urdu.
+                val name = if (x != null && v["name"] == tr(x.s("name"))) x.s("name") else v["name"]
                 val b = v["budget"]?.replace(",", "")?.toDoubleOrNull() ?: 0.0
                 if (x == null) {
                     val n = db.num("SELECT COUNT(*) FROM category").toInt()
                     db.insert("category", "name" to v["name"], "icon" to v["icon"], "budget" to b, "color" to Ui.PALETTE[n % Ui.PALETTE.size])
-                } else db.update("category", x.l("id"), "name" to v["name"], "icon" to v["icon"], "budget" to b)
+                } else db.update("category", x.l("id"), "name" to name, "icon" to v["icon"], "budget" to b)
                 a.refresh(); true
             }
     }
@@ -551,16 +554,16 @@ object More {
         icon.setImageDrawable(a.packageManager.getApplicationIcon(a.packageName))
         c.add(icon, w = a.dp(84), h = a.dp(84), t = 8)
         c.add(a.tv("Budget App", 22f, Ui.TEXT, true).also { it.gravity = Gravity.CENTER }, w = WRAP, t = 8)
-        c.add(a.tv("Version " + Updater.installedName(a), 13f, Ui.MUTED), w = WRAP, t = 2)
+        c.add(a.tv(tr("Version {0}", Updater.installedName(a)), 13f, Ui.MUTED), w = WRAP, t = 2)
         c.add(a.tv("A simple, private budget planner for salaried people. All your data stays on this phone. No account, no internet needed.", 13.5f, Ui.TEXT).also { it.gravity = Gravity.CENTER }, t = 14)
         body.addCard(c)
         val cr = a.card()
         cr.addView(a.titleRow("Credits"))
-        cr.add(a.listRow(a.iconBox("👨‍💻", Ui.PRIMARY, 40), CREDIT, "WhatsApp $WHATSAPP", null), t = 4)
-        val wa = a.listRow(a.iconBox("💬", 0xFF25D366.toInt(), 40), "WhatsApp $WHATSAPP", "Tap to chat on WhatsApp", a.tv("›", 20f, Ui.MUTED))
+        cr.add(a.listRow(a.iconBox("👨‍💻", Ui.PRIMARY, 40), CREDIT, Lang.ltr("WhatsApp $WHATSAPP"), null), t = 4)
+        val wa = a.listRow(a.iconBox("💬", 0xFF25D366.toInt(), 40), Lang.ltr("WhatsApp $WHATSAPP"), "Tap to chat on WhatsApp", a.tv("›", 20f, Ui.MUTED))
         wa.setOnClickListener {
             try { a.startActivity(Intent(Intent.ACTION_VIEW, Uri.parse("https://wa.me/92" + WHATSAPP.removePrefix("0")))) }
-            catch (e: Exception) { toast(a, "WhatsApp: $WHATSAPP") }
+            catch (e: Exception) { toast(a, tr("WhatsApp: {0}", WHATSAPP)) }
         }
         cr.add(wa)
         body.addCard(cr)

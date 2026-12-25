@@ -33,12 +33,15 @@ class MainActivity : Activity() {
         Triple("reports", "📊", "Reports"), Triple("more", "☰", "More")
     )
 
+    override fun attachBaseContext(base: android.content.Context) = super.attachBaseContext(Lang.wrap(base))
+
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         db = Db.get(this)
         window.statusBarColor = Ui.DARK
 
         val root = FrameLayout(this)
+        root.layoutDirection = if (Lang.urdu) View.LAYOUT_DIRECTION_RTL else View.LAYOUT_DIRECTION_LTR
         root.setBackgroundColor(Ui.BG)
         val col = vbox()
         col.setBackgroundColor(Ui.BG)
@@ -65,7 +68,7 @@ class MainActivity : Activity() {
         fab.elevation = dpf(6f)
         fab.setOnClickListener { Screens.addExpense(this) }
         val fp = FrameLayout.LayoutParams(dp(58), dp(58), Gravity.BOTTOM or Gravity.END)
-        fp.setMargins(0, 0, dp(20), dp(80))
+        fp.marginEnd = dp(20); fp.bottomMargin = dp(80)
         root.addView(fab, fp)
         setContentView(root)
         if (Build.VERSION.SDK_INT >= 35) edgeToEdge(root, fp)
@@ -223,8 +226,8 @@ class MainActivity : Activity() {
     fun subHeader(title: String, action: String? = null, onAction: (() -> Unit)? = null): LinearLayout {
         val h = hbox()
         h.setBackgroundColor(Ui.DARK)
-        h.setPadding(dp(8), dp(14), dp(16), dp(14))
-        val back = tv(" ← ", 22f, Color.WHITE, true)
+        h.setPaddingRelative(dp(8), dp(14), dp(16), dp(14))
+        val back = tv(if (Lang.urdu) " → " else " ← ", 22f, Color.WHITE, true)
         back.setOnClickListener { onBackPressed() }
         h.add(back, w = WRAP)
         h.add(tv(title, 18f, Color.WHITE, true), w = 0, weight = 1f, l = 4)

@@ -19,14 +19,14 @@ class Form(private val a: Activity, private val title: String) {
     private val root = a.vbox()
     private val getters = LinkedHashMap<String, () -> String>()
 
-    init { root.setPadding(a.dp(20), a.dp(8), a.dp(20), a.dp(4)) }
+    init { root.setPaddingRelative(a.dp(20), a.dp(8), a.dp(20), a.dp(4)) }
 
     private fun label(text: String) { root.add(a.tv(text, 12f, Ui.MUTED), t = 10) }
 
     fun text(key: String, label: String, value: String = "", number: Boolean = false, hint: String = ""): Form {
         label(label)
         val e = EditText(a)
-        e.setText(value); e.hint = hint; e.textSize = 16f
+        e.setText(Lang.plain(value)); e.hint = tr(hint); e.textSize = 16f
         e.inputType = if (number) InputType.TYPE_CLASS_NUMBER or InputType.TYPE_NUMBER_FLAG_DECIMAL
         else InputType.TYPE_CLASS_TEXT or InputType.TYPE_TEXT_FLAG_CAP_SENTENCES
         root.add(e)
@@ -47,14 +47,14 @@ class Form(private val a: Activity, private val title: String) {
         label(label)
         var cur = value
         val t = a.tv(if (cur.isEmpty()) "Not set" else Ui.nice(cur), 16f, Ui.TEXT)
-        t.setPadding(a.dp(4), a.dp(12), a.dp(4), a.dp(12))
+        t.setPaddingRelative(a.dp(4), a.dp(12), a.dp(4), a.dp(12))
         t.background = a.getDrawable(android.R.drawable.edit_text)
         t.setOnClickListener {
             val d = Ui.parse(cur) ?: LocalDate.now()
             val dlg = DatePickerDialog(a, { _, y, m, day ->
                 cur = LocalDate.of(y, m + 1, day).toString(); t.text = Ui.nice(cur)
             }, d.year, d.monthValue - 1, d.dayOfMonth)
-            if (optional) dlg.setButton(DialogInterface.BUTTON_NEUTRAL, "Clear") { _, _ -> cur = ""; t.text = "Not set" }
+            if (optional) dlg.setButton(DialogInterface.BUTTON_NEUTRAL, tr("Clear")) { _, _ -> cur = ""; t.text = tr("Not set") }
             dlg.show()
         }
         root.add(t)
@@ -66,7 +66,7 @@ class Form(private val a: Activity, private val title: String) {
     fun choice(key: String, label: String, options: List<Pair<String, String>>, value: String = ""): Form {
         label(label)
         val sp = Spinner(a)
-        val ad = ArrayAdapter(a, android.R.layout.simple_spinner_dropdown_item, options.map { it.second })
+        val ad = ArrayAdapter(a, android.R.layout.simple_spinner_dropdown_item, options.map { tr(it.second) })
         sp.adapter = ad
         val idx = options.indexOfFirst { it.first == value }
         if (idx >= 0) sp.setSelection(idx)
@@ -80,9 +80,9 @@ class Form(private val a: Activity, private val title: String) {
         label(label)
         val all = options + "Other"
         val sp = Spinner(a)
-        sp.adapter = ArrayAdapter(a, android.R.layout.simple_spinner_dropdown_item, all)
+        sp.adapter = ArrayAdapter(a, android.R.layout.simple_spinner_dropdown_item, all.map { tr(it) })
         val e = EditText(a)
-        e.hint = "Type the description"; e.textSize = 16f
+        e.hint = tr("Type the description"); e.textSize = 16f
         e.inputType = InputType.TYPE_CLASS_TEXT or InputType.TYPE_TEXT_FLAG_CAP_SENTENCES
         val idx = options.indexOf(value)
         if (idx >= 0) sp.setSelection(idx)
@@ -100,7 +100,7 @@ class Form(private val a: Activity, private val title: String) {
     }
 
     fun check(key: String, label: String, value: Boolean): Form {
-        val c = CheckBox(a); c.text = label; c.isChecked = value
+        val c = CheckBox(a); c.text = tr(label); c.isChecked = value
         root.add(c, t = 8)
         getters[key] = { if (c.isChecked) "1" else "0" }
         return this
@@ -110,9 +110,9 @@ class Form(private val a: Activity, private val title: String) {
 
     fun show(deleteLabel: String? = null, onDelete: (() -> Unit)? = null, saveLabel: String = "Save", onSave: (Map<String, String>) -> Boolean) {
         val sv = ScrollView(a); sv.addView(root)
-        val b = AlertDialog.Builder(a).setTitle(title).setView(sv)
-            .setPositiveButton(saveLabel, null).setNegativeButton("Cancel", null)
-        if (onDelete != null) b.setNeutralButton(deleteLabel ?: "Delete", null)
+        val b = AlertDialog.Builder(a).setTitle(tr(title)).setView(sv)
+            .setPositiveButton(tr(saveLabel), null).setNegativeButton(tr("Cancel"), null)
+        if (onDelete != null) b.setNeutralButton(tr(deleteLabel ?: "Delete"), null)
         val d = b.create()
         d.setOnShowListener {
             d.getButton(AlertDialog.BUTTON_POSITIVE).setOnClickListener {
@@ -133,16 +133,16 @@ class Form(private val a: Activity, private val title: String) {
             return x
         }
         fun required(a: Activity, v: String?, what: String): Boolean {
-            if (v.isNullOrBlank()) { toast(a, "Please enter $what"); return false }
+            if (v.isNullOrBlank()) { toast(a, tr("Please enter {0}", tr(what))); return false }
             return true
         }
     }
 }
 
-fun toast(a: Activity, msg: String) = Toast.makeText(a, msg, Toast.LENGTH_SHORT).show()
+fun toast(a: Activity, msg: String) = Toast.makeText(a, tr(msg), Toast.LENGTH_SHORT).show()
 
 fun confirm(a: Activity, msg: String, yes: () -> Unit) {
-    AlertDialog.Builder(a).setMessage(msg).setPositiveButton("Yes") { _, _ -> yes() }.setNegativeButton("No", null).show()
+    AlertDialog.Builder(a).setMessage(tr(msg)).setPositiveButton(tr("Yes")) { _, _ -> yes() }.setNegativeButton(tr("No"), null).show()
 }
 
 fun TextView.clickable(f: () -> Unit): TextView { setOnClickListener { f() }; return this }

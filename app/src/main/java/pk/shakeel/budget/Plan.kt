@@ -24,7 +24,7 @@ object Plan {
         val income = db.income(ym)
         val left = income - planned - db.saveTarget
         val c = a.card()
-        c.addView(a.titleRow("Plan for ${ym.format(Ui.MONTH)}", if (planned > 0) "Edit ›" else "Start ›") { month = ym; a.open("plan") })
+        c.addView(a.titleRow(tr("Plan for {0}", ym.format(Ui.MONTH)), if (planned > 0) "Edit ›" else "Start ›") { month = ym; a.open("plan") })
         if (planned <= 0) {
             c.add(a.emptyNote("Plan next month's expenses before your salary arrives: bills, groceries, fees, and anything else."), t = 6)
             return c
@@ -52,7 +52,7 @@ object Plan {
         val sw = a.hbox(); sw.gravity = Gravity.CENTER
         val prev = a.tv("  ‹  ", 22f, Ui.PRIMARY, true); prev.setOnClickListener { month = month.minusMonths(1); a.render() }
         val next = a.tv("  ›  ", 22f, Ui.PRIMARY, true); next.setOnClickListener { month = month.plusMonths(1); a.render() }
-        val lbl = a.tv(ym.format(Ui.MONTH) + when (ym) { YearMonth.now() -> " (this month)"; YearMonth.now().plusMonths(1) -> " (next month)"; else -> "" }, 16f, Ui.TEXT, true)
+        val lbl = a.tv(ym.format(Ui.MONTH) + when (ym) { YearMonth.now() -> tr(" (this month)"); YearMonth.now().plusMonths(1) -> tr(" (next month)"); else -> "" }, 16f, Ui.TEXT, true)
         sw.add(prev, w = WRAP); sw.add(lbl, w = WRAP); sw.add(next, w = WRAP)
         body.add(sw, b = 8)
 
@@ -65,14 +65,14 @@ object Plan {
         // summary
         val s = a.card()
         fun line(label: String, v: String, col: Int = Ui.TEXT, bold: Boolean = false) {
-            val r = a.hbox(); r.setPadding(0, a.dp(3), 0, a.dp(3))
+            val r = a.hbox(); r.setPaddingRelative(0, a.dp(3), 0, a.dp(3))
             r.add(a.tv(label, 13.5f, if (bold) Ui.TEXT else Ui.MUTED, bold), w = 0, weight = 1f)
             r.add(a.tv(v, 14f, col, true), w = WRAP)
             s.add(r)
         }
         line("Expected income", Ui.money(income), Ui.GREEN)
-        line("Planned expenses", "- " + Ui.money(planned), Ui.RED)
-        if (target > 0) line("Savings target", "- " + Ui.money(target), Ui.AMBER)
+        line("Planned expenses", Ui.signed("- ", planned), Ui.RED)
+        if (target > 0) line("Savings target", Ui.signed("- ", target), Ui.AMBER)
         s.add(a.divider(), h = 1, t = 6, b = 6)
         line(if (left >= 0) "Left over" else "Short by", Ui.money(Math.abs(left)), if (left >= 0) Ui.PRIMARY else Ui.RED, true)
         s.add(a.progress(if (income > 0) ((planned + target) / income).toFloat() else 1f, if (left >= 0) Ui.PRIMARY else Ui.RED, 8), t = 8)
@@ -87,7 +87,7 @@ object Plan {
         qr.add(a.button("Add my bills", false) { fillBills(a, ym) }, w = 0, weight = 1f, r = 4)
         qr.add(a.button("Copy last plan", false) { copyPlan(a, ym) }, w = 0, weight = 1f, l = 4)
         q.add(qr, t = 10)
-        q.add(a.button("Use ${ym.minusMonths(1).format(Ui.MONTH)} spending", false) { fromSpending(a, ym) }, t = 8)
+        q.add(a.button(tr("Use {0} spending", ym.minusMonths(1).format(Ui.MONTH)), false) { fromSpending(a, ym) }, t = 8)
         body.addCard(q)
 
         // items grouped by category
@@ -98,17 +98,17 @@ object Plan {
         for ((catId, list) in items.groupBy { it.l("category_id") }) {
             val first = list[0]
             val sum = list.sumOf { it.d("amount") }
-            val h = a.hbox(); h.setPadding(0, a.dp(12), 0, a.dp(4))
-            h.add(a.tv((first.s("icon") + " " + first.s("cat").ifEmpty { "Other" }).trim(), 13.5f, Ui.TEXT, true), w = 0, weight = 1f)
+            val h = a.hbox(); h.setPaddingRelative(0, a.dp(12), 0, a.dp(4))
+            h.add(a.tv((first.s("icon") + " " + tr(first.s("cat").ifEmpty { "Other" })).trim(), 13.5f, Ui.TEXT, true), w = 0, weight = 1f)
             if (isPast) {
                 val sp = actual[catId] ?: 0.0
-                h.add(a.tv("spent ${Ui.plain(sp)} / ${Ui.plain(sum)}", 12f, if (sp > sum) Ui.RED else Ui.GREEN, true), w = WRAP)
+                h.add(a.tv(tr("spent {0} / {1}", Ui.plain(sp), Ui.plain(sum)), 12f, if (sp > sum) Ui.RED else Ui.GREEN, true), w = WRAP)
             } else h.add(a.tv(Ui.money(sum), 13f, Ui.TEXT, true), w = WRAP)
             c.add(h)
             if (isPast && sum > 0) c.add(a.progress(((actual[catId] ?: 0.0) / sum).toFloat(), if ((actual[catId] ?: 0.0) > sum) Ui.RED else Ui.PRIMARY, 6), b = 4)
             for (it in list) {
-                val r = a.hbox(); r.setPadding(a.dp(8), a.dp(7), 0, a.dp(7))
-                r.add(a.tv("• " + it.s("name"), 13.5f).ellipsize1(), w = 0, weight = 1f)
+                val r = a.hbox(); r.setPaddingRelative(a.dp(8), a.dp(7), 0, a.dp(7))
+                r.add(a.tv("• " + tr(it.s("name")), 13.5f).ellipsize1(), w = 0, weight = 1f)
                 r.add(a.tv(Ui.money(it.d("amount")), 13.5f, Ui.MUTED), w = WRAP)
                 r.setOnClickListener { _ -> editItem(a, it) }
                 c.add(r)
@@ -128,8 +128,8 @@ object Plan {
 
     fun editItem(a: MainActivity, x: Row?) {
         val db = a.db
-        val cats = db.categories().map { it.s("id") to (it.s("icon") + " " + it.s("name")) }
-        Form(a, if (x == null) "Add to ${month.format(Ui.MONTH)} plan" else "Edit planned item")
+        val cats = db.categories().map { it.s("id") to (it.s("icon") + " " + tr(it.s("name"))) }
+        Form(a, if (x == null) tr("Add to {0} plan", month.format(Ui.MONTH)) else "Edit planned item")
             .text("name", "What for?", x?.s("name") ?: "", hint = "e.g. Monthly groceries")
             .text("amount", "Amount (Rs)", x?.let { Ui.num(it.d("amount")) } ?: "", number = true)
             .choice("cat", "Category", cats, x?.s("category_id") ?: "")
@@ -154,28 +154,28 @@ object Plan {
         for (l in db.loans()) {
             val left = l.d("total") - l.d("paid")
             val inst = Math.min(l.d("installment"), left)
-            val name = "Repay " + l.s("person")
-            if (inst > 0 && !exists(db, ym, name)) { db.insert("plan", "month" to ym.toString(), "name" to name, "amount" to inst, "category_id" to 0L); n++ }
+            val name = Lang.plain(tr("Repay {0}", l.s("person")))
+            if (inst > 0 && !exists(db, ym, name) && !exists(db, ym, "Repay " + l.s("person"))) { db.insert("plan", "month" to ym.toString(), "name" to name, "amount" to inst, "category_id" to 0L); n++ }
         }
-        toast(a, if (n == 0) "No new bills to add (add them in More → Recurring bills)" else "Added $n item${if (n == 1) "" else "s"}")
+        toast(a, if (n == 0) "No new bills to add (add them in More → Recurring bills)" else tr("Added {0} item{1}", n, if (n == 1) "" else "s"))
         a.refresh()
     }
 
     private fun copyPlan(a: MainActivity, ym: YearMonth) {
         val db = a.db
         val src = items(db, ym.minusMonths(1))
-        if (src.isEmpty()) { toast(a, "No plan for ${ym.minusMonths(1).format(Ui.MONTH)}"); return }
+        if (src.isEmpty()) { toast(a, tr("No plan for {0}", ym.minusMonths(1).format(Ui.MONTH))); return }
         var n = 0
         for (it in src) if (!exists(db, ym, it.s("name"))) {
             db.insert("plan", "month" to ym.toString(), "name" to it.s("name"), "amount" to it.d("amount"), "category_id" to it.l("category_id")); n++
         }
-        toast(a, "Copied $n item${if (n == 1) "" else "s"}"); a.refresh()
+        toast(a, tr("Copied {0} item{1}", n, if (n == 1) "" else "s")); a.refresh()
     }
 
     private fun fromSpending(a: MainActivity, ym: YearMonth) {
         val db = a.db
         val rows = db.spentByCategory(ym.minusMonths(1)).filter { it.d("spent") > 0 }
-        if (rows.isEmpty()) { toast(a, "No spending recorded in ${ym.minusMonths(1).format(Ui.MONTH)}"); return }
+        if (rows.isEmpty()) { toast(a, tr("No spending recorded in {0}", ym.minusMonths(1).format(Ui.MONTH))); return }
         var n = 0
         for (r in rows) {
             val name = r.s("name")
@@ -183,15 +183,15 @@ object Plan {
             val rounded = Math.ceil(r.d("spent") / 500.0) * 500.0
             db.insert("plan", "month" to ym.toString(), "name" to name, "amount" to rounded, "category_id" to r.l("id")); n++
         }
-        toast(a, "Added $n categor${if (n == 1) "y" else "ies"} (rounded up to the nearest Rs 500)"); a.refresh()
+        toast(a, tr("Added {0} categor{1} (rounded up to the nearest Rs 500)", n, if (n == 1) "y" else "ies")); a.refresh()
     }
 
     private fun applyBudgets(a: MainActivity, ym: YearMonth) {
-        confirm(a, "Set category budgets from the ${ym.format(Ui.MONTH)} plan? Categories that aren't in the plan keep their current budget.") {
+        confirm(a, tr("Set category budgets from the {0} plan? Categories that aren't in the plan keep their current budget.", ym.format(Ui.MONTH))) {
             val db = a.db
             val sums = items(db, ym).filter { it.l("category_id") > 0 }.groupBy { it.l("category_id") }
             for ((id, list) in sums) db.update("category", id, "budget" to list.sumOf { it.d("amount") })
-            toast(a, "Budgets updated for ${sums.size} categor${if (sums.size == 1) "y" else "ies"}")
+            toast(a, tr("Budgets updated for {0} categor{1}", sums.size, if (sums.size == 1) "y" else "ies"))
             a.refresh()
         }
     }
