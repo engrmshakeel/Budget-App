@@ -32,7 +32,7 @@ object More {
         group(listOf(
             Triple("🔔", "Recurring bills", "bills"),
             Triple("💳", "Credit cards", "cards"),
-            Triple("🤝", "Loans to pay (per person)", "loans"),
+            Triple("🤝", "Loans (per person)", "loans"),
             Triple("✅", "To-do list", "todo"),
             Triple("🗓️", "Next month expense plan", "plan"),
             Triple("💻", "Company work & PDF reports", "work")
@@ -116,7 +116,7 @@ object More {
         val list = a.db.bills()
         val c = a.card()
         c.addView(a.titleRow("Monthly bills", "Total ${Ui.money(list.sumOf { it.d("amount") })}"))
-        if (list.isEmpty()) c.add(a.emptyNote("Add Electric, Gas, WiFi, rent, school fees or subscriptions. You'll get a reminder before each due date."), t = 6)
+        if (list.isEmpty()) c.add(a.emptyNote("Add Electric, Gas, Water, WiFi, rent, school fees or subscriptions. You'll get a reminder before each due date."), t = 6)
         list.forEachIndexed { i, b -> if (i > 0) c.add(a.divider(), h = 1); c.add(billRow(a, b, billDue(b))) }
         presetRow(a)?.let { c.add(a.tv("Quick add", 12f, Ui.MUTED), t = 12); c.add(it, t = 6) }
         body.addCard(c)
@@ -124,21 +124,25 @@ object More {
     }
 
     /** Common household bills offered as one-tap presets: name, category name. */
-    val PRESETS = listOf(Triple("⚡", "Electric", "Electricity"), Triple("🔥", "Gas", "Gas"), Triple("📶", "WiFi", "WiFi / Internet"))
+    val PRESETS = listOf(Triple("⚡", "Electric", "Electricity"), Triple("🔥", "Gas", "Gas"), Triple("💧", "Water", "Water"), Triple("📶", "WiFi", "WiFi / Internet"))
 
     /** Buttons for preset bills not added yet; null when all exist. */
     fun presetRow(a: MainActivity): View? {
         val names = a.db.bills().map { it.s("name").lowercase() }
         val missing = PRESETS.filter { p -> names.none { it.startsWith(p.second.lowercase()) } }
         if (missing.isEmpty()) return null
-        val r = a.hbox()
-        missing.forEachIndexed { i, p ->
-            r.add(a.button("${p.first} ${p.second}", false) {
-                val cat = a.db.categories().firstOrNull { it.s("name") == p.third }?.s("id") ?: ""
-                editBill(a, null, p.second, cat)
-            }, w = 0, weight = 1f, l = if (i > 0) 4 else 0, r = if (i < missing.size - 1) 4 else 0)
+        val box = a.vbox()
+        missing.chunked(2).forEachIndexed { n, pair ->
+            val r = a.hbox()
+            pair.forEachIndexed { i, p ->
+                r.add(a.button("${p.first} ${p.second}", false) {
+                    val cat = a.db.categories().firstOrNull { it.s("name") == p.third }?.s("id") ?: ""
+                    editBill(a, null, p.second, cat)
+                }, w = 0, weight = 1f, l = if (i > 0) 4 else 0, r = if (i < pair.size - 1) 4 else 0)
+            }
+            box.add(r, t = if (n > 0) 8 else 0)
         }
-        return r
+        return box
     }
 
     fun editBill(a: MainActivity, b: Row?, presetName: String = "", presetCat: String = "") {
@@ -306,7 +310,8 @@ object More {
     }
 
     // ---------------- Loans (per person) ----------------
-    fun loanRow(a: MainActivity, l: Row, i: Int): View {
+    fun loanRow(a: MainActivity, l: Row, i: Int, side: LoanSide): View {
+        val paidWord = if (side == LoanSide.OWE) "paid" else "received"
         val col = Ui.PALETTE[(i + 2) % Ui.PALETTE.size]
         val left = l.d("total") - l.d("paid")
         val r = a.hbox(); r.setPadding(0, a.dp(8), 0, a.dp(8))
@@ -317,32 +322,36 @@ object More {
         val mid = a.vbox()
         mid.add(a.tv(l.s("person") + if (l.s("relation").isNotEmpty()) " (${l.s("relation")})" else "", 14f).ellipsize1())
         val next = Ui.parse(l.s("next_date"))
-        val sub = StringBuilder("${Ui.money(l.d("paid"))} of ${Ui.plain(l.d("total"))} paid")
-        if (left <= 0.5) sub.append(" · fully paid ✓")
+        val sub = StringBuilder("${Ui.money(l.d("paid"))} of ${Ui.plain(l.d("total"))} $paidWord")
+        if (left <= 0.5) sub.append(" · fully $paidWord ✓")
         else if (next != null) sub.append(" · next" + (if (l.d("installment") > 0) " ${Ui.money(l.d("installment"))}" else "") + " on ${next.format(Ui.DAY)}")
         else if (l.d("installment") > 0) sub.append(" · ${Ui.money(l.d("installment"))}/month")
         mid.add(a.tv(sub.toString(), 11.5f, if (next != null && left > 0.5 && next.isBefore(LocalDate.now())) Ui.RED else Ui.MUTED), t = 2)
         mid.add(a.progress(if (l.d("total") > 0) (l.d("paid") / l.d("total")).toFloat() else 0f, col, 6), t = 6)
         r.add(mid, w = 0, weight = 1f)
         r.add(a.tv(Ui.money(Math.max(0.0, left)), 13.5f, if (left > 0.5) Ui.TEXT else Ui.GREEN, true), w = WRAP, l = 10)
-        r.setOnClickListener { loanMenu(a, l) }
+        r.setOnClickListener { loanMenu(a, l, side) }
         return r
     }
 
-    private fun loanMenu(a: MainActivity, l: Row) {
+    private fun loanMenu(a: MainActivity, l: Row, side: LoanSide) {
         android.app.AlertDialog.Builder(a).setTitle(l.s("person"))
-            .setItems(arrayOf("Record a repayment", "Add payment to to-do list", "See repayments", "Edit loan")) { _, w ->
-                when (w) { 0 -> loanPayment(a, l, null); 1 -> loanTodo(a, l); 2 -> loanHistory(a, l); else -> editLoan(a, l) }
+            .setItems(if (side == LoanSide.OWE) arrayOf("Record a repayment", "Add payment to to-do list", "See repayments", "Edit loan")
+                else arrayOf("Record money received", "Add to to-do list", "See money received", "Edit loan")) { _, w ->
+                when (w) { 0 -> loanPayment(a, l, null, side); 1 -> loanTodo(a, l, side); 2 -> loanHistory(a, l, side); else -> editLoan(a, l, side) }
             }.show()
     }
 
+    private fun loanTodoTitle(amount: Double, person: String, side: LoanSide) =
+        if (side == LoanSide.OWE) "Repay ${Ui.money(amount)} to $person" else "Collect ${Ui.money(amount)} from $person"
+
     /** Puts the next repayment of a loan on the to-do list. */
-    private fun loanTodo(a: MainActivity, l: Row) {
+    private fun loanTodo(a: MainActivity, l: Row, side: LoanSide) {
         val left = l.d("total") - l.d("paid")
-        if (left <= 0.5) { toast(a, "This loan is fully paid"); return }
+        if (left <= 0.5) { toast(a, if (side == LoanSide.OWE) "This loan is fully paid" else "This loan is fully received"); return }
         val amt = if (l.d("installment") > 0) Math.min(l.d("installment"), left) else left
         Form(a, "Add to to-do list")
-            .text("title", "To-do", "Repay ${Ui.money(amt)} to ${l.s("person")}")
+            .text("title", "To-do", loanTodoTitle(amt, l.s("person"), side))
             .date("due", "Due date", l.s("next_date").ifEmpty { LocalDate.now().toString() })
             .show(saveLabel = "Add") { v ->
                 if (!Form.required(a, v["title"], "a title")) return@show false
@@ -353,71 +362,84 @@ object More {
             }
     }
 
-    private fun loanHistory(a: MainActivity, l: Row) {
-        val pays = a.db.q("SELECT * FROM loan_payment WHERE loan_id=? ORDER BY date DESC, id DESC", l.l("id"))
-        if (pays.isEmpty()) { toast(a, "No repayments yet"); return }
+    private fun loanHistory(a: MainActivity, l: Row, side: LoanSide) {
+        val pays = a.db.q("SELECT * FROM ${side.payTable} WHERE loan_id=? ORDER BY date DESC, id DESC", l.l("id"))
+        if (pays.isEmpty()) { toast(a, if (side == LoanSide.OWE) "No repayments yet" else "Nothing received yet"); return }
         val labels = pays.map { Ui.nice(it.s("date")) + "  ·  " + Ui.money(it.d("amount")) + if (it.s("note").isNotEmpty()) "  ·  " + it.s("note") else "" }.toTypedArray()
-        android.app.AlertDialog.Builder(a).setTitle("Repayments to ${l.s("person")}")
-            .setItems(labels) { _, w -> loanPayment(a, l, pays[w]) }.setNegativeButton("Close", null).show()
+        android.app.AlertDialog.Builder(a).setTitle(if (side == LoanSide.OWE) "Repayments to ${l.s("person")}" else "Received from ${l.s("person")}")
+            .setItems(labels) { _, w -> loanPayment(a, l, pays[w], side) }.setNegativeButton("Close", null).show()
     }
 
     fun loans(a: MainActivity): View {
-        val list = a.db.loans()
         val body = a.vbox(); body.add(View(a), h = a.dp(12))
-        val c = a.card()
-        val open = list.filter { it.d("total") - it.d("paid") > 0.5 }
-        c.addView(a.titleRow("You owe", Ui.money(open.sumOf { it.d("total") - it.d("paid") })))
-        if (list.isEmpty()) c.add(a.emptyNote("Add money you borrowed from a friend, relative, or a salary advance from your office, and track repayments per person."), t = 6)
-        list.forEachIndexed { i, l -> if (i > 0) c.add(a.divider(), h = 1); c.add(loanRow(a, l, i)) }
-        body.addCard(c)
-        body.add(a.tv("Repayments are counted as money going out in the month you pay them.", 12f, Ui.MUTED), l = 18, r = 18)
-        return a.pageOf(a.subHeader("Loans to pay", "+ Add") { editLoan(a, null) }, body)
+        fun section(side: LoanSide, title: String, empty: String, note: String) {
+            val list = a.db.loans(side)
+            val c = a.card()
+            c.addView(a.titleRow(title, Ui.money(list.sumOf { Math.max(0.0, it.d("total") - it.d("paid")) })))
+            if (list.isEmpty()) c.add(a.emptyNote(empty), t = 6)
+            list.forEachIndexed { i, l -> if (i > 0) c.add(a.divider(), h = 1); c.add(loanRow(a, l, i, side)) }
+            c.add(a.button(if (side == LoanSide.OWE) "+ Money I borrowed" else "+ Money someone borrowed from me", false) { editLoan(a, null, side) }, t = 10)
+            body.addCard(c)
+            body.add(a.tv(note, 12f, Ui.MUTED), l = 18, r = 18, b = 16)
+        }
+        section(LoanSide.OWE, "You owe", "Add money you borrowed from a friend, relative, or a salary advance from your office, and track repayments per person.",
+            "Repayments are counted as money going out in the month you pay them.")
+        section(LoanSide.LENT, "Others owe you", "Add money someone borrowed from you, and track what they pay back.",
+            "This is a record only. It doesn't change your income, expenses or remaining money.")
+        return a.pageOf(a.subHeader("Loans", "+ Add") { addLoan(a) }, body)
     }
 
-    fun editLoan(a: MainActivity, l: Row?) {
+    private fun addLoan(a: MainActivity) {
+        android.app.AlertDialog.Builder(a).setTitle("Add loan")
+            .setItems(arrayOf("I borrowed money", "Someone borrowed from me")) { _, w -> editLoan(a, null, if (w == 0) LoanSide.OWE else LoanSide.LENT) }.show()
+    }
+
+    fun editLoan(a: MainActivity, l: Row?, side: LoanSide) {
         val db = a.db
-        Form(a, if (l == null) "Add loan" else "Edit loan")
-            .text("person", "Person / lender", l?.s("person") ?: "", hint = "e.g. Imran")
-            .text("rel", "Relation (optional)", l?.s("relation") ?: "", hint = "friend, brother, office…")
-            .text("total", "Total amount borrowed (Rs)", l?.let { Ui.num(it.d("total")) } ?: "", number = true)
+        val owe = side == LoanSide.OWE
+        Form(a, if (l != null) "Edit loan" else if (owe) "Money you borrowed" else "Money someone borrowed from you")
+            .text("person", if (owe) "Person / lender" else "Who borrowed from you?", l?.s("person") ?: "", hint = "e.g. Imran")
+            .text("rel", "Relation (optional)", l?.s("relation") ?: "", hint = if (owe) "friend, brother, office…" else "friend, brother, colleague…")
+            .text("total", if (owe) "Total amount borrowed (Rs)" else "Total amount you gave (Rs)", l?.let { Ui.num(it.d("total")) } ?: "", number = true)
             .text("inst", "Monthly installment (Rs, optional)", l?.let { Ui.num(it.d("installment")) } ?: "", number = true)
-            .date("next", "Next payment date (optional)", l?.s("next_date") ?: "", optional = true)
-            .check("todo", "Add the next payment to my to-do list", false)
+            .date("next", if (owe) "Next payment date (optional)" else "Date they will pay you (optional)", l?.s("next_date") ?: "", optional = true)
+            .check("todo", if (owe) "Add the next payment to my to-do list" else "Add collecting this to my to-do list", false)
             .text("note", "Note (optional)", l?.s("note") ?: "")
             .show(onDelete = if (l == null) null else ({
-                db.exec("DELETE FROM loan_payment WHERE loan_id=?", l.l("id")); db.delete("loan", l.l("id")); a.refresh()
+                db.exec("DELETE FROM ${side.payTable} WHERE loan_id=?", l.l("id")); db.delete(side.table, l.l("id")); a.refresh()
             })) { v ->
                 if (!Form.required(a, v["person"], "the person's name")) return@show false
                 val total = Form.amount(a, v["total"]) ?: return@show false
                 val p = arrayOf<Pair<String, Any?>>("person" to v["person"], "relation" to v["rel"], "total" to total,
                     "installment" to (v["inst"]?.replace(",", "")?.toDoubleOrNull() ?: 0.0), "next_date" to v["next"], "note" to v["note"])
-                if (l == null) db.insert("loan", *p) else db.update("loan", l.l("id"), *p)
+                if (l == null) db.insert(side.table, *p) else db.update(side.table, l.l("id"), *p)
                 if (v["todo"] == "1") {
                     val inst = v["inst"]?.replace(",", "")?.toDoubleOrNull() ?: 0.0
                     val amt = if (inst > 0) Math.min(inst, total) else total
                     val due = Ui.parse(v["next"] ?: "") ?: LocalDate.now()
-                    db.insert("todo", "title" to "Repay ${Ui.money(amt)} to ${v["person"]}", "due" to due.toString(), "month" to YearMonth.from(due).toString(), "done" to 0)
+                    db.insert("todo", "title" to loanTodoTitle(amt, v["person"] ?: "", side), "due" to due.toString(), "month" to YearMonth.from(due).toString(), "done" to 0)
                 }
                 a.refresh(); true
             }
     }
 
-    private fun loanPayment(a: MainActivity, l: Row, p: Row?) {
+    private fun loanPayment(a: MainActivity, l: Row, p: Row?, side: LoanSide) {
         val db = a.db
         val left = l.d("total") - l.d("paid")
-        Form(a, if (p == null) "Repay ${l.s("person")}" else "Edit repayment")
+        Form(a, if (side == LoanSide.OWE) (if (p == null) "Repay ${l.s("person")}" else "Edit repayment")
+            else (if (p == null) "Received from ${l.s("person")}" else "Edit money received"))
             .text("amount", "Amount (Rs)", p?.let { Ui.num(it.d("amount")) } ?: Ui.num(if (l.d("installment") > 0) Math.min(l.d("installment"), left) else Math.max(0.0, left)), number = true)
             .date("date", "Date", p?.s("date") ?: LocalDate.now().toString())
             .text("note", "Note (optional)", p?.s("note") ?: "")
-            .show(onDelete = if (p == null) null else ({ db.delete("loan_payment", p.l("id")); a.refresh() })) { v ->
+            .show(onDelete = if (p == null) null else ({ db.delete(side.payTable, p.l("id")); a.refresh() })) { v ->
                 val amt = Form.amount(a, v["amount"]) ?: return@show false
                 val x = arrayOf<Pair<String, Any?>>("loan_id" to l.l("id"), "amount" to amt, "date" to v["date"], "note" to v["note"])
                 if (p == null) {
-                    db.insert("loan_payment", *x)
+                    db.insert(side.payTable, *x)
                     // move the next due date forward one month
                     val nd = Ui.parse(l.s("next_date"))
-                    if (nd != null) db.update("loan", l.l("id"), "next_date" to nd.plusMonths(1).toString())
-                } else db.update("loan_payment", p.l("id"), *x)
+                    if (nd != null) db.update(side.table, l.l("id"), "next_date" to nd.plusMonths(1).toString())
+                } else db.update(side.payTable, p.l("id"), *x)
                 a.refresh(); true
             }
     }

@@ -49,6 +49,14 @@ object Reminders {
             val days = ChronoUnit.DAYS.between(today, nd)
             if (days in 0..2) lines.add("Repay ${l.s("person")}" + (if (l.d("installment") > 0) " ${Ui.money(l.d("installment"))}" else "") + if (days == 0L) " today" else " in $days days")
         }
+        for (l in db.loans(LoanSide.LENT)) {
+            val nd = Ui.parse(l.s("next_date")) ?: continue
+            val left = l.d("total") - l.d("paid")
+            if (left <= 0.5) continue
+            val days = ChronoUnit.DAYS.between(today, nd)
+            val amt = if (l.d("installment") > 0) Math.min(l.d("installment"), left) else left
+            if (days in 0..2) lines.add("${l.s("person")} is due to pay you back ${Ui.money(amt)} " + if (days == 0L) "today" else "in $days day${if (days == 1L) "" else "s"}")
+        }
         for (t in db.todos(YearMonth.now())) {
             if (t.i("done") == 1) continue
             val d = Ui.parse(t.s("due")) ?: continue

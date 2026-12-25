@@ -318,7 +318,7 @@ object Freelance {
         val filter = if (companyId > 0) " AND w.client_id=$companyId" else ""
         val work = db.q("$WORK_SQL WHERE w.date>=? AND w.date<=?$filter ORDER BY w.date, w.id", f, t)
         val tot = Totals(work)
-        val name = db.userName.ifEmpty { "Freelancer" }
+        val name = db.userName.ifBlank { "Freelancer" }
         val df = DateTimeFormatter.ofPattern("d MMM yyyy")
         val sdf = DateTimeFormatter.ofPattern("d MMM yy")
 
@@ -352,7 +352,7 @@ object Freelance {
         fun footer() {
             y = H - 28f
             text("Generated on ${LocalDate.now().format(df)}", M, 9f, muted)
-            text("Muhammad Shakeel · WhatsApp ${More.WHATSAPP}", colAmt, 9f, muted, right = true)
+            if (db.userName.isNotBlank()) text(db.userName, colAmt, 9f, muted, right = true, maxW = 300f)
         }
         fun newPage(first: Boolean) {
             if (pageNo > 0) { footer(); doc.finishPage(page) }

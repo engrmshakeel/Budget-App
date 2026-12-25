@@ -68,7 +68,8 @@ object Screens {
         Freelance.homeCard(a)?.let { body.addCard(it) }
         body.addCard(todoCard(a, 5))
         cardSummary(a)?.let { body.addCard(it) }
-        loansSummary(a)?.let { body.addCard(it) }
+        loansSummary(a, LoanSide.OWE)?.let { body.addCard(it) }
+        loansSummary(a, LoanSide.LENT)?.let { body.addCard(it) }
         body.addCard(categoryCard(a, ym, "Reports ›") { a.tab = "reports"; a.render() })
         budgetsCard(a)?.let { body.addCard(it) }
         body.addCard(Plan.homeCard(a))
@@ -137,21 +138,23 @@ object Screens {
         return c
     }
 
-    fun loansSummary(a: MainActivity): View? {
-        val loans = a.db.loans().filter { it.d("total") - it.d("paid") > 0.5 }
+    fun loansSummary(a: MainActivity, side: LoanSide): View? {
+        val owe = side == LoanSide.OWE
+        val textCol = if (owe) 0xFFB83232.toInt() else 0xFF0F6B58.toInt()
+        val loans = a.db.loans(side).filter { it.d("total") - it.d("paid") > 0.5 }
         if (loans.isEmpty()) return null
         val c = a.card()
-        c.addView(a.titleRow("Loans to pay", "All ›") { a.open("loans") })
+        c.addView(a.titleRow(if (owe) "Loans to pay" else "Loans to receive", "All ›") { a.open("loans") })
         val total = loans.sumOf { it.d("total") - it.d("paid") }
         val tot = a.hbox()
-        tot.background = rounded(0xFFFDECEC.toInt(), a.dpf(10f))
+        tot.background = rounded(if (owe) 0xFFFDECEC.toInt() else 0xFFE7F5F0.toInt(), a.dpf(10f))
         tot.setPadding(a.dp(12), a.dp(8), a.dp(12), a.dp(8))
-        tot.add(a.tv("Total you owe", 12.5f, 0xFFB83232.toInt()), w = 0, weight = 1f)
-        tot.add(a.tv(Ui.money(total), 13f, 0xFFB83232.toInt(), true), w = WRAP)
+        tot.add(a.tv(if (owe) "Total you owe" else "Total others owe you", 12.5f, textCol), w = 0, weight = 1f)
+        tot.add(a.tv(Ui.money(total), 13f, textCol, true), w = WRAP)
         c.add(tot, t = 10, b = 4)
         loans.take(4).forEachIndexed { i, l ->
             if (i > 0) c.add(a.divider(), h = 1)
-            c.add(More.loanRow(a, l, i))
+            c.add(More.loanRow(a, l, i, side))
         }
         return c
     }

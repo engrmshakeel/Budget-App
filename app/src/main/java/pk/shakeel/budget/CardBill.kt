@@ -102,6 +102,9 @@ object CardBill {
 /** What's new, per version; shown once after an update and from About. */
 object Changelog {
     val NOTES = linkedMapOf(
+        "1.16" to listOf("Loans: you can now also add money someone borrowed from you, and record what they pay back.",
+            "Water bill added to the quick-add bills, with its own Water category.",
+            "PDF reports now show your own name (set it in More → Salary & profile)."),
         "1.15" to listOf("Updated for Android 15 and 16: screens now fit neatly around the status bar, navigation bar and keyboard on new phones."),
         "1.14" to listOf("Google Drive backup has been removed. Save backups as a file on your phone (More → Backup)."),
         "1.12" to listOf("Every company project now counts as income as soon as you add it, in the month of its date. Paid / Not Paid is only for your record in Company work.",

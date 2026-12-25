@@ -11,7 +11,7 @@ App design by **Muhammad Shakeel** · WhatsApp 03184097608
 - **Category budgets** with warnings at 80% and when you go over
 - **Recurring bills** (rent, utilities, internet, fees). "Mark as paid" adds the expense automatically
 - **Credit cards**: outstanding balance, limit used, due date, minimum due and payments
-- **Loans to pay, per person**: total owed, repayments, next payment date
+- **Loans, per person**: money you borrowed (total owed, repayments, next payment date) and money others borrowed from you (total to receive, money received)
 - **To-do list** for the month, with unfinished items carried over
 - **Next month expense plan**: planned items per category, income vs plan, plan vs actual, quick fill from bills / last plan / last month's spending, and turn a plan into budgets
 - **Savings** tab: monthly target, goals with progress, add / withdraw, and a monthly chart
