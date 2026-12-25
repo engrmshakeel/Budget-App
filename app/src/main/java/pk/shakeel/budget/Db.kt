@@ -16,16 +16,24 @@ class Row(val m: Map<String, Any?>) {
     fun i(k: String): Int = l(k).toInt()
 }
 
-class Db private constructor(ctx: Context) : SQLiteOpenHelper(ctx, "budget.db", null, 9) {
+/** Direction of a loan: money the user borrowed, or money someone borrowed from the user. */
+enum class LoanSide(val table: String, val payTable: String) {
+    OWE("loan", "loan_payment"), LENT("lent", "lent_payment")
+}
+
+class Db private constructor(ctx: Context) : SQLiteOpenHelper(ctx, "budget.db", null, 10) {
 
     companion object {
         const val PLAN_DDL = "CREATE TABLE IF NOT EXISTS plan(id INTEGER PRIMARY KEY AUTOINCREMENT, month TEXT, name TEXT, category_id INTEGER, amount REAL)"
+        /** Money other people borrowed from the user. Same columns as loan / loan_payment, see [LoanSide]. */
+        const val LENT_DDL = "CREATE TABLE IF NOT EXISTS lent(id INTEGER PRIMARY KEY AUTOINCREMENT, person TEXT, relation TEXT, total REAL, next_date TEXT, installment REAL DEFAULT 0, note TEXT)"
+        const val LENT_PAYMENT_DDL = "CREATE TABLE IF NOT EXISTS lent_payment(id INTEGER PRIMARY KEY AUTOINCREMENT, loan_id INTEGER, amount REAL, date TEXT, note TEXT)"
         @Volatile private var inst: Db? = null
         fun get(ctx: Context): Db = inst ?: synchronized(this) { inst ?: Db(ctx.applicationContext).also { inst = it } }
 
         val TABLES = listOf(
             "settings", "category", "expense", "income", "bill", "card", "card_payment",
-            "loan", "loan_payment", "todo", "goal", "saving", "plan", "client", "work", "client_payment"
+            "loan", "loan_payment", "lent", "lent_payment", "todo", "goal", "saving", "plan", "client", "work", "client_payment"
         )
     }
 
@@ -46,11 +54,12 @@ class Db private constructor(ctx: Context) : SQLiteOpenHelper(ctx, "budget.db", 
         )
         for (s in ddl) db.execSQL(s)
         db.execSQL(PLAN_DDL)
+        db.execSQL(LENT_DDL); db.execSQL(LENT_PAYMENT_DDL)
         CardBill.ensureCategory(db)
         CardBill.ensureCategory(db, CardBill.SPENDING, "🛍️")
         db.execSQL(Freelance.DDL_CLIENT); db.execSQL(Freelance.DDL_WORK); db.execSQL(Freelance.DDL_PAY)
         val cats = listOf(
-            "Groceries" to "🛒", "Rent" to "🏠", "Electricity" to "⚡", "Gas" to "🔥", "WiFi / Internet" to "📶",
+            "Groceries" to "🛒", "Rent" to "🏠", "Electricity" to "⚡", "Gas" to "🔥", "Water" to "💧", "WiFi / Internet" to "📶",
             "Fuel / Transport" to "⛽", "Mobile" to "📱", "Food & Dining" to "🍽️", "Health" to "💊", "Education" to "🎓",
             "Family support" to "👪", "Shopping" to "🛍️", "Other" to "📦"
         )
@@ -72,6 +81,11 @@ class Db private constructor(ctx: Context) : SQLiteOpenHelper(ctx, "budget.db", 
         if (oldVersion < 7) Freelance.migrateV7(db)
         if (oldVersion < 8) CardBill.migrateV8(db)
         if (oldVersion < 9) CardBill.migrateV9(db)
+        if (oldVersion < 10) {
+            // v1.16: money lent to others, and a Water category for the water bill
+            db.execSQL(LENT_DDL); db.execSQL(LENT_PAYMENT_DDL)
+            CardBill.ensureCategory(db, "Water", "💧")
+        }
         if (oldVersion < 3) {
             // v1.2: split Utilities into Electricity, Gas and WiFi
             db.execSQL("UPDATE category SET name='Electricity', icon='⚡' WHERE name='Utilities'")
@@ -185,8 +199,8 @@ class Db private constructor(ctx: Context) : SQLiteOpenHelper(ctx, "budget.db", 
         return opening + charges - paid
     }
 
-    fun loans() = q(
-        "SELECT l.*, IFNULL((SELECT SUM(amount) FROM loan_payment p WHERE p.loan_id=l.id),0) AS paid FROM loan l ORDER BY l.id"
+    fun loans(side: LoanSide = LoanSide.OWE) = q(
+        "SELECT l.*, IFNULL((SELECT SUM(amount) FROM ${side.payTable} p WHERE p.loan_id=l.id),0) AS paid FROM ${side.table} l ORDER BY l.id"
     )
 
     fun goals() = q(

@@ -96,14 +96,14 @@ object Freelance {
     private fun totalsView(a: MainActivity, t: Totals): View {
         val box = a.vbox()
         box.background = rounded(Ui.BG, a.dpf(12f))
-        box.setPadding(a.dp(12), a.dp(8), a.dp(12), a.dp(8))
+        box.setPaddingRelative(a.dp(12), a.dp(8), a.dp(12), a.dp(8))
         fun line(label: String, v: Double, col: Int, bold: Boolean = false) {
-            val r = a.hbox(); r.setPadding(0, a.dp(3), 0, a.dp(3))
+            val r = a.hbox(); r.setPaddingRelative(0, a.dp(3), 0, a.dp(3))
             r.add(a.tv(label, 13f, if (bold) Ui.TEXT else Ui.MUTED, bold), w = 0, weight = 1f)
             r.add(a.tv(Ui.money(v), 13.5f, col, true), w = WRAP)
             box.add(r)
         }
-        line("Total (${t.count} project${if (t.count == 1) "" else "s"})", t.all, Ui.TEXT, true)
+        line(tr("Total ({0} project{1})", t.count, if (t.count == 1) "" else "s"), t.all, Ui.TEXT, true)
         line("Paid", t.paid, statusColor(PAID)); line("Not Paid", t.unpaid, statusColor(NOT_PAID))
         return box
     }
@@ -147,8 +147,8 @@ object Freelance {
         list.forEachIndexed { i, co ->
             if (i > 0) cc.add(a.divider(), h = 1)
             val unpaid = co.d("unpaid")
-            val right = a.tv(if (unpaid > 0.5) "Not Paid " + Ui.money(unpaid) else "All clear", 12.5f, if (unpaid > 0.5) Ui.RED else Ui.GREEN, true)
-            val row = a.listRow(initial(a, co.s("name"), i), co.s("name"), "${co.i("projects")} project${if (co.i("projects") == 1) "" else "s"} · ${Ui.money(co.d("total"))}", right)
+            val right = a.tv(if (unpaid > 0.5) tr("Not Paid {0}", Ui.money(unpaid)) else "All clear", 12.5f, if (unpaid > 0.5) Ui.RED else Ui.GREEN, true)
+            val row = a.listRow(initial(a, co.s("name"), i), co.s("name"), tr("{0} project{1} · {2}", co.i("projects"), if (co.i("projects") == 1) "" else "s", Ui.money(co.d("total"))), right)
             row.setOnClickListener { a.open("client:" + co.s("id")) }
             cc.add(row)
         }
@@ -156,7 +156,7 @@ object Freelance {
 
         // projects this month + totals at the end
         val wc = a.card()
-        wc.addView(a.titleRow("Projects in ${ym.format(Ui.MONTH)}", "+ Project") { editProject(a, null) })
+        wc.addView(a.titleRow(tr("Projects in {0}", ym.format(Ui.MONTH)), "+ Project") { editProject(a, null) })
         val work = db.q("$WORK_SQL WHERE w.date LIKE ? ORDER BY w.date DESC, w.id DESC", db.mk(ym))
         if (work.isEmpty()) wc.add(a.emptyNote("No projects added for this month."), t = 6)
         work.forEachIndexed { i, w -> if (i > 0) wc.add(a.divider(), h = 1); wc.add(projectRow(a, w, true)) }
@@ -197,7 +197,7 @@ object Freelance {
 
     private fun projectRow(a: MainActivity, w: Row, showCompany: Boolean): View {
         val status = w.s("status").ifEmpty { NOT_PAID }
-        val sub = (if (w.s("description").isNotEmpty()) w.s("description") + "\n" else "") + Ui.nice(w.s("date")) + if (showCompany) " · " + w.s("company") else ""
+        val sub = (if (w.s("description").isNotEmpty()) tr(w.s("description")) + "\n" else "") + Ui.nice(w.s("date")) + if (showCompany) " · " + w.s("company") else ""
         val right = a.vbox(); right.gravity = Gravity.END
         right.add(a.tv(Ui.money(w.d("amount")), 13.5f, Ui.TEXT, true).also { it.gravity = Gravity.END }, w = WRAP)
         right.add(a.pill(status, statusColor(status), statusBg(status)), w = WRAP, t = 3)
@@ -209,8 +209,8 @@ object Freelance {
     fun projectMenu(a: MainActivity, w: Row) {
         val cur = w.s("status").ifEmpty { NOT_PAID }
         val others = STATUSES.filter { it != cur }
-        val items = others.map { "Mark as $it" } + "Edit project"
-        AlertDialog.Builder(a).setTitle(w.s("title").ifEmpty { "Project" } + " · " + Ui.money(w.d("amount")))
+        val items = others.map { tr("Mark as {0}", tr(it)) } + tr("Edit project")
+        AlertDialog.Builder(a).setTitle(w.s("title").ifEmpty { tr("Project") } + " · " + Ui.money(w.d("amount")))
             .setItems(items.toTypedArray()) { _, i ->
                 if (i < others.size) { setStatus(a.db, w.l("id"), others[i]); a.refresh() } else editProject(a, w)
             }.show()
@@ -259,7 +259,7 @@ object Freelance {
                 val p = arrayOf<Pair<String, Any?>>("client_id" to (v["company"]?.toLongOrNull() ?: 0L), "date" to v["date"],
                     "title" to v["title"], "description" to (v["desc"] ?: ""), "amount" to amt, "status" to st, "paid_date" to paidDate)
                 if (w == null) db.insert("work", *p) else db.update("work", w.l("id"), *p)
-                if (w == null) toast(a, "${Ui.money(amt)} added to income")
+                if (w == null) toast(a, tr("{0} added to income", Ui.money(amt)))
                 a.refresh(); true
             }
     }
@@ -277,21 +277,21 @@ object Freelance {
                 val from = Ui.parse(v["from"] ?: "") ?: return@show false
                 val to = Ui.parse(v["to"] ?: "") ?: return@show false
                 if (to.isBefore(from)) { toast(a, "'To' must be after 'From'"); return@show false }
-                val file = try { makePdf(a, from, to, v["company"]?.toLongOrNull() ?: 0L) } catch (e: Exception) { toast(a, "Couldn't create PDF: ${e.message}"); return@show false }
+                val file = try { makePdf(a, from, to, v["company"]?.toLongOrNull() ?: 0L) } catch (e: Exception) { toast(a, tr("Couldn't create PDF: {0}", e.message)); return@show false }
                 shareOptions(a, file); true
             }
     }
 
     private fun shareOptions(a: MainActivity, file: File) {
         val uri = ReportProvider.uriFor(a, file)
-        AlertDialog.Builder(a).setTitle("PDF ready")
+        AlertDialog.Builder(a).setTitle(tr("PDF ready"))
             .setMessage(file.name)
-            .setPositiveButton("Send on WhatsApp") { _, _ -> sendWhatsApp(a, uri) }
-            .setNeutralButton("Open") { _, _ ->
+            .setPositiveButton(tr("Send on WhatsApp")) { _, _ -> sendWhatsApp(a, uri) }
+            .setNeutralButton(tr("Open")) { _, _ ->
                 val i = Intent(Intent.ACTION_VIEW); i.setDataAndType(uri, "application/pdf"); i.addFlags(Intent.FLAG_GRANT_READ_URI_PERMISSION)
                 try { a.startActivity(i) } catch (e: Exception) { toast(a, "No PDF viewer found") }
             }
-            .setNegativeButton("Share / Save") { _, _ -> a.startActivity(Intent.createChooser(shareIntent(uri), "Share PDF")) }
+            .setNegativeButton(tr("Share / Save")) { _, _ -> a.startActivity(Intent.createChooser(shareIntent(uri), tr("Share PDF"))) }
             .show()
     }
 
@@ -308,7 +308,7 @@ object Freelance {
             try { val i = shareIntent(uri); i.setPackage(pkg); a.startActivity(i); return } catch (e: Exception) { }
         }
         toast(a, "WhatsApp isn't installed. Choose an app to share.")
-        a.startActivity(Intent.createChooser(shareIntent(uri), "Share PDF"))
+        a.startActivity(Intent.createChooser(shareIntent(uri), tr("Share PDF")))
     }
 
     fun makePdf(a: MainActivity, from: LocalDate, to: LocalDate, companyId: Long): File {
@@ -318,9 +318,9 @@ object Freelance {
         val filter = if (companyId > 0) " AND w.client_id=$companyId" else ""
         val work = db.q("$WORK_SQL WHERE w.date>=? AND w.date<=?$filter ORDER BY w.date, w.id", f, t)
         val tot = Totals(work)
-        val name = db.userName.ifEmpty { "Freelancer" }
-        val df = DateTimeFormatter.ofPattern("d MMM yyyy")
-        val sdf = DateTimeFormatter.ofPattern("d MMM yy")
+        val name = db.userName.ifBlank { "Freelancer" }
+        val df = DateTimeFormatter.ofPattern("d MMM yyyy", java.util.Locale.ENGLISH)
+        val sdf = DateTimeFormatter.ofPattern("d MMM yy", java.util.Locale.ENGLISH)
 
         val doc = PdfDocument()
         val W = 595; val H = 842; val M = 40f
@@ -352,7 +352,7 @@ object Freelance {
         fun footer() {
             y = H - 28f
             text("Generated on ${LocalDate.now().format(df)}", M, 9f, muted)
-            text("Muhammad Shakeel · WhatsApp ${More.WHATSAPP}", colAmt, 9f, muted, right = true)
+            if (db.userName.isNotBlank()) text(db.userName, colAmt, 9f, muted, right = true, maxW = 300f)
         }
         fun newPage(first: Boolean) {
             if (pageNo > 0) { footer(); doc.finishPage(page) }

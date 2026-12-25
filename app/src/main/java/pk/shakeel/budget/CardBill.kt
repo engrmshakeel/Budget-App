@@ -41,7 +41,7 @@ object CardBill {
             else -> {
                 val catId = db.q("SELECT id FROM category WHERE name=?", SPENDING).firstOrNull()?.l("id") ?: 0L
                 val id = db.insert("expense", "amount" to amount, "category_id" to catId, "date" to java.time.LocalDate.now().toString(),
-                    "note" to "$name balance", "method" to "Credit card", "card_id" to cardId)
+                    "note" to Lang.plain(tr("{0} balance", name)), "method" to "Credit card", "card_id" to cardId)
                 db.exec("UPDATE card SET opening=0, opening_expense_id=? WHERE id=?", id, cardId)
             }
         }
@@ -85,10 +85,10 @@ object CardBill {
         val cards = db.cards()
         when {
             cards.isEmpty() -> done()
-            cards.size == 1 -> { pay(db, cards[0].l("id"), expenseId, amount, date); toast(a, "${cards[0].s("name")} balance reduced"); done() }
-            else -> AlertDialog.Builder(a).setTitle("Which card did you pay?")
-                .setItems(cards.map { it.s("name") }.toTypedArray()) { _, i -> pay(db, cards[i].l("id"), expenseId, amount, date); toast(a, "${cards[i].s("name")} balance reduced"); done() }
-                .setNegativeButton("None") { _, _ -> done() }.setOnCancelListener { done() }.show()
+            cards.size == 1 -> { pay(db, cards[0].l("id"), expenseId, amount, date); toast(a, tr("{0} balance reduced", cards[0].s("name"))); done() }
+            else -> AlertDialog.Builder(a).setTitle(tr("Which card did you pay?"))
+                .setItems(cards.map { it.s("name") }.toTypedArray()) { _, i -> pay(db, cards[i].l("id"), expenseId, amount, date); toast(a, tr("{0} balance reduced", cards[i].s("name"))); done() }
+                .setNegativeButton(tr("None")) { _, _ -> done() }.setOnCancelListener { done() }.show()
         }
     }
 
@@ -102,6 +102,10 @@ object CardBill {
 /** What's new, per version; shown once after an update and from About. */
 object Changelog {
     val NOTES = linkedMapOf(
+        "1.16" to listOf("The app is now available in Urdu: More → Language.",
+            "Loans: you can now also add money someone borrowed from you, and record what they pay back.",
+            "Water bill added to the quick-add bills, with its own Water category.",
+            "PDF reports now show your own name (set it in More → Salary & profile)."),
         "1.15" to listOf("Updated for Android 15 and 16: screens now fit neatly around the status bar, navigation bar and keyboard on new phones."),
         "1.14" to listOf("Google Drive backup has been removed. Save backups as a file on your phone (More → Backup)."),
         "1.12" to listOf("Every company project now counts as income as soon as you add it, in the month of its date. Paid / Not Paid is only for your record in Company work.",
@@ -123,16 +127,16 @@ object Changelog {
         "1.1" to listOf("Next month expense plan and in-app updates.")
     )
 
-    fun text(version: String): String = (NOTES[version] ?: emptyList()).joinToString("\n\n") { "• $it" }
+    fun text(version: String): String = (NOTES[version] ?: emptyList()).joinToString("\n\n") { "• " + tr(it) }
 
     fun show(a: MainActivity, version: String) {
         val t = text(version); if (t.isEmpty()) return
-        AlertDialog.Builder(a).setTitle("What's new in v$version").setMessage(t).setPositiveButton("OK", null).show()
+        AlertDialog.Builder(a).setTitle(tr("What's new in v{0}", version)).setMessage(t).setPositiveButton(tr("OK"), null).show()
     }
 
     fun showAll(a: MainActivity) {
-        val all = NOTES.entries.joinToString("\n\n") { (v, l) -> "v$v\n" + l.joinToString("\n") { "• $it" } }
-        AlertDialog.Builder(a).setTitle("What's new").setMessage(all).setPositiveButton("OK", null).show()
+        val all = NOTES.entries.joinToString("\n\n") { (v, l) -> "v$v\n" + l.joinToString("\n") { "• " + tr(it) } }
+        AlertDialog.Builder(a).setTitle(tr("What's new")).setMessage(all).setPositiveButton(tr("OK"), null).show()
     }
 
     /** Once per new version, after the app has been set up. */

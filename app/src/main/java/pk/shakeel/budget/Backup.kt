@@ -20,7 +20,7 @@ object Backup {
         c.addView(a.titleRow("Backup"))
         c.add(a.tv("Save a backup file of all your data to your phone.", 12.5f, Ui.MUTED), t = 6)
         val last = a.db.setting("last_backup")
-        if (last.isNotEmpty()) c.add(a.tv("Last backup: ${Ui.nice(last)}", 12.5f, Ui.PRIMARY), t = 6)
+        if (last.isNotEmpty()) c.add(a.tv(tr("Last backup: {0}", Ui.nice(last)), 12.5f, Ui.PRIMARY), t = 6)
         c.add(a.button("Create backup file") { exportJson(a) }, t = 10)
         body.addCard(c)
 
@@ -69,15 +69,15 @@ object Backup {
                     val text = a.contentResolver.openInputStream(uri)!!.use { it.readBytes().toString(Charsets.UTF_8) }
                     val json = JSONObject(text)
                     if (json.optString("app") != "BudgetApp") { toast(a, "This is not a Budget App backup file"); return }
-                    AlertDialog.Builder(a).setTitle("Restore backup?")
-                        .setMessage("This replaces all current data with the backup from ${json.optString("created")}.")
-                        .setPositiveButton("Restore") { _, _ ->
-                            try { fromJson(a.db, json); toast(a, "Backup restored"); a.stack.clear(); a.tab = "home"; a.render() }
-                            catch (e: Exception) { toast(a, "Restore failed: ${e.message}") }
-                        }.setNegativeButton("Cancel", null).show()
+                    AlertDialog.Builder(a).setTitle(tr("Restore backup?"))
+                        .setMessage(tr("This replaces all current data with the backup from {0}.", json.optString("created")))
+                        .setPositiveButton(tr("Restore")) { _, _ ->
+                            try { fromJson(a.db, json); toast(a, "Backup restored"); a.recreate() }
+                            catch (e: Exception) { toast(a, tr("Restore failed: {0}", e.message)) }
+                        }.setNegativeButton(tr("Cancel"), null).show()
                 }
             }
-        } catch (e: Exception) { toast(a, "Something went wrong: ${e.message}") }
+        } catch (e: Exception) { toast(a, tr("Something went wrong: {0}", e.message)) }
     }
 
     fun toJson(db: Db): JSONObject {
@@ -125,6 +125,8 @@ object Backup {
                     w.insert(t, null, cv)
                 }
             }
+            // Backups made before v1.16 have no Water category.
+            if (!data.has("lent")) CardBill.ensureCategory(w, "Water", "💧")
             w.setTransactionSuccessful()
         } finally { w.endTransaction() }
         keep.forEach { (k, v) -> db.setSetting(k, v) }
