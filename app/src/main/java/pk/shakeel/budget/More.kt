@@ -390,7 +390,7 @@ object More {
         return a.pageOf(a.subHeader("Loans", "+ Add") { addLoan(a) }, body)
     }
 
-    private fun addLoan(a: MainActivity) {
+    fun addLoan(a: MainActivity) {
         android.app.AlertDialog.Builder(a).setTitle(tr("Add loan"))
             .setItems(arrayOf(tr("I borrowed money"), tr("Someone borrowed from me"))) { _, w -> editLoan(a, null, if (w == 0) LoanSide.OWE else LoanSide.LENT) }.show()
     }
