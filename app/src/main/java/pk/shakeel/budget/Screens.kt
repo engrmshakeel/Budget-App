@@ -54,6 +54,8 @@ object Screens {
         sp.setMargins(a.dp(14), -a.dp(50), a.dp(14), a.dp(12))
         body.addView(sum, sp)
 
+        body.addCard(quickAdd(a))
+
         // safe per day
         if (isCurrent) {
             val days = Math.max(1, daysToPay)
@@ -79,13 +81,43 @@ object Screens {
         val rc = a.card()
         rc.addView(a.titleRow("Recent expenses", "See all ›") { a.tab = "expenses"; a.render() })
         val recent = db.recentExpenses(4)
-        if (recent.isEmpty()) rc.add(a.emptyNote("No expenses yet. Tap + to add your first one."), t = 6)
+        if (recent.isEmpty()) rc.add(a.emptyNote("No expenses yet. Tap Expense above to add your first one."), t = 6)
         recent.forEachIndexed { i, e ->
             if (i > 0) rc.add(a.divider(), h = 1)
             rc.add(expenseRow(a, e))
         }
         body.addCard(rc)
         return a.pageOf(header, body)
+    }
+
+    /** Six shortcuts that open the entry forms straight from Home. */
+    private fun quickAdd(a: MainActivity): View {
+        class Item(val icon: String, val color: Int, val label: String, val open: () -> Unit)
+        val items = listOf(
+            Item("💸", Ui.RED, "Expense") { editExpense(a, null) },
+            Item("💵", Ui.GREEN, "Income") { editIncome(a, null) },
+            Item("💰", Ui.ORANGE, "Savings") { savingTxn(a, null, deposit = true) },
+            Item("🤝", 0xFF4F7CFF.toInt(), "Loan") { More.addLoan(a) },
+            Item("🔔", 0xFF9B6BD6.toInt(), "Bill") { More.editBill(a, null) },
+            Item("💻", 0xFF2BB3C0.toInt(), "Project") { Freelance.editProject(a, null) }
+        )
+        val c = a.card()
+        c.addView(a.titleRow("Quick add"))
+        items.chunked(3).forEach { group ->
+            val r = a.hbox()
+            group.forEachIndexed { i, it ->
+                val b = a.vbox(); b.gravity = Gravity.CENTER_HORIZONTAL
+                b.background = android.graphics.drawable.RippleDrawable(
+                    android.content.res.ColorStateList.valueOf(Ui.tint(Ui.PRIMARY)), rounded(Ui.BG, a.dpf(14f)), null)
+                b.setPadding(a.dp(4), a.dp(11), a.dp(4), a.dp(10))
+                b.add(a.iconBox(it.icon, it.color, 44), w = WRAP)
+                b.add(a.tv(it.label, 13f, Ui.TEXT, true).also { t -> t.gravity = Gravity.CENTER }.ellipsize1(), t = 6)
+                b.setOnClickListener { _ -> it.open() }
+                r.add(b, w = 0, weight = 1f, l = if (i > 0) 5 else 0, r = if (i < group.size - 1) 5 else 0)
+            }
+            c.add(r, t = 10)
+        }
+        return c
     }
 
     fun expenseRow(a: MainActivity, e: Row): View {

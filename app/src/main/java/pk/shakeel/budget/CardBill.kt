@@ -102,6 +102,8 @@ object CardBill {
 /** What's new, per version; shown once after an update and from About. */
 object Changelog {
     val NOTES = linkedMapOf(
+        "1.17" to listOf("Six quick buttons on Home: add an expense, income, savings, loan, bill or project in one tap.",
+            "Home now shows your income, spending and savings for the month under the remaining amount."),
         "1.16" to listOf("The app is now available in Urdu: More → Language.",
             "Loans: you can now also add money someone borrowed from you, and record what they pay back.",
             "Water bill added to the quick-add bills, with its own Water category.",

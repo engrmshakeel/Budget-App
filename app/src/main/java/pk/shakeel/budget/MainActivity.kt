@@ -125,7 +125,7 @@ class MainActivity : Activity() {
         }
         content.addView(v)
         nav.visibility = View.VISIBLE
-        fab.visibility = if (page == null && (tab == "home" || tab == "expenses")) View.VISIBLE else View.GONE
+        fab.visibility = if (page == null && tab == "expenses") View.VISIBLE else View.GONE
         for (i in 0 until nav.childCount) {
             val item = nav.getChildAt(i) as LinearLayout
             val on = item.tag == tab
@@ -246,7 +246,9 @@ class MainActivity : Activity() {
         body.setPadding(0, 0, 0, dp(90))
         if (header == null) { val sv = ScrollView(this); sv.addView(body); return sv }
         return if (scrollHeader) {
-            val all = vbox(); all.add(header); all.add(body)
+            // Home's summary card overlaps the header, so it must be allowed to draw above the body's top edge.
+            val all = vbox(); all.clipChildren = false; body.clipToPadding = false
+            all.add(header); all.add(body)
             val sv = ScrollView(this); sv.addView(all); sv
         } else {
             val all = vbox(); all.add(header)
