@@ -226,6 +226,9 @@ object Screens {
         return c
     }
 
+    /** Spending exactly the budget is still within it. Compared in whole rupees, as shown on screen. */
+    fun overBudget(spent: Double, budget: Double) = Math.round(spent) > Math.round(budget)
+
     fun budgetsCard(a: MainActivity): View? {
         val rows = a.db.spentByCategory(a.ym).filter { it.d("budget") > 0 }
         val c = a.card()
@@ -233,10 +236,11 @@ object Screens {
         if (rows.isEmpty()) { c.add(a.emptyNote("Set a monthly limit for categories like Groceries or Fuel to get warnings."), t = 6); return c }
         for (x in rows.sortedByDescending { it.d("spent") / it.d("budget") }) {
             val f = (x.d("spent") / x.d("budget")).toFloat()
-            val col = when { f >= 1f -> Ui.RED; f >= 0.8f -> Ui.ORANGE; else -> Ui.PRIMARY }
+            val over = overBudget(x.d("spent"), x.d("budget"))
+            val col = when { over -> Ui.RED; f >= 0.8f -> Ui.ORANGE; else -> Ui.PRIMARY }
             val t = a.hbox()
             t.add(a.tv(x.s("icon") + " " + tr(x.s("name")), 13.5f, Ui.TEXT, true), w = WRAP)
-            if (f >= 1f) t.add(a.pill("Over budget", Ui.RED, 0xFFFDECEC.toInt()), w = WRAP, l = 6)
+            if (over) t.add(a.pill("Over budget", Ui.RED, 0xFFFDECEC.toInt()), w = WRAP, l = 6)
             else if (f >= 0.8f) t.add(a.pill(tr("{0}% used", Math.round(f * 100)), Ui.AMBER, 0xFFFDF2E1.toInt()), w = WRAP, l = 6)
             t.add(a.spacer(), w = 0, weight = 1f)
             t.add(a.tv(Ui.plain(x.d("spent")) + " / " + Ui.plain(x.d("budget")), 12.5f, Ui.MUTED), w = WRAP)
@@ -397,7 +401,7 @@ object Screens {
         val ym = Ui.parse(date)?.let { YearMonth.from(it) } ?: return
         val spent = a.db.num("SELECT SUM(amount) FROM expense WHERE category_id=? AND date LIKE ?", catId, a.db.mk(ym))
         val f = spent / budget
-        if (f >= 1.0) toast(a, tr("⚠️ {0} is over budget ({1} of {2})", tr(cat.s("name")), Ui.money(spent), Ui.money(budget)))
+        if (overBudget(spent, budget)) toast(a, tr("⚠️ {0} is over budget ({1} of {2})", tr(cat.s("name")), Ui.money(spent), Ui.money(budget)))
         else if (f >= 0.8) toast(a, tr("{0}: {1}% of budget used", tr(cat.s("name")), Math.round(f * 100)))
     }
 
@@ -455,7 +459,11 @@ object Screens {
             val d = Ui.parse(g.s("target_date"))
             val sub = if (tgt > 0) tr("{0} of {1}", Ui.money(saved), Ui.plain(tgt)) + (if (d != null) tr(" · by {0}", d.format(Ui.MONTH)) else "") else Ui.money(saved) + tr(" · no fixed target")
             mid.add(a.tv(sub, 11.5f, Ui.MUTED), t = 2)
-            if (tgt > 0 && d != null && saved < tgt) {
+            val plan = goalPlan(db, g)
+            if (plan != null) mid.add(a.tv(tr("{0}/month · {1} month{2} left ({3})", Ui.money(g.d("monthly")), plan.first,
+                if (plan.first == 1L) "" else "s", plan.second.format(Ui.MONTH)), 11f, Ui.PRIMARY), t = 1)
+            // with a monthly amount, the date hint is only needed when that amount is too small
+            if (tgt > 0 && d != null && saved < tgt && (plan == null || plan.second > YearMonth.from(d))) {
                 val months = Math.max(1L, ChronoUnit.MONTHS.between(YearMonth.now(), YearMonth.from(d)))
                 mid.add(a.tv(tr("Save {0}/month to reach it", Ui.money((tgt - saved) / months)), 11f, Ui.PRIMARY), t = 1)
             }
@@ -494,6 +502,16 @@ object Screens {
         return a.pageOf(header, body)
     }
 
+    /** For a goal with a monthly amount: months still needed and the month it completes. Null without a plan or once reached. */
+    fun goalPlan(db: Db, g: Row): Pair<Long, YearMonth>? {
+        val monthly = g.d("monthly"); val left = g.d("target") - g.d("saved")
+        if (monthly <= 0 || left <= 0) return null
+        val n = Math.ceil(left / monthly).toLong()
+        val now = YearMonth.now()
+        val start = if (db.savedIn(now, g.l("id")) >= monthly) now.plusMonths(1) else now
+        return n to start.plusMonths(n - 1)
+    }
+
     private fun editSaveTarget(a: MainActivity) {
         Form(a, "Monthly savings target")
             .text("t", "Amount to save each month (Rs)", Ui.num(a.db.saveTarget), number = true)
@@ -511,8 +529,10 @@ object Screens {
         val db = a.db
         val goals = db.goals().map { it.s("id") to (it.s("icon") + " " + tr(it.s("name"))) }
         if (goals.isEmpty()) { toast(a, "Create a savings goal first"); editGoal(a, null); return }
+        // adding to a goal with a plan starts from its monthly amount
+        val planned = db.goals().firstOrNull { deposit && it.l("id") == goalId && it.d("monthly") > 0 }?.let { Ui.num(it.d("monthly")) } ?: ""
         Form(a, if (x != null) "Edit entry" else if (deposit) "Add to savings" else "Withdraw from savings")
-            .text("amount", "Amount (Rs)", x?.let { Ui.num(Math.abs(it.d("amount"))) } ?: "", number = true)
+            .text("amount", "Amount (Rs)", x?.let { Ui.num(Math.abs(it.d("amount"))) } ?: planned, number = true)
             .choice("goal", "Goal", goals, x?.s("goal_id") ?: (if (goalId > 0) goalId.toString() else ""))
             .date("date", "Date", x?.s("date") ?: LocalDate.now().toString())
             .text("note", "Note (optional)", x?.s("note") ?: "")
@@ -531,13 +551,16 @@ object Screens {
             .text("name", "Goal name", tr(g?.s("name") ?: ""), hint = "e.g. New bike")
             .text("icon", "Emoji icon", g?.s("icon") ?: "🎯")
             .text("target", "Target amount (Rs, optional)", g?.let { Ui.num(it.d("target")) } ?: "", number = true)
+            .text("monthly", "Amount you'll add each month (Rs, optional)", g?.d("monthly")?.takeIf { it > 0 }?.let { Ui.num(it) } ?: "", number = true)
+            .note("Example: a laptop for Rs 150,000 at Rs 10,000 a month takes 15 months.")
             .date("td", "Target date (optional)", g?.s("target_date") ?: "", optional = true)
             .show(onDelete = if (g == null) null else ({
                 db.exec("DELETE FROM saving WHERE goal_id=?", g.l("id")); db.delete("goal", g.l("id")); a.refresh()
             })) { v ->
                 if (!Form.required(a, v["name"], "a goal name")) return@show false
                 val tgt = v["target"]?.replace(",", "")?.toDoubleOrNull() ?: 0.0
-                val p = arrayOf<Pair<String, Any?>>("name" to (if (g != null && v["name"] == tr(g.s("name"))) g.s("name") else v["name"]), "icon" to v["icon"], "target" to tgt, "target_date" to v["td"])
+                val p = arrayOf<Pair<String, Any?>>("name" to (if (g != null && v["name"] == tr(g.s("name"))) g.s("name") else v["name"]), "icon" to v["icon"], "target" to tgt, "target_date" to v["td"],
+                    "monthly" to (v["monthly"]?.replace(",", "")?.toDoubleOrNull() ?: 0.0))
                 if (g == null) db.insert("goal", *p) else db.update("goal", g.l("id"), *p)
                 a.refresh(); true
             }

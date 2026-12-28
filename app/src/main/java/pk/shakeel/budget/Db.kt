@@ -21,13 +21,20 @@ enum class LoanSide(val table: String, val payTable: String) {
     OWE("loan", "loan_payment"), LENT("lent", "lent_payment")
 }
 
-class Db private constructor(ctx: Context) : SQLiteOpenHelper(ctx, "budget.db", null, 10) {
+class Db private constructor(ctx: Context) : SQLiteOpenHelper(ctx, "budget.db", null, 11) {
 
     companion object {
         const val PLAN_DDL = "CREATE TABLE IF NOT EXISTS plan(id INTEGER PRIMARY KEY AUTOINCREMENT, month TEXT, name TEXT, category_id INTEGER, amount REAL)"
         /** Money other people borrowed from the user. Same columns as loan / loan_payment, see [LoanSide]. */
         const val LENT_DDL = "CREATE TABLE IF NOT EXISTS lent(id INTEGER PRIMARY KEY AUTOINCREMENT, person TEXT, relation TEXT, total REAL, next_date TEXT, installment REAL DEFAULT 0, note TEXT)"
         const val LENT_PAYMENT_DDL = "CREATE TABLE IF NOT EXISTS lent_payment(id INTEGER PRIMARY KEY AUTOINCREMENT, loan_id INTEGER, amount REAL, date TEXT, note TEXT)"
+        /** Bills saved before v1.18 have no due month: next month if this month's bill is paid, else this month. */
+        fun fillDueMonths(db: SQLiteDatabase) {
+            val now = YearMonth.now()
+            db.execSQL("UPDATE bill SET due_month = CASE WHEN last_paid=? THEN ? ELSE ? END WHERE IFNULL(due_month,'')=''",
+                arrayOf<Any>(now.toString(), now.plusMonths(1).toString(), now.toString()))
+        }
+
         @Volatile private var inst: Db? = null
         fun get(ctx: Context): Db = inst ?: synchronized(this) { inst ?: Db(ctx.applicationContext).also { inst = it } }
 
@@ -43,13 +50,13 @@ class Db private constructor(ctx: Context) : SQLiteOpenHelper(ctx, "budget.db", 
             "CREATE TABLE category(id INTEGER PRIMARY KEY AUTOINCREMENT, name TEXT, icon TEXT, color INTEGER, budget REAL DEFAULT 0)",
             "CREATE TABLE expense(id INTEGER PRIMARY KEY AUTOINCREMENT, amount REAL, category_id INTEGER, date TEXT, note TEXT, method TEXT DEFAULT 'Cash', card_id INTEGER DEFAULT 0)",
             "CREATE TABLE income(id INTEGER PRIMARY KEY AUTOINCREMENT, amount REAL, source TEXT, date TEXT, note TEXT)",
-            "CREATE TABLE bill(id INTEGER PRIMARY KEY AUTOINCREMENT, name TEXT, amount REAL, due_day INTEGER, category_id INTEGER, last_paid TEXT DEFAULT '')",
+            "CREATE TABLE bill(id INTEGER PRIMARY KEY AUTOINCREMENT, name TEXT, amount REAL, due_day INTEGER, category_id INTEGER, last_paid TEXT DEFAULT '', due_month TEXT DEFAULT '')",
             "CREATE TABLE card(id INTEGER PRIMARY KEY AUTOINCREMENT, name TEXT, last4 TEXT, card_limit REAL, due_day INTEGER, min_pct REAL DEFAULT 5, opening REAL DEFAULT 0, opening_expense_id INTEGER DEFAULT 0)",
             "CREATE TABLE card_payment(id INTEGER PRIMARY KEY AUTOINCREMENT, card_id INTEGER, amount REAL, date TEXT, note TEXT, expense_id INTEGER DEFAULT 0)",
             "CREATE TABLE loan(id INTEGER PRIMARY KEY AUTOINCREMENT, person TEXT, relation TEXT, total REAL, next_date TEXT, installment REAL DEFAULT 0, note TEXT)",
             "CREATE TABLE loan_payment(id INTEGER PRIMARY KEY AUTOINCREMENT, loan_id INTEGER, amount REAL, date TEXT, note TEXT)",
             "CREATE TABLE todo(id INTEGER PRIMARY KEY AUTOINCREMENT, title TEXT, due TEXT, done INTEGER DEFAULT 0, month TEXT)",
-            "CREATE TABLE goal(id INTEGER PRIMARY KEY AUTOINCREMENT, name TEXT, icon TEXT, target REAL, target_date TEXT)",
+            "CREATE TABLE goal(id INTEGER PRIMARY KEY AUTOINCREMENT, name TEXT, icon TEXT, target REAL, target_date TEXT, monthly REAL DEFAULT 0)",
             "CREATE TABLE saving(id INTEGER PRIMARY KEY AUTOINCREMENT, goal_id INTEGER, amount REAL, date TEXT, note TEXT)"
         )
         for (s in ddl) db.execSQL(s)
@@ -85,6 +92,12 @@ class Db private constructor(ctx: Context) : SQLiteOpenHelper(ctx, "budget.db", 
             // v1.16: money lent to others, and a Water category for the water bill
             db.execSQL(LENT_DDL); db.execSQL(LENT_PAYMENT_DDL)
             CardBill.ensureCategory(db, "Water", "💧")
+        }
+        if (oldVersion < 11) {
+            db.execSQL("ALTER TABLE bill ADD COLUMN due_month TEXT DEFAULT ''")
+            fillDueMonths(db)
+            // savings plan: how much goes into a goal every month
+            db.execSQL("ALTER TABLE goal ADD COLUMN monthly REAL DEFAULT 0")
         }
         if (oldVersion < 3) {
             // v1.2: split Utilities into Electricity, Gas and WiFi
@@ -173,6 +186,7 @@ class Db private constructor(ctx: Context) : SQLiteOpenHelper(ctx, "budget.db", 
     fun spent(ym: YearMonth) = num("SELECT SUM(amount) FROM expense WHERE date LIKE ?", mk(ym))
     fun loanPaid(ym: YearMonth) = num("SELECT SUM(amount) FROM loan_payment WHERE date LIKE ?", mk(ym))
     fun savedIn(ym: YearMonth) = num("SELECT SUM(amount) FROM saving WHERE date LIKE ?", mk(ym))
+    fun savedIn(ym: YearMonth, goalId: Long) = num("SELECT SUM(amount) FROM saving WHERE date LIKE ? AND goal_id=?", mk(ym), goalId)
     fun totalSavings() = num("SELECT SUM(amount) FROM saving")
     fun remaining(ym: YearMonth) = income(ym) - spent(ym) - loanPaid(ym) - savedIn(ym)
 

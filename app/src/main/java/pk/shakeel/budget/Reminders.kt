@@ -37,7 +37,7 @@ object Reminders {
         val today = LocalDate.now()
         val lines = ArrayList<String>()
         for (b in db.bills()) {
-            if (b.s("last_paid") == YearMonth.now().toString()) continue
+            if (More.billPaid(b)) continue
             val days = ChronoUnit.DAYS.between(today, More.billDue(b))
             if (days in 0..2) lines.add(tr("{0} {1} due {2}", b.s("name"), Ui.money(b.d("amount")), inDays(days)))
         }

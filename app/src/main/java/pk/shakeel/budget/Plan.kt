@@ -148,6 +148,8 @@ object Plan {
     private fun fillBills(a: MainActivity, ym: YearMonth) {
         val db = a.db; var n = 0
         for (b in db.bills()) if (!exists(db, ym, b.s("name"))) {
+            val firstDue = b.s("last_paid").ifEmpty { b.s("due_month") }
+            if (YearMonth.parse(firstDue) > ym) continue  // not due yet in this month
             db.insert("plan", "month" to ym.toString(), "name" to b.s("name"), "amount" to b.d("amount"), "category_id" to b.l("category_id")); n++
         }
         // planned loan installments and credit card dues too

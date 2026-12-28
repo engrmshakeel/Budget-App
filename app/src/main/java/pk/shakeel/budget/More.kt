@@ -70,16 +70,17 @@ object More {
     }
 
     // ---------------- Bills ----------------
-    fun billDue(b: Row): LocalDate {
-        val now = YearMonth.now()
-        val paidThis = b.s("last_paid") == now.toString()
-        val m = if (paidThis) now.plusMonths(1) else now
-        return m.atDay(b.i("due_day").coerceIn(1, m.lengthOfMonth()))
-    }
+    /** Month in which the next unpaid bill is due. It can differ from the bill's own month: December's bill is often due in January. */
+    fun billMonth(b: Row): YearMonth = YearMonth.parse(b.s("due_month"))
+
+    fun billDue(b: Row): LocalDate = billMonth(b).let { it.atDay(b.i("due_day").coerceIn(1, it.lengthOfMonth())) }
+
+    /** last_paid is the due month of the last payment. A bill shows as paid until the month of its next due date begins. */
+    fun billPaid(b: Row) = b.s("last_paid").isNotEmpty() && billMonth(b) > YearMonth.now()
 
     fun billRow(a: MainActivity, b: Row, due: LocalDate): View {
         val days = ChronoUnit.DAYS.between(LocalDate.now(), due)
-        val paid = b.s("last_paid") == YearMonth.now().toString()
+        val paid = billPaid(b)
         val cat = a.db.category(b.l("category_id"))
         val pill = when {
             paid -> a.pill("Paid", Ui.GREEN, 0xFFE7F5F0.toInt())
@@ -92,7 +93,7 @@ object More {
         right.add(a.tv(Ui.money(b.d("amount")), 13.5f, Ui.TEXT, true), w = WRAP, r = 8)
         right.add(pill, w = WRAP)
         val r = a.listRow(a.iconBox(cat?.s("icon") ?: "🔔", cat?.i("color") ?: Ui.PRIMARY, 36), b.s("name"),
-            if (paid) tr("Paid for {0} · next {1}", YearMonth.now().format(Ui.MONTH), due.format(Ui.DAY)) else tr("Due {0}", due.format(Ui.DAY)), right)
+            if (paid) tr("Paid · next due {0}", due.format(Ui.DAY)) else tr("Due {0}", due.format(Ui.DAY)), right)
         r.setOnClickListener { billMenu(a, b, paid) }
         return r
     }
@@ -101,11 +102,11 @@ object More {
         val opts = if (paid) arrayOf(tr("Mark as not paid"), tr("Edit bill")) else arrayOf(tr("Mark as paid (adds an expense)"), tr("Edit bill"))
         android.app.AlertDialog.Builder(a).setTitle(b.s("name")).setItems(opts) { _, w ->
             if (w == 0) {
-                if (paid) a.db.update("bill", b.l("id"), "last_paid" to "")
+                if (paid) a.db.update("bill", b.l("id"), "due_month" to b.s("last_paid"), "last_paid" to "")
                 else {
                     a.db.insert("expense", "amount" to b.d("amount"), "category_id" to b.l("category_id"), "date" to LocalDate.now().toString(),
                         "note" to b.s("name"), "method" to "Cash", "card_id" to 0L)
-                    a.db.update("bill", b.l("id"), "last_paid" to YearMonth.now().toString())
+                    a.db.update("bill", b.l("id"), "last_paid" to b.s("due_month"), "due_month" to billMonth(b).plusMonths(1).toString())
                     toast(a, tr("{0} paid · expense added", b.s("name")))
                 }
                 a.refresh()
@@ -151,17 +152,25 @@ object More {
         val db = a.db
         val cats = db.categories().map { it.s("id") to (it.s("icon") + " " + tr(it.s("name"))) }
         val util = presetCat.ifEmpty { db.categories().firstOrNull { it.s("name") == "Electricity" }?.s("id") ?: "" }
+        val now = YearMonth.now()
+        val dueMonth = b?.let { billMonth(it) } ?: now
+        val months = ((-2L..11L).map { now.plusMonths(it) } + dueMonth).distinct().sorted().map { it.toString() to it.format(Ui.MONTH) }
         Form(a, if (b == null) (if (presetName.isNotEmpty()) tr("Add {0} bill", presetName) else "Add bill") else "Edit bill")
             .text("name", "Bill name", b?.s("name") ?: presetName, hint = "e.g. Electric (LESCO)")
             .text("amount", "Usual amount (Rs)", b?.let { Ui.num(it.d("amount")) } ?: "", number = true)
             .text("day", "Due day of month (1-31)", b?.s("due_day") ?: "", number = true)
+            .choice("month", "Due month", months, dueMonth.toString())
+            .note("Pick the month you have to pay in. For example, December's bill due on 3 January: day 3, month January. After you mark it paid, it moves to the next month.")
             .choice("cat", "Category", cats, b?.s("category_id") ?: util)
             .show(onDelete = if (b == null) null else ({ db.delete("bill", b.l("id")); a.refresh() })) { v ->
                 if (!Form.required(a, v["name"], "a bill name")) return@show false
                 val amt = Form.amount(a, v["amount"]) ?: return@show false
                 val day = v["day"]?.toDoubleOrNull()?.toInt()
                 if (day == null || day !in 1..31) { toast(a, "Due day must be 1 to 31"); return@show false }
-                val p = arrayOf<Pair<String, Any?>>("name" to v["name"], "amount" to amt, "due_day" to day, "category_id" to (v["cat"]?.toLongOrNull() ?: 0L))
+                val p = arrayOf<Pair<String, Any?>>("name" to v["name"], "amount" to amt, "due_day" to day, "due_month" to v["month"],
+                    "category_id" to (v["cat"]?.toLongOrNull() ?: 0L),
+                    // a newly picked month is a bill still to be paid
+                    "last_paid" to (if (b != null && v["month"] == b.s("due_month")) b.s("last_paid") else ""))
                 if (b == null) db.insert("bill", *p) else db.update("bill", b.l("id"), *p)
                 a.refresh(); true
             }

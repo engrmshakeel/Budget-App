@@ -127,6 +127,7 @@ object Backup {
             }
             // Backups made before v1.16 have no Water category.
             if (!data.has("lent")) CardBill.ensureCategory(w, "Water", "💧")
+            Db.fillDueMonths(w)
             w.setTransactionSuccessful()
         } finally { w.endTransaction() }
         keep.forEach { (k, v) -> db.setSetting(k, v) }
