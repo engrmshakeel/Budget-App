@@ -111,7 +111,7 @@ class MainActivity : Activity() {
     fun render() {
         content.removeAllViews()
         if (!unlocked && db.setting("pin").isNotEmpty()) {
-            nav.visibility = View.GONE; fab.visibility = View.GONE
+            nav.visibility = View.GONE; fab.visibility = View.GONE; hideSnack()
             content.addView(lockView()); return
         }
         unlocked = true
@@ -136,6 +136,33 @@ class MainActivity : Activity() {
             setupShown = true
             More.editSalary(this, firstRun = true)
         }
+    }
+
+    private var snackView: View? = null
+
+    /** Message above the navigation bar with one action, for example Undo. Goes away after a few seconds. */
+    fun snack(msg: String, action: String, onAction: () -> Unit) {
+        hideSnack()
+        val root = nav.parent.parent as FrameLayout
+        val s = hbox()
+        s.background = rounded(Ui.NAVY, dpf(14f)); s.elevation = dpf(8f)
+        s.setPaddingRelative(dp(16), dp(4), dp(6), dp(4))
+        s.isClickable = true
+        s.add(tv(msg, 14f, Color.WHITE), w = 0, weight = 1f)
+        val b = tv(action, 14f, 0xFF7FE0C4.toInt(), true)
+        b.setPadding(dp(12), dp(10), dp(12), dp(10))
+        b.setOnClickListener { hideSnack(); onAction() }
+        s.add(b, w = WRAP)
+        val p = FrameLayout.LayoutParams(MATCH, WRAP, Gravity.BOTTOM)
+        p.setMargins(dp(14), 0, dp(14), nav.height + dp(10))
+        root.addView(s, p)
+        snackView = s
+        s.postDelayed({ if (snackView === s) hideSnack() }, 6000)
+    }
+
+    private fun hideSnack() {
+        snackView?.let { (it.parent as? FrameLayout)?.removeView(it) }
+        snackView = null
     }
 
     fun open(page: String) { stack.add(page); render() }

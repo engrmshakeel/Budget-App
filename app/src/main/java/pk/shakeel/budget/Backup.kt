@@ -127,6 +127,8 @@ object Backup {
             }
             // Backups made before v1.16 have no Water category.
             if (!data.has("lent")) CardBill.ensureCategory(w, "Water", "💧")
+            // Backups made before v1.19 have no one-tap buttons.
+            if (!data.has("quick")) Quick.seed(w)
             Db.fillDueMonths(w)
             w.setTransactionSuccessful()
         } finally { w.endTransaction() }

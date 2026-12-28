@@ -2,6 +2,23 @@ package pk.shakeel.budget
 
 /** English text → Urdu text. {0}, {1}… are filled in by tr(). */
 val URDU: Map<String, String> = mapOf(
+    "One-tap expense" to "ایک ٹیپ میں خرچ",
+    "Tap a button to save the expense. Hold it to change the amount." to "بٹن دبائیں، خرچ لکھا جائے گا۔ رقم بدلنی ہو تو دبا کر رکھیں۔",
+    "Spent today" to "آج کا خرچ",
+    "New button" to "نیا بٹن",
+    "Edit button" to "بٹن میں ترمیم",
+    "Which button do you want to change?" to "کون سا بٹن بدلنا ہے؟",
+    "{0} · {1} added ✓" to "{0} · {1} شامل ہو گئے ✓",
+    "Undo" to "واپس لیں",
+    "Only for this expense. The button keeps its own amount." to "صرف اس خرچ کے لیے۔ بٹن کی اپنی رقم وہی رہے گی۔",
+    "e.g. Tea" to "مثلاً چائے",
+    "Tea" to "چائے",
+    "Meal" to "کھانا",
+    "Fare" to "کرایہ",
+    "Petrol" to "پیٹرول",
+    "Mobile load" to "موبائل لوڈ",
+    "One-tap expenses on Home: tap Tea, Meal or Fare and the amount is saved for today. Tap Undo if it was a mistake." to "ہوم پر ایک ٹیپ میں خرچ: چائے، کھانا یا کرایہ دبائیں اور رقم آج کے خرچ میں لکھی جائے گی۔ غلطی ہو تو \"واپس لیں\" دبائیں۔",
+    "Make your own one-tap buttons with your own name, amount and category. Hold a button to use a different amount once." to "اپنے نام، رقم اور زمرے کے ساتھ اپنے بٹن بنائیں۔ کسی ایک بار رقم مختلف ہو تو بٹن دبا کر رکھیں۔",
     "Backup" to "بیک اپ",
     "Save a backup file of all your data to your phone." to "اپنے تمام ڈیٹا کی بیک اپ فائل فون میں محفوظ کریں۔",
     "Last backup: {0}" to "آخری بیک اپ: {0}",

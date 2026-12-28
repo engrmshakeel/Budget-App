@@ -102,6 +102,8 @@ object CardBill {
 /** What's new, per version; shown once after an update and from About. */
 object Changelog {
     val NOTES = linkedMapOf(
+        "1.19" to listOf("One-tap expenses on Home: tap Tea, Meal or Fare and the amount is saved for today. Tap Undo if it was a mistake.",
+            "Make your own one-tap buttons with your own name, amount and category. Hold a button to use a different amount once."),
         "1.18" to listOf("Recurring bills: pick the month a bill is due, so December's bill can be due in January.",
             "An unpaid bill now stays on your list as overdue until you mark it paid, even after the month ends.",
             "Budgets: spending exactly your limit no longer shows as over budget.",

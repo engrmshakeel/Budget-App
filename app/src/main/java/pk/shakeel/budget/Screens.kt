@@ -54,6 +54,7 @@ object Screens {
         sp.setMargins(a.dp(14), -a.dp(50), a.dp(14), a.dp(12))
         body.addView(sum, sp)
 
+        if (isCurrent) body.addCard(Quick.homeCard(a))
         body.addCard(quickAdd(a))
 
         // safe per day
@@ -395,7 +396,7 @@ object Screens {
         }
     }
 
-    private fun checkBudget(a: MainActivity, catId: Long, date: String) {
+    fun checkBudget(a: MainActivity, catId: Long, date: String) {
         val cat = a.db.category(catId) ?: return
         val budget = cat.d("budget"); if (budget <= 0) return
         val ym = Ui.parse(date)?.let { YearMonth.from(it) } ?: return
