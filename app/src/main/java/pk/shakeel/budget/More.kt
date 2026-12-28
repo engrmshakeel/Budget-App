@@ -520,6 +520,7 @@ object More {
             .text("budget", "Monthly budget (Rs, 0 = no limit)", x?.let { Ui.num(it.d("budget")) } ?: "0", number = true)
             .show(onDelete = if (x == null) null else ({
                 db.exec("UPDATE expense SET category_id=0 WHERE category_id=?", x.l("id"))
+                db.exec("UPDATE quick SET category_id=0 WHERE category_id=?", x.l("id"))
                 db.delete("category", x.l("id")); a.refresh()
             })) { v ->
                 if (!Form.required(a, v["name"], "a name")) return@show false

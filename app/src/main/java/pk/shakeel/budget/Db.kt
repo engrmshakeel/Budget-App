@@ -21,7 +21,7 @@ enum class LoanSide(val table: String, val payTable: String) {
     OWE("loan", "loan_payment"), LENT("lent", "lent_payment")
 }
 
-class Db private constructor(ctx: Context) : SQLiteOpenHelper(ctx, "budget.db", null, 11) {
+class Db private constructor(ctx: Context) : SQLiteOpenHelper(ctx, "budget.db", null, 12) {
 
     companion object {
         const val PLAN_DDL = "CREATE TABLE IF NOT EXISTS plan(id INTEGER PRIMARY KEY AUTOINCREMENT, month TEXT, name TEXT, category_id INTEGER, amount REAL)"
@@ -40,7 +40,7 @@ class Db private constructor(ctx: Context) : SQLiteOpenHelper(ctx, "budget.db", 
 
         val TABLES = listOf(
             "settings", "category", "expense", "income", "bill", "card", "card_payment",
-            "loan", "loan_payment", "lent", "lent_payment", "todo", "goal", "saving", "plan", "client", "work", "client_payment"
+            "loan", "loan_payment", "lent", "lent_payment", "todo", "goal", "saving", "plan", "client", "work", "client_payment", "quick"
         )
     }
 
@@ -75,6 +75,7 @@ class Db private constructor(ctx: Context) : SQLiteOpenHelper(ctx, "budget.db", 
             cv.put("name", c.first); cv.put("icon", c.second); cv.put("color", Ui.PALETTE[i % Ui.PALETTE.size]); cv.put("budget", 0.0)
             db.insert("category", null, cv)
         }
+        Quick.create(db)
         val g = ContentValues()
         g.put("name", "Emergency fund"); g.put("icon", "🛡️"); g.put("target", 0.0); g.put("target_date", "")
         db.insert("goal", null, g)
@@ -114,6 +115,7 @@ class Db private constructor(ctx: Context) : SQLiteOpenHelper(ctx, "budget.db", 
                 }
             }
         }
+        if (oldVersion < 12) Quick.create(db)  // v1.19: one-tap expenses; last, so every category exists
     }
 
 
