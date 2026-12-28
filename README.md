@@ -9,12 +9,12 @@ App design by **Muhammad Shakeel** · WhatsApp 03184097608
 - **Monthly salary** counted automatically, plus extra income (bonus, freelance, etc.)
 - **Expenses** by category, paid with cash, bank, JazzCash/Easypaisa or a credit card
 - **Category budgets** with warnings at 80% and when you go over
-- **Recurring bills** (rent, utilities, internet, fees). "Mark as paid" adds the expense automatically
+- **Recurring bills** (rent, utilities, internet, fees). Each has a due day and month (December's bill can be due in January). "Mark as paid" adds the expense automatically
 - **Credit cards**: outstanding balance, limit used, due date, minimum due and payments
 - **Loans, per person**: money you borrowed (total owed, repayments, next payment date) and money others borrowed from you (total to receive, money received)
 - **To-do list** for the month, with unfinished items carried over
 - **Next month expense plan**: planned items per category, income vs plan, plan vs actual, quick fill from bills / last plan / last month's spending, and turn a plan into budgets
-- **Savings** tab: monthly target, goals with progress, add / withdraw, and a monthly chart
+- **Savings** tab: monthly target, goals with progress and a monthly plan (months left), add / withdraw, and a monthly chart
 - **Reports**: category donut, change vs last month, and a 6-month income / spent / saved trend
 - **Daily reminders** (9 AM) for bills, card payments, loan repayments and to-dos
 - **Backup & restore** (JSON file, can be saved to Google Drive) and **CSV export** for Excel

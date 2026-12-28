@@ -102,6 +102,10 @@ object CardBill {
 /** What's new, per version; shown once after an update and from About. */
 object Changelog {
     val NOTES = linkedMapOf(
+        "1.18" to listOf("Recurring bills: pick the month a bill is due, so December's bill can be due in January.",
+            "An unpaid bill now stays on your list as overdue until you mark it paid, even after the month ends.",
+            "Budgets: spending exactly your limit no longer shows as over budget.",
+            "Savings goals: set how much you'll add each month and see how many months are left, for example a laptop for Rs 150,000 at Rs 10,000 a month."),
         "1.17" to listOf("Six quick buttons on Home: add an expense, income, savings, loan, bill or project in one tap.",
             "Home now shows your income, spending and savings for the month under the remaining amount."),
         "1.16" to listOf("The app is now available in Urdu: More → Language.",
