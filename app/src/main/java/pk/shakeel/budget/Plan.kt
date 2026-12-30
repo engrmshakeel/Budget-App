@@ -17,18 +17,15 @@ object Plan {
     fun total(db: Db, ym: YearMonth) = db.num("SELECT SUM(amount) FROM plan WHERE month=?", ym.toString())
 
     /** Small card for the Home dashboard. */
-    fun homeCard(a: MainActivity): View {
+    fun homeCard(a: MainActivity): View? {
         val db = a.db
         val ym = YearMonth.now().plusMonths(1)
         val planned = total(db, ym)
+        if (planned <= 0) return null
         val income = db.income(ym)
         val left = income - planned - db.saveTarget
         val c = a.card()
-        c.addView(a.titleRow(tr("Plan for {0}", ym.format(Ui.MONTH)), if (planned > 0) "Edit ›" else "Start ›") { month = ym; a.open("plan") })
-        if (planned <= 0) {
-            c.add(a.emptyNote("Plan next month's expenses before your salary arrives: bills, groceries, fees, and anything else."), t = 6)
-            return c
-        }
+        c.addView(a.titleRow(tr("Plan for {0}", ym.format(Ui.MONTH)), "Edit ›") { month = ym; a.open("plan") })
         val r = a.hbox()
         fun stat(label: String, v: Double, col: Int) {
             val b = a.vbox(); b.gravity = Gravity.CENTER_HORIZONTAL

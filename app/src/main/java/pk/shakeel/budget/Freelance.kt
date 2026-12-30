@@ -109,9 +109,12 @@ object Freelance {
     }
 
     // ---------- Home card ----------
+    /** True once a company has been added. */
+    fun used(db: Db) = db.num("SELECT COUNT(*) FROM client") > 0
+
     fun homeCard(a: MainActivity): View? {
         val db = a.db
-        if (db.num("SELECT COUNT(*) FROM client") == 0.0) return null
+        if (!used(db)) return null
         val t = Totals(db.q("SELECT * FROM work WHERE date LIKE ?", db.mk(a.ym)))
         val c = a.card()
         c.addView(a.titleRow("Company work this month", "Open ›") { a.open("work") })

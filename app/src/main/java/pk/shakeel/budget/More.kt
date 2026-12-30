@@ -7,6 +7,7 @@ import android.net.Uri
 import android.view.Gravity
 import android.view.View
 import android.widget.LinearLayout
+import android.widget.TextView
 import java.time.LocalDate
 import java.time.YearMonth
 import java.time.temporal.ChronoUnit
@@ -84,32 +85,71 @@ object More {
         val cat = a.db.category(b.l("category_id"))
         val pill = when {
             paid -> a.pill("Paid", Ui.GREEN, 0xFFE7F5F0.toInt())
-            days < 0 -> a.pill("Overdue", Ui.RED, 0xFFFDECEC.toInt())
-            days == 0L -> a.pill("Today", Ui.RED, 0xFFFDECEC.toInt())
-            days <= 5 -> a.pill(tr("{0} day{1}", days, if (days == 1L) "" else "s"), Ui.AMBER, 0xFFFDF2E1.toInt())
-            else -> a.pill(tr("{0} days", days), Ui.MUTED, 0xFFEEF0F3.toInt())
+            else -> payButton(a, b)
         }
         val right = a.hbox()
         right.add(a.tv(Ui.money(b.d("amount")), 13.5f, Ui.TEXT, true), w = WRAP, r = 8)
         right.add(pill, w = WRAP)
+        val left = when {
+            days < 0 -> tr("Overdue")
+            days == 0L -> tr("Today")
+            else -> tr("{0} day{1} left", days, if (days == 1L) "" else "s")
+        }
         val r = a.listRow(a.iconBox(cat?.s("icon") ?: "🔔", cat?.i("color") ?: Ui.PRIMARY, 36), b.s("name"),
-            if (paid) tr("Paid · next due {0}", due.format(Ui.DAY)) else tr("Due {0}", due.format(Ui.DAY)), right)
+            if (paid) tr("Paid · next due {0}", due.format(Ui.DAY)) else due.format(Ui.DAY) + " · " + left, right)
+        if (!paid && days <= 5) ((r.getChildAt(1) as LinearLayout).getChildAt(1) as TextView).setTextColor(if (days <= 0) Ui.RED else Ui.AMBER)
         r.setOnClickListener { billMenu(a, b, paid) }
         return r
+    }
+
+    /** One tap pays the usual amount; holding it asks for this month's amount. */
+    private fun payButton(a: MainActivity, b: Row): View {
+        val t = a.tv("Mark paid", 12.5f, Color.WHITE, true)
+        t.gravity = Gravity.CENTER
+        t.background = rounded(Ui.PRIMARY, a.dpf(12f))
+        t.setPaddingRelative(a.dp(11), a.dp(8), a.dp(11), a.dp(8))
+        t.setOnClickListener {
+            // the list moves after a payment, so a double tap could otherwise pay the next bill
+            val now = android.os.SystemClock.elapsedRealtime()
+            if (now - lastPay < 800) return@setOnClickListener
+            lastPay = now
+            if (b.d("amount") > 0) payBill(a, b, b.d("amount")) else askBillAmount(a, b)
+        }
+        t.setOnLongClickListener { askBillAmount(a, b); true }
+        return t
+    }
+
+    private var lastPay = 0L
+
+    private fun askBillAmount(a: MainActivity, b: Row) {
+        Form(a, b.s("name")).text("amount", "Amount paid (Rs)", if (b.d("amount") > 0) Ui.num(b.d("amount")) else "", number = true)
+            .note("Only for this payment. The bill keeps its usual amount.")
+            .show(saveLabel = "Mark paid") { v ->
+                val amt = Quick.positive(a, v["amount"]) ?: return@show false
+                payBill(a, b, amt); true
+            }
+    }
+
+    /** Adds the expense and moves the bill to its next month. Undo reverses both. */
+    private fun payBill(a: MainActivity, b: Row, amount: Double) {
+        val db = a.db
+        val id = db.insert("expense", "amount" to amount, "category_id" to b.l("category_id"), "date" to LocalDate.now().toString(),
+            "note" to b.s("name"), "method" to "Cash", "card_id" to 0L)
+        db.update("bill", b.l("id"), "last_paid" to b.s("due_month"), "due_month" to billMonth(b).plusMonths(1).toString())
+        a.refresh()
+        a.snack(tr("{0} paid · expense added", b.s("name")), "Undo") {
+            db.delete("expense", id)
+            db.update("bill", b.l("id"), "last_paid" to b.s("last_paid"), "due_month" to b.s("due_month"))
+            a.refresh()
+        }
     }
 
     private fun billMenu(a: MainActivity, b: Row, paid: Boolean) {
         val opts = if (paid) arrayOf(tr("Mark as not paid"), tr("Edit bill")) else arrayOf(tr("Mark as paid (adds an expense)"), tr("Edit bill"))
         android.app.AlertDialog.Builder(a).setTitle(b.s("name")).setItems(opts) { _, w ->
             if (w == 0) {
-                if (paid) a.db.update("bill", b.l("id"), "due_month" to b.s("last_paid"), "last_paid" to "")
-                else {
-                    a.db.insert("expense", "amount" to b.d("amount"), "category_id" to b.l("category_id"), "date" to LocalDate.now().toString(),
-                        "note" to b.s("name"), "method" to "Cash", "card_id" to 0L)
-                    a.db.update("bill", b.l("id"), "last_paid" to b.s("due_month"), "due_month" to billMonth(b).plusMonths(1).toString())
-                    toast(a, tr("{0} paid · expense added", b.s("name")))
-                }
-                a.refresh()
+                if (paid) { a.db.update("bill", b.l("id"), "due_month" to b.s("last_paid"), "last_paid" to ""); a.refresh() }
+                else payBill(a, b, b.d("amount"))
             } else editBill(a, b)
         }.show()
     }
@@ -155,14 +195,29 @@ object More {
         val now = YearMonth.now()
         val dueMonth = b?.let { billMonth(it) } ?: now
         val months = ((-2L..11L).map { now.plusMonths(it) } + dueMonth).distinct().sorted().map { it.toString() to it.format(Ui.MONTH) }
-        Form(a, if (b == null) (if (presetName.isNotEmpty()) tr("Add {0} bill", presetName) else "Add bill") else "Edit bill")
+        var auto = dueMonth.toString()
+        val f = Form(a, if (b == null) (if (presetName.isNotEmpty()) tr("Add {0} bill", presetName) else "Add bill") else "Edit bill")
             .text("name", "Bill name", b?.s("name") ?: presetName, hint = "e.g. Electric (LESCO)")
             .text("amount", "Usual amount (Rs)", b?.let { Ui.num(it.d("amount")) } ?: "", number = true)
             .text("day", "Due day of month (1-31)", b?.s("due_day") ?: "", number = true)
+            .more {
+                val day = value("day").toIntOrNull()?.takeIf { it in 1..31 }
+                val m = YearMonth.parse(value("month"))
+                Form.summary((if (b == null) "First payment" else "Next payment") to (if (day == null) m.format(Ui.MONTH) else m.atDay(minOf(day, m.lengthOfMonth())).format(Ui.DAY) + " " + m.year),
+                    "Category" to tr(db.category(value("cat").toLongOrNull() ?: 0L)?.s("name") ?: ""))
+            }
             .choice("month", "Due month", months, dueMonth.toString())
             .note("Pick the month you have to pay in. For example, December's bill due on 3 January: day 3, month January. After you mark it paid, it moves to the next month.")
             .choice("cat", "Category", cats, b?.s("category_id") ?: util)
-            .show(onDelete = if (b == null) null else ({ db.delete("bill", b.l("id")); a.refresh() })) { v ->
+        // A new bill whose day has already passed starts next month, unless the user picked a month themselves.
+        if (b == null) f.onChange("day") { v ->
+            val day = v.toIntOrNull()
+            if (day != null && day in 1..31 && f.value("month") == auto) {
+                auto = (if (day < LocalDate.now().dayOfMonth) now.plusMonths(1) else now).toString()
+                f.select("month", auto)
+            }
+        }
+        f.show(onDelete = if (b == null) null else ({ db.delete("bill", b.l("id")); a.refresh() })) { v ->
                 if (!Form.required(a, v["name"], "a bill name")) return@show false
                 val amt = Form.amount(a, v["amount"]) ?: return@show false
                 val day = v["day"]?.toDoubleOrNull()?.toInt()
@@ -409,10 +464,11 @@ object More {
         val owe = side == LoanSide.OWE
         Form(a, if (l != null) "Edit loan" else if (owe) "Money you borrowed" else "Money someone borrowed from you")
             .text("person", if (owe) "Person / lender" else "Who borrowed from you?", l?.s("person") ?: "", hint = "e.g. Imran")
-            .text("rel", "Relation (optional)", l?.s("relation") ?: "", hint = if (owe) "friend, brother, office…" else "friend, brother, colleague…")
             .text("total", if (owe) "Total amount borrowed (Rs)" else "Total amount you gave (Rs)", l?.let { Ui.num(it.d("total")) } ?: "", number = true)
-            .text("inst", "Monthly installment (Rs, optional)", l?.let { Ui.num(it.d("installment")) } ?: "", number = true)
             .date("next", if (owe) "Next payment date (optional)" else "Date they will pay you (optional)", l?.s("next_date") ?: "", optional = true)
+            .more { listOf("Relation", "Monthly installment", "To-do", "Note").joinToString(" · ") { tr(it) } }
+            .text("rel", "Relation (optional)", l?.s("relation") ?: "", hint = if (owe) "friend, brother, office…" else "friend, brother, colleague…")
+            .text("inst", "Monthly installment (Rs, optional)", l?.let { Ui.num(it.d("installment")) } ?: "", number = true)
             .check("todo", if (owe) "Add the next payment to my to-do list" else "Add collecting this to my to-do list", false)
             .text("note", "Note (optional)", l?.s("note") ?: "")
             .show(onDelete = if (l == null) null else ({
@@ -439,6 +495,7 @@ object More {
         Form(a, if (side == LoanSide.OWE) (if (p == null) tr("Repay {0}", l.s("person")) else "Edit repayment")
             else (if (p == null) tr("Received from {0}", l.s("person")) else "Edit money received"))
             .text("amount", "Amount (Rs)", p?.let { Ui.num(it.d("amount")) } ?: Ui.num(if (l.d("installment") > 0) Math.min(l.d("installment"), left) else Math.max(0.0, left)), number = true)
+            .more { Form.summary("Date" to Ui.nice(value("date"))) + noteHint() }
             .date("date", "Date", p?.s("date") ?: LocalDate.now().toString())
             .text("note", "Note (optional)", p?.s("note") ?: "")
             .show(onDelete = if (p == null) null else ({ db.delete(side.payTable, p.l("id")); a.refresh() })) { v ->
@@ -516,7 +573,7 @@ object More {
         val db = a.db
         Form(a, if (x == null) "New category" else "Edit category")
             .text("name", "Name", tr(x?.s("name") ?: ""))
-            .text("icon", "Emoji icon", x?.s("icon") ?: "📦")
+            .icon("icon", x?.s("icon") ?: "📦", Form.ICONS)
             .text("budget", "Monthly budget (Rs, 0 = no limit)", x?.let { Ui.num(it.d("budget")) } ?: "0", number = true)
             .show(onDelete = if (x == null) null else ({
                 db.exec("UPDATE expense SET category_id=0 WHERE category_id=?", x.l("id"))
