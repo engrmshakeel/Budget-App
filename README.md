@@ -5,11 +5,12 @@ A simple, private, **offline** budget planner for salaried people (Android). All
 App design by **Muhammad Shakeel** · WhatsApp 03184097608
 
 ## Features
-- **Home dashboard**: remaining money this month, income / spent / saved, safe-to-spend per day until payday, plus a month switcher
+- **Home dashboard**: remaining money this month, income / spent / saved, safe-to-spend per day until payday, plus a month switcher. Cards with nothing in them stay hidden
+- **Short forms**: only the needed fields, the rest folded under "More" (`Form.more`), and tap-to-pick icons (`Form.icon`)
 - **Monthly salary** counted automatically, plus extra income (bonus, freelance, etc.)
 - **Expenses** by category, paid with cash, bank, JazzCash/Easypaisa or a credit card
 - **Category budgets** with warnings at 80% and when you go over
-- **Recurring bills** (rent, utilities, internet, fees). Each has a due day and month (December's bill can be due in January). "Mark as paid" adds the expense automatically
+- **Recurring bills** (rent, utilities, internet, fees). Each has a due day and month (December's bill can be due in January). One tap on "Mark paid" (Home or the bills list) adds the expense, with Undo; hold it for a different amount
 - **Credit cards**: outstanding balance, limit used, due date, minimum due and payments
 - **Loans, per person**: money you borrowed (total owed, repayments, next payment date) and money others borrowed from you (total to receive, money received)
 - **To-do list** for the month, with unfinished items carried over

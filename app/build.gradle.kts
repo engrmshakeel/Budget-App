@@ -11,8 +11,8 @@ android {
         applicationId = "pk.shakeel.budget"
         minSdk = 26
         targetSdk = 36
-        versionCode = 20
-        versionName = "1.19"
+        versionCode = 21
+        versionName = "1.20"
     }
 
     // "site" = APK on budget.learnfastacademy.site (self-updating); "play" = Google Play AAB (updated by Play).

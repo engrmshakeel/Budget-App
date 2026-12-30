@@ -122,7 +122,7 @@ object Quick {
             }
     }
 
-    private fun positive(a: MainActivity, v: String?): Double? {
+    fun positive(a: MainActivity, v: String?): Double? {
         val amt = Form.amount(a, v) ?: return null
         if (amt == 0.0) { toast(a, "Amount can't be zero"); return null }
         return amt
@@ -144,8 +144,10 @@ object Quick {
         for (cd in db.cards()) methods.add("card:" + cd.s("id") to "💳 " + cd.s("name"))
         Form(a, if (x == null) "New button" else "Edit button")
             .text("name", "Name", tr(x?.s("name") ?: ""), hint = "e.g. Tea")
-            .text("icon", "Emoji icon", x?.s("icon") ?: "☕")
+            .icon("icon", x?.s("icon") ?: "☕", Form.ICONS)
             .text("amount", "Amount (Rs)", x?.let { Ui.num(it.d("amount")) } ?: "", number = true)
+            .more { Form.summary("Category" to tr(cats.firstOrNull { it.s("id") == value("cat") }?.s("name") ?: ""),
+                "Payment" to tr(methods.firstOrNull { it.first == value("method") }?.second ?: "")) }
             .choice("cat", "Category", cats.map { it.s("id") to (it.s("icon") + " " + tr(it.s("name"))) }, x?.s("category_id") ?: food)
             .choice("method", "Paid with", methods, x?.s("method") ?: "Cash")
             .show(onDelete = if (x == null) null else ({ db.delete("quick", x.l("id")); a.refresh() })) { v ->

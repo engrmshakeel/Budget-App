@@ -102,6 +102,10 @@ object CardBill {
 /** What's new, per version; shown once after an update and from About. */
 object Changelog {
     val NOTES = linkedMapOf(
+        "1.20" to listOf("Home is shorter: the quick buttons are one small row, and cards with nothing in them stay hidden until you use them.",
+            "Forms ask only for what is needed. Tap More for the date, payment method, note and other details.",
+            "Choose an icon by tapping it. No need to search for an emoji on the keyboard.",
+            "Pay a bill from Home with one tap on Mark paid. Hold the button if the amount is different this time."),
         "1.19" to listOf("One-tap expenses on Home: tap Tea, Meal or Fare and the amount is saved for today. Tap Undo if it was a mistake.",
             "Make your own one-tap buttons with your own name, amount and category. Hold a button to use a different amount once."),
         "1.18" to listOf("Recurring bills: pick the month a bill is due, so December's bill can be due in January.",

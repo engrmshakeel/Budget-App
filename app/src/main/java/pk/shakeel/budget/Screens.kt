@@ -69,20 +69,21 @@ object Screens {
         }
 
         Freelance.homeCard(a)?.let { body.addCard(it) }
-        body.addCard(todoCard(a, 5))
+        // cards with nothing in them stay off Home; everything is still under More
+        if (db.todos(ym).isNotEmpty()) body.addCard(todoCard(a, 5))
         cardSummary(a)?.let { body.addCard(it) }
         loansSummary(a, LoanSide.OWE)?.let { body.addCard(it) }
         loansSummary(a, LoanSide.LENT)?.let { body.addCard(it) }
-        body.addCard(categoryCard(a, ym, "Reports ›") { a.tab = "reports"; a.render() })
+        if (db.spentByCategory(ym).any { it.d("spent") > 0 }) body.addCard(categoryCard(a, ym, "Reports ›") { a.tab = "reports"; a.render() })
         budgetsCard(a)?.let { body.addCard(it) }
-        body.addCard(Plan.homeCard(a))
+        Plan.homeCard(a)?.let { body.addCard(it) }
         billsCard(a)?.let { body.addCard(it) }
 
         // recent
+        val recent = db.recentExpenses(4)
+        if (recent.isEmpty()) return a.pageOf(header, body)
         val rc = a.card()
         rc.addView(a.titleRow("Recent expenses", "See all ›") { a.tab = "expenses"; a.render() })
-        val recent = db.recentExpenses(4)
-        if (recent.isEmpty()) rc.add(a.emptyNote("No expenses yet. Tap Expense above to add your first one."), t = 6)
         recent.forEachIndexed { i, e ->
             if (i > 0) rc.add(a.divider(), h = 1)
             rc.add(expenseRow(a, e))
@@ -91,33 +92,31 @@ object Screens {
         return a.pageOf(header, body)
     }
 
-    /** Six shortcuts that open the entry forms straight from Home. */
+    /** Shortcuts that open the entry forms straight from Home, in one small row. Project is only for people with company work. */
     private fun quickAdd(a: MainActivity): View {
         class Item(val icon: String, val color: Int, val label: String, val open: () -> Unit)
-        val items = listOf(
+        val items = listOfNotNull(
             Item("💸", Ui.RED, "Expense") { editExpense(a, null) },
             Item("💵", Ui.GREEN, "Income") { editIncome(a, null) },
             Item("💰", Ui.ORANGE, "Savings") { savingTxn(a, null, deposit = true) },
             Item("🤝", 0xFF4F7CFF.toInt(), "Loan") { More.addLoan(a) },
             Item("🔔", 0xFF9B6BD6.toInt(), "Bill") { More.editBill(a, null) },
-            Item("💻", 0xFF2BB3C0.toInt(), "Project") { Freelance.editProject(a, null) }
+            Item("💻", 0xFF2BB3C0.toInt(), "Project") { Freelance.editProject(a, null) }.takeIf { Freelance.used(a.db) }
         )
         val c = a.card()
         c.addView(a.titleRow("Quick add"))
-        items.chunked(3).forEach { group ->
-            val r = a.hbox()
-            group.forEachIndexed { i, it ->
-                val b = a.vbox(); b.gravity = Gravity.CENTER_HORIZONTAL
-                b.background = android.graphics.drawable.RippleDrawable(
-                    android.content.res.ColorStateList.valueOf(Ui.tint(Ui.PRIMARY)), rounded(Ui.BG, a.dpf(14f)), null)
-                b.setPadding(a.dp(4), a.dp(11), a.dp(4), a.dp(10))
-                b.add(a.iconBox(it.icon, it.color, 44), w = WRAP)
-                b.add(a.tv(it.label, 13f, Ui.TEXT, true).also { t -> t.gravity = Gravity.CENTER }.ellipsize1(), t = 6)
-                b.setOnClickListener { _ -> it.open() }
-                r.add(b, w = 0, weight = 1f, l = if (i > 0) 5 else 0, r = if (i < group.size - 1) 5 else 0)
-            }
-            c.add(r, t = 10)
+        val r = a.hbox()
+        for (it in items) {
+            val b = a.vbox(); b.gravity = Gravity.CENTER_HORIZONTAL
+            b.background = android.graphics.drawable.RippleDrawable(
+                android.content.res.ColorStateList.valueOf(Ui.tint(Ui.PRIMARY)), null, rounded(Color.WHITE, a.dpf(14f)))
+            b.setPadding(0, a.dp(6), 0, a.dp(6))
+            b.add(a.iconBox(it.icon, it.color, 42), w = WRAP)
+            b.add(a.tv(it.label, 12f, Ui.TEXT, true).also { t -> t.gravity = Gravity.CENTER }.ellipsize1(), t = 4)
+            b.setOnClickListener { _ -> it.open() }
+            r.add(b, w = 0, weight = 1f)
         }
+        c.add(r, t = 6)
         return c
     }
 
@@ -232,9 +231,9 @@ object Screens {
 
     fun budgetsCard(a: MainActivity): View? {
         val rows = a.db.spentByCategory(a.ym).filter { it.d("budget") > 0 }
+        if (rows.isEmpty()) return null
         val c = a.card()
         c.addView(a.titleRow("Budgets", "Edit ›") { a.open("categories") })
-        if (rows.isEmpty()) { c.add(a.emptyNote("Set a monthly limit for categories like Groceries or Fuel to get warnings."), t = 6); return c }
         for (x in rows.sortedByDescending { it.d("spent") / it.d("budget") }) {
             val f = (x.d("spent") / x.d("budget")).toFloat()
             val over = overBudget(x.d("spent"), x.d("budget"))
@@ -253,13 +252,9 @@ object Screens {
 
     fun billsCard(a: MainActivity): View? {
         val bills = a.db.bills()
+        if (bills.isEmpty()) return null
         val c = a.card()
         c.addView(a.titleRow("Upcoming bills", "All ›") { a.open("bills") })
-        if (bills.isEmpty()) {
-            c.add(a.emptyNote("Add your monthly bills to get reminders before they're due."), t = 6)
-            More.presetRow(a)?.let { c.add(it, t = 8) }
-            return c
-        }
         val upcoming = bills.map { it to More.billDue(it) }.sortedBy { it.second }.take(4)
         upcoming.forEachIndexed { i, (b, due) ->
             if (i > 0) c.add(a.divider(), h = 1)
@@ -375,7 +370,9 @@ object Screens {
         val f = Form(a, if (e == null) "Add expense" else "Edit expense")
             .text("amount", "Amount (Rs)", e?.let { Ui.num(it.d("amount")) } ?: "", number = true)
             .choice("cat", "Category", cats, e?.s("category_id") ?: (if (catFilter > 0) catFilter.toString()
-                else if (presetCard > 0) CardBill.spendingId(db).let { if (it > 0) it.toString() else "" } else ""))
+                else if (presetCard > 0) CardBill.spendingId(db).let { if (it > 0) it.toString() else "" }
+                else db.categories().firstOrNull { it.s("name") == "Food & Dining" }?.s("id") ?: ""))
+            .more { Form.summary("Date" to Ui.nice(value("date")), "Payment" to tr(methods.firstOrNull { it.first == value("method") }?.second ?: "")) + noteHint() }
             .date("date", "Date", e?.s("date") ?: defDate)
             .choice("method", "Paid with", methods, curMethod)
             .text("note", "Note (optional)", e?.s("note") ?: "", hint = "e.g. Imtiaz Mart")
@@ -411,6 +408,7 @@ object Screens {
         Form(a, if (x == null) "Add income" else "Edit income")
             .text("amount", "Amount (Rs)", x?.let { Ui.num(it.d("amount")) } ?: "", number = true)
             .text("source", "Source", x?.s("source") ?: "", hint = "Bonus, freelance, profit…")
+            .more { Form.summary("Date" to Ui.nice(value("date"))) + noteHint() }
             .date("date", "Date", x?.s("date") ?: LocalDate.now().toString())
             .text("note", "Note (optional)", x?.s("note") ?: "")
             .show(onDelete = if (x == null) null else ({ db.delete("income", x.l("id")); a.refresh() })) { v ->
@@ -535,6 +533,7 @@ object Screens {
         Form(a, if (x != null) "Edit entry" else if (deposit) "Add to savings" else "Withdraw from savings")
             .text("amount", "Amount (Rs)", x?.let { Ui.num(Math.abs(it.d("amount"))) } ?: planned, number = true)
             .choice("goal", "Goal", goals, x?.s("goal_id") ?: (if (goalId > 0) goalId.toString() else ""))
+            .more { Form.summary("Date" to Ui.nice(value("date"))) + noteHint() }
             .date("date", "Date", x?.s("date") ?: LocalDate.now().toString())
             .text("note", "Note (optional)", x?.s("note") ?: "")
             .show(onDelete = if (x == null) null else ({ db.delete("saving", x.l("id")); a.refresh() })) { v ->
@@ -550,8 +549,10 @@ object Screens {
         val db = a.db
         Form(a, if (g == null) "New savings goal" else "Edit goal")
             .text("name", "Goal name", tr(g?.s("name") ?: ""), hint = "e.g. New bike")
-            .text("icon", "Emoji icon", g?.s("icon") ?: "🎯")
+            .icon("icon", g?.s("icon") ?: "🎯", Form.GOAL_ICONS)
             .text("target", "Target amount (Rs, optional)", g?.let { Ui.num(it.d("target")) } ?: "", number = true)
+            .more { value("monthly").let { m -> if (m.isEmpty()) tr("Monthly amount") else tr("Monthly amount") + ": " + m } + " · " +
+                tr("Target date") + (if (value("td").isEmpty()) "" else ": " + Ui.nice(value("td"))) }
             .text("monthly", "Amount you'll add each month (Rs, optional)", g?.d("monthly")?.takeIf { it > 0 }?.let { Ui.num(it) } ?: "", number = true)
             .note("Example: a laptop for Rs 150,000 at Rs 10,000 a month takes 15 months.")
             .date("td", "Target date (optional)", g?.s("target_date") ?: "", optional = true)
