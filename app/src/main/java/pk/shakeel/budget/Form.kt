@@ -256,11 +256,26 @@ class Form(private val a: Activity, private val title: String) {
     }
 }
 
-/** Reads a typed number: "1,500", "4.50", "4,50" and local digits. A single comma before one or two last digits is a decimal comma. */
+/**
+ * Reads a typed number in any usual style: "1,500", "4.50", "4,50", "1.234,50" and local digits. With both signs, the last
+ * one is the decimal sign. A single sign before three last digits separates thousands, as in "1.500" or "1,500".
+ */
 fun String.num(): Double? {
-    var s = map { c -> val d = Character.digit(c, 10); if (d >= 0) '0' + d else if (c == '٫') '.' else c }.joinToString("").trim()
-    s = if ('.' !in s && Regex("\\d+,\\d{1,2}").matches(s)) s.replace(',', '.') else s.replace(",", "")
-    return s.toDoubleOrNull()
+    val s = map { c -> val d = Character.digit(c, 10); if (d >= 0) '0' + d else if (c == '٫') '.' else c }.filter { !it.isWhitespace() }.joinToString("")
+    val dot = s.lastIndexOf('.'); val comma = s.lastIndexOf(',')
+    if (dot >= 0 && comma >= 0) {
+        val decimal = if (dot > comma) '.' else ','
+        return s.replace(if (decimal == '.') "," else ".", "").replace(decimal, '.').toDoubleOrNull()
+    }
+    val at = maxOf(dot, comma)
+    if (at < 0) return s.toDoubleOrNull()
+    val head = s.substring(0, at); val tail = s.length - at - 1
+    val thousands = when {
+        s.count { it == s[at] } > 1 -> true
+        tail == 3 && head.trimStart('0').isNotEmpty() -> comma >= 0 || (Cur.digits < 3 && head.length <= 3)
+        else -> comma >= 0 && tail !in 1..3
+    }
+    return (if (thousands) s.replace(s[at].toString(), "") else s.replace(',', '.')).toDoubleOrNull()
 }
 
 fun toast(a: Activity, msg: String) = Toast.makeText(a, tr(msg), Toast.LENGTH_SHORT).show()

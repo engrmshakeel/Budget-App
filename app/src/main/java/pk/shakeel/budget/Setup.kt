@@ -47,7 +47,7 @@ object Setup {
         val v = a.vbox()
         val h = a.header(title, sub, month = false)
         val top = h.getChildAt(0) as LinearLayout
-        val count = a.tv("$n / 3", 13f, Color.WHITE)
+        val count = a.tv(Lang.ltr("$n / 3"), 13f, Color.WHITE)
         count.background = rounded(0x26FFFFFF, a.dpf(14f))
         count.setPaddingRelative(a.dp(12), a.dp(3), a.dp(12), a.dp(3))
         top.add(count, w = WRAP, l = 8)

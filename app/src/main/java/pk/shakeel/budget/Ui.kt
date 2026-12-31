@@ -51,7 +51,8 @@ object Ui {
         val cents = Math.round((Math.abs(r) - whole) * Math.pow(10.0, Cur.digits.toDouble()))
         return (if (r < 0) "-" else "") + fmt.format(whole) + "." + cents.toString().padStart(Cur.digits, '0')
     }
-    fun num(v: Double): String = if (v == Math.floor(v)) Math.round(v).toString() else java.math.BigDecimal(v).setScale(3, java.math.RoundingMode.HALF_UP).stripTrailingZeros().toPlainString()
+    /** For an amount field. Three decimals only where the currency has them, or [String.num] would read them as thousands. */
+    fun num(v: Double): String = if (v == Math.floor(v)) Math.round(v).toString() else java.math.BigDecimal(v).setScale(maxOf(2, Cur.digits), java.math.RoundingMode.HALF_UP).stripTrailingZeros().toPlainString()
 
     val DAY: DateTimeFormatter get() = DateTimeFormatter.ofPattern("d MMM", Lang.locale)
     val DAYY: DateTimeFormatter get() = DateTimeFormatter.ofPattern("d MMM yyyy", Lang.locale)
@@ -90,6 +91,13 @@ fun Context.tv(text: CharSequence, size: Float = 14f, color: Int = Ui.TEXT, bold
     t.textSize = size; t.setTextColor(color)
     if (bold) t.typeface = Typeface.create("sans-serif-medium", Typeface.BOLD)
     return t
+}
+
+/** Text size at which the longest of [texts] still fits on one line of [width] pixels, so long words in some languages aren't cut. */
+fun Context.fitSize(texts: List<String>, size: Float, min: Float, width: Int): Float {
+    val p = android.text.TextPaint().also { it.typeface = android.graphics.Typeface.DEFAULT_BOLD; it.textSize = 100f }
+    val longest = texts.maxOf { p.measureText(tr(it)) } / 100f * resources.displayMetrics.density * resources.configuration.fontScale
+    return (width / longest).coerceIn(min, size)
 }
 
 fun TextView.ellipsize1(): TextView { maxLines = 1; ellipsize = TextUtils.TruncateAt.END; return this }

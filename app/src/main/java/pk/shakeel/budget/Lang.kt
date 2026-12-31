@@ -4,6 +4,7 @@ import android.app.AlertDialog
 import android.content.Context
 import android.content.res.Configuration
 import android.graphics.Color
+import android.view.Gravity
 import android.view.View
 import android.widget.LinearLayout
 import android.widget.ScrollView
@@ -93,7 +94,8 @@ object Lang {
                 c.background = choiceBack(a, on, color)
                 c.setPaddingRelative(a.dp(12), a.dp(9), a.dp(12), a.dp(9))
                 val t = a.vbox()
-                t.add(a.tv(l.name, 16f, Ui.TEXT, true).ellipsize1())
+                // every name starts on the same side as the English one under it, whatever its script
+                t.add(a.tv(l.name, 16f, Ui.TEXT, true).ellipsize1().also { it.textAlignment = View.TEXT_ALIGNMENT_VIEW_START; it.gravity = Gravity.START })
                 t.add(a.tv(l.english, 12f, Ui.MUTED).also { it.text = l.english }.ellipsize1())
                 c.add(t, w = 0, weight = 1f)
                 c.add(dot(a, on), w = a.dp(20), h = a.dp(20), l = 6)

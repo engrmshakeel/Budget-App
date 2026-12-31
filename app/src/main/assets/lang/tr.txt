@@ -509,3 +509,4 @@ Save all your expenses as a CSV file you can open in Excel or Google Sheets.	Tü
 Export expenses to Excel (CSV)	Giderleri Excel'e aktar (CSV)
 Yesterday	Dün
 Later	Sonra
++ Add spending	+ Harcama ekle

@@ -509,3 +509,4 @@ Save all your expenses as a CSV file you can open in Excel or Google Sheets.	Gua
 Export expenses to Excel (CSV)	Exportar gastos a Excel (CSV)
 Yesterday	Ayer
 Later	Más tarde
++ Add spending	+ Añadir compra

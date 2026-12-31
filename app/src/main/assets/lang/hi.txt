@@ -509,3 +509,4 @@ Save all your expenses as a CSV file you can open in Excel or Google Sheets.	अ
 Export expenses to Excel (CSV)	खर्च Excel में भेजें (CSV)
 Yesterday	कल
 Later	बाद में
++ Add spending	+ खर्च जोड़ें

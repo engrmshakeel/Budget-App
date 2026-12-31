@@ -20,7 +20,7 @@ Hello, {0}	Bonjour, {0}
 Coffee	Café
 Bus fare	Bus
 Fuel	Carburant
-Mobile top-up	Recharge mobile
+Mobile top-up	Recharge
 Choose an icon	Choisissez une icône
 Another emoji	Autre emoji
 Payment method	Mode de paiement
@@ -48,7 +48,7 @@ Tea	Thé
 Meal	Repas
 Fare	Transport
 Petrol	Essence
-Mobile load	Recharge mobile
+Mobile load	Recharge
 Backup	Sauvegarde
 Save a backup file of all your data to your phone.	Enregistrez sur votre téléphone une sauvegarde de toutes vos données.
 Last backup: {0}	Dernière sauvegarde : {0}
@@ -509,3 +509,4 @@ Save all your expenses as a CSV file you can open in Excel or Google Sheets.	Enr
 Export expenses to Excel (CSV)	Exporter les dépenses vers Excel (CSV)
 Yesterday	Hier
 Later	Plus tard
++ Add spending	+ Ajouter un achat

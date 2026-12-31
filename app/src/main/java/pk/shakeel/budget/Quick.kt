@@ -77,7 +77,7 @@ object Quick {
         val b = box(a)
         b.background = RippleDrawable(ColorStateList.valueOf(Ui.tint(Ui.PRIMARY)), rounded(Ui.BG, a.dpf(14f)), null)
         b.add(a.iconBox(x.s("icon"), a.db.category(x.l("category_id"))?.i("color") ?: Ui.PALETTE[i % Ui.PALETTE.size], 42), w = WRAP)
-        b.add(a.tv(x.s("name"), 13f, Ui.TEXT, true).also { it.gravity = Gravity.CENTER }.ellipsize1(), t = 5)
+        b.add(a.tv(x.s("name"), a.fitSize(listOf(x.s("name")), 13f, 10.5f, (a.resources.displayMetrics.widthPixels - a.dp(78)) / 3 - a.dp(10)), Ui.TEXT, true).also { it.gravity = Gravity.CENTER }.ellipsize1(), t = 5)
         b.add(a.tv(Ui.money(x.d("amount")), 12.5f, Ui.GREEN, true).also { it.gravity = Gravity.CENTER }.ellipsize1(), t = 1)
         b.setOnClickListener { tap(a, x) }
         b.setOnLongClickListener { askAmount(a, x); true }

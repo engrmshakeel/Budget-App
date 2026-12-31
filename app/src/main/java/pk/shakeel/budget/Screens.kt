@@ -107,13 +107,14 @@ object Screens {
         val c = a.card()
         c.addView(a.titleRow("Quick add"))
         val r = a.hbox()
+        val size = a.fitSize(items.map { it.label }, 12f, 9f, (a.resources.displayMetrics.widthPixels - a.dp(62)) / items.size - a.dp(3))
         for (it in items) {
             val b = a.vbox(); b.gravity = Gravity.CENTER_HORIZONTAL
             b.background = android.graphics.drawable.RippleDrawable(
                 android.content.res.ColorStateList.valueOf(Ui.tint(Ui.PRIMARY)), null, rounded(Color.WHITE, a.dpf(14f)))
             b.setPadding(0, a.dp(6), 0, a.dp(6))
             b.add(a.iconBox(it.icon, it.color, 42), w = WRAP)
-            b.add(a.tv(it.label, 12f, Ui.TEXT, true).also { t -> t.gravity = Gravity.CENTER }.ellipsize1(), t = 4)
+            b.add(a.tv(it.label, size, Ui.TEXT, true).also { t -> t.gravity = Gravity.CENTER }.ellipsize1(), t = 4)
             b.setOnClickListener { _ -> it.open() }
             r.add(b, w = 0, weight = 1f)
         }

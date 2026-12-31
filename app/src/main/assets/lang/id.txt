@@ -228,7 +228,7 @@ Outstanding balance	Saldo terutang
 {0}% of limit used	{0}% limit terpakai
 Available {0}	Tersedia {0}
 Payment due	Jatuh tempo
-Minimum due	Pembayaran minimum
+Minimum due	Minimum
 Pay in full	Bayar penuh
 Record a payment to the card	Catat pembayaran ke kartu
 Add a card purchase	Tambah belanja kartu
@@ -410,7 +410,7 @@ Safe to spend each day until payday	Aman dibelanjakan per hari sampai gajian
 Reports ›	Laporan ›
 Recent expenses	Pengeluaran terbaru
 See all ›	Lihat semua ›
-Expense	Pengeluaran
+Expense	Biaya
 Loan	Pinjaman
 Bill	Tagihan
 Uncategorised	Tanpa kategori
@@ -509,3 +509,4 @@ Save all your expenses as a CSV file you can open in Excel or Google Sheets.	Sim
 Export expenses to Excel (CSV)	Ekspor pengeluaran ke Excel (CSV)
 Yesterday	Kemarin
 Later	Nanti
++ Add spending	+ Tambah belanja

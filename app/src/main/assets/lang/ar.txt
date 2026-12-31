@@ -509,3 +509,4 @@ Save all your expenses as a CSV file you can open in Excel or Google Sheets.	ح�
 Export expenses to Excel (CSV)	تصدير المصروفات إلى Excel (CSV)
 Yesterday	أمس
 Later	لاحقًا
++ Add spending	+ إضافة مشتريات
