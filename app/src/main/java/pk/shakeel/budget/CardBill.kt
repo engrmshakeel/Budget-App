@@ -102,10 +102,11 @@ object CardBill {
 /** What's new, per version; shown once after an update and from About. */
 object Changelog {
     val NOTES = linkedMapOf(
-        "1.21" to listOf("Use the app in 10 languages: English, Urdu, Hindi, Arabic, Spanish, French, Portuguese, Indonesian, Turkish and Bengali (More → Language).",
+        "1.22" to listOf("Use the app in 10 languages: English, Urdu, Hindi, Arabic, Spanish, French, Portuguese, Indonesian, Turkish and Bengali (More → Language).",
             "Choose your own currency (More → Currency). Only the sign changes; your amounts stay the same.",
             "Amounts can have cents, like 4.50, in currencies that use them.",
-            "New app icon."),
+            "New app icon.",
+            "Contact us from More → About: chat on WhatsApp or send an email."),
         "1.20" to listOf("Home is shorter: the quick buttons are one small row, and cards with nothing in them stay hidden until you use them.",
             "Forms ask only for what is needed. Tap More for the date, payment method, note and other details.",
             "Choose an icon by tapping it. No need to search for an emoji on the keyboard.",

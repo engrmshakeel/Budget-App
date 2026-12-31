@@ -346,8 +346,8 @@ Salary day must be 1 to 28	Tanggal gajian harus 1 sampai 28
 Version {0}	Versi {0}
 A simple, private budget planner for salaried people. All your data stays on this phone. No account, no internet needed.	Perencana anggaran yang sederhana dan pribadi untuk karyawan bergaji. Semua data tersimpan di ponsel ini. Tanpa akun, tanpa internet.
 Credits	Kredit
-Tap to chat on WhatsApp	Ketuk untuk chat di WhatsApp
-WhatsApp: {0}	WhatsApp: {0}
+Chat on WhatsApp	Chat di WhatsApp
+WhatsApp isn't installed	WhatsApp belum terpasang
 About	Tentang
 Plan for {0}	Rencana {0}
 Edit ›	Ubah ›
@@ -510,3 +510,5 @@ Export expenses to Excel (CSV)	Ekspor pengeluaran ke Excel (CSV)
 Yesterday	Kemarin
 Later	Nanti
 + Add spending	+ Tambah belanja
+Email	Email
+Contact us from More → About: chat on WhatsApp or send an email.	Kontak di Lainnya → Tentang: chat di WhatsApp atau email.

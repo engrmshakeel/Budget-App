@@ -14,7 +14,9 @@ import java.time.temporal.ChronoUnit
 
 object More {
     const val CREDIT = "App design by Muhammad Shakeel"
-    const val WHATSAPP = "03184097608"
+    /** International format, as wa.me needs it. Only used for the link, never shown. */
+    private const val WHATSAPP = "923184097608"
+    const val EMAIL = "engrshakeel78@gmail.com"
 
     fun menu(a: MainActivity): View {
         val header = a.header("More", "Bills, cards, loans and settings", month = false)
@@ -641,15 +643,25 @@ object More {
         body.addCard(c)
         val cr = a.card()
         cr.addView(a.titleRow("Credits"))
-        cr.add(a.listRow(a.iconBox("👨‍💻", Ui.PRIMARY, 40), CREDIT, Lang.ltr("WhatsApp $WHATSAPP"), null), t = 4)
-        val wa = a.listRow(a.iconBox("💬", 0xFF25D366.toInt(), 40), Lang.ltr("WhatsApp $WHATSAPP"), "Tap to chat on WhatsApp", a.tv("›", 20f, Ui.MUTED))
-        wa.setOnClickListener {
-            try { a.startActivity(Intent(Intent.ACTION_VIEW, Uri.parse("https://wa.me/92" + WHATSAPP.removePrefix("0")))) }
-            catch (e: Exception) { toast(a, tr("WhatsApp: {0}", WHATSAPP)) }
-        }
+        cr.add(a.listRow(a.iconBox("👨‍💻", Ui.PRIMARY, 40), CREDIT, null, null), t = 4)
+        val wa = a.listRow(a.iconBox("💬", 0xFF25D366.toInt(), 40), "Chat on WhatsApp", null, a.tv("›", 20f, Ui.MUTED))
+        wa.setOnClickListener { chat(a) }
         cr.add(wa)
+        val mail = a.listRow(a.iconBox("✉️", 0xFF4F7CFF.toInt(), 40), Lang.ltr(EMAIL), "Email", a.tv("›", 20f, Ui.MUTED))
+        mail.setOnClickListener {
+            try { a.startActivity(Intent(Intent.ACTION_SENDTO, Uri.parse("mailto:$EMAIL"))) } catch (e: Exception) { }
+        }
+        cr.add(mail)
         body.addCard(cr)
         if (!Store.PLAY) body.add(a.button("Check for updates", false) { Updater.check(a, manual = true) }, l = 14, r = 14)
         return a.pageOf(a.subHeader("About"), body)
+    }
+
+    /** Opens the chat in WhatsApp itself: in a browser the link would show the number. */
+    private fun chat(a: MainActivity) {
+        for (pkg in listOf("com.whatsapp", "com.whatsapp.w4b")) {
+            try { a.startActivity(Intent(Intent.ACTION_VIEW, Uri.parse("https://wa.me/$WHATSAPP")).setPackage(pkg)); return } catch (e: Exception) { }
+        }
+        toast(a, "WhatsApp isn't installed")
     }
 }

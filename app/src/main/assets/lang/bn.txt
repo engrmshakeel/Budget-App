@@ -346,8 +346,8 @@ Salary day must be 1 to 28	বেতনের দিন 1 থেকে 28 এর
 Version {0}	সংস্করণ {0}
 A simple, private budget planner for salaried people. All your data stays on this phone. No account, no internet needed.	বেতনভোগীদের জন্য সহজ ও ব্যক্তিগত বাজেট অ্যাপ। আপনার সব ডেটা এই ফোনেই থাকে। অ্যাকাউন্ট বা ইন্টারনেট লাগে না।
 Credits	কৃতজ্ঞতা
-Tap to chat on WhatsApp	WhatsApp-এ কথা বলতে ট্যাপ করুন
-WhatsApp: {0}	WhatsApp: {0}
+Chat on WhatsApp	WhatsApp-এ চ্যাট করুন
+WhatsApp isn't installed	WhatsApp ইনস্টল নেই
 About	অ্যাপ সম্পর্কে
 Plan for {0}	{0} এর পরিকল্পনা
 Edit ›	বদলান ›
@@ -510,3 +510,5 @@ Export expenses to Excel (CSV)	খরচ Excel-এ নিন (CSV)
 Yesterday	গতকাল
 Later	পরে
 + Add spending	+ খরচ যোগ করুন
+Email	ইমেইল
+Contact us from More → About: chat on WhatsApp or send an email.	যোগাযোগ: আরও → অ্যাপ সম্পর্কে থেকে WhatsApp চ্যাট বা ইমেইল।

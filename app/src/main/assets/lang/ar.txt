@@ -346,8 +346,8 @@ Salary day must be 1 to 28	يجب أن يكون يوم الراتب بين 1 و2
 Version {0}	الإصدار {0}
 A simple, private budget planner for salaried people. All your data stays on this phone. No account, no internet needed.	مخطط ميزانية بسيط وخاص لأصحاب الرواتب. كل البيانات تبقى على هذا الهاتف. بدون حساب وبدون إنترنت.
 Credits	شكر وتقدير
-Tap to chat on WhatsApp	المس للدردشة على WhatsApp
-WhatsApp: {0}	WhatsApp: {0}
+Chat on WhatsApp	الدردشة على WhatsApp
+WhatsApp isn't installed	تطبيق WhatsApp غير مثبت
 About	حول التطبيق
 Plan for {0}	خطة {0}
 Edit ›	تعديل ›
@@ -510,3 +510,5 @@ Export expenses to Excel (CSV)	تصدير المصروفات إلى Excel (CSV)
 Yesterday	أمس
 Later	لاحقًا
 + Add spending	+ إضافة مشتريات
+Email	البريد الإلكتروني
+Contact us from More → About: chat on WhatsApp or send an email.	للتواصل من المزيد ← حول التطبيق: دردشة WhatsApp أو البريد الإلكتروني.

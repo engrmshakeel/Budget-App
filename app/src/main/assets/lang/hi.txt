@@ -346,8 +346,8 @@ Salary day must be 1 to 28	वेतन का दिन 1 से 28 के ब�
 Version {0}	संस्करण {0}
 A simple, private budget planner for salaried people. All your data stays on this phone. No account, no internet needed.	वेतन पाने वालों के लिए आसान और निजी बजट ऐप। आपका सारा डेटा इसी फ़ोन में रहता है। न खाता चाहिए, न इंटरनेट।
 Credits	श्रेय
-Tap to chat on WhatsApp	WhatsApp पर बात करने के लिए टैप करें
-WhatsApp: {0}	WhatsApp: {0}
+Chat on WhatsApp	WhatsApp पर चैट करें
+WhatsApp isn't installed	WhatsApp इंस्टॉल नहीं है
 About	ऐप के बारे में
 Plan for {0}	{0} की योजना
 Edit ›	बदलें ›
@@ -510,3 +510,5 @@ Export expenses to Excel (CSV)	खर्च Excel में भेजें (CSV
 Yesterday	कल
 Later	बाद में
 + Add spending	+ खर्च जोड़ें
+Email	ईमेल
+Contact us from More → About: chat on WhatsApp or send an email.	संपर्क के लिए और → ऐप के बारे में: WhatsApp चैट या ईमेल।

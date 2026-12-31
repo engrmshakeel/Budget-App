@@ -346,8 +346,8 @@ Salary day must be 1 to 28	El día de cobro debe estar entre 1 y 28
 Version {0}	Versión {0}
 A simple, private budget planner for salaried people. All your data stays on this phone. No account, no internet needed.	Un planificador de presupuesto sencillo y privado para asalariados. Todos tus datos se quedan en este teléfono. Sin cuenta y sin internet.
 Credits	Créditos
-Tap to chat on WhatsApp	Toca para escribir por WhatsApp
-WhatsApp: {0}	WhatsApp: {0}
+Chat on WhatsApp	Chatear por WhatsApp
+WhatsApp isn't installed	WhatsApp no está instalado
 About	Acerca de
 Plan for {0}	Plan de {0}
 Edit ›	Editar ›
@@ -510,3 +510,5 @@ Export expenses to Excel (CSV)	Exportar gastos a Excel (CSV)
 Yesterday	Ayer
 Later	Más tarde
 + Add spending	+ Añadir compra
+Email	Correo
+Contact us from More → About: chat on WhatsApp or send an email.	Contacto en Más → Acerca de: chat por WhatsApp o correo.

@@ -346,8 +346,8 @@ Salary day must be 1 to 28	Maaş günü 1 ile 28 arasında olmalı
 Version {0}	Sürüm {0}
 A simple, private budget planner for salaried people. All your data stays on this phone. No account, no internet needed.	Maaşlı çalışanlar için basit ve özel bir bütçe planlayıcı. Tüm verileriniz bu telefonda kalır. Hesap yok, internet gerekmez.
 Credits	Emeği geçenler
-Tap to chat on WhatsApp	WhatsApp'ta yazışmak için dokunun
-WhatsApp: {0}	WhatsApp: {0}
+Chat on WhatsApp	WhatsApp'ta yazış
+WhatsApp isn't installed	WhatsApp yüklü değil
 About	Hakkında
 Plan for {0}	{0} planı
 Edit ›	Düzenle ›
@@ -510,3 +510,5 @@ Export expenses to Excel (CSV)	Giderleri Excel'e aktar (CSV)
 Yesterday	Dün
 Later	Sonra
 + Add spending	+ Harcama ekle
+Email	E-posta
+Contact us from More → About: chat on WhatsApp or send an email.	İletişim: Daha fazla → Hakkında bölümünden WhatsApp veya e-posta.

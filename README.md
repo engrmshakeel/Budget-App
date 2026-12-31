@@ -2,7 +2,7 @@
 
 A simple, private, **offline** budget planner for salaried people (Android). All data stays on the phone, with no account and no internet needed. 10 languages, and any currency (the sign only, no conversion).
 
-App design by **Muhammad Shakeel** · WhatsApp 03184097608
+App design by **Muhammad Shakeel**
 
 ## Features
 - **Home dashboard**: remaining money this month, income / spent / saved, safe-to-spend per day until payday, plus a month switcher. Cards with nothing in them stay hidden

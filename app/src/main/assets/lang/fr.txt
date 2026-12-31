@@ -346,8 +346,8 @@ Salary day must be 1 to 28	Le jour de paie doit être entre 1 et 28
 Version {0}	Version {0}
 A simple, private budget planner for salaried people. All your data stays on this phone. No account, no internet needed.	Un planificateur de budget simple et privé pour les salariés. Toutes vos données restent sur ce téléphone. Ni compte, ni internet.
 Credits	Crédits
-Tap to chat on WhatsApp	Touchez pour écrire sur WhatsApp
-WhatsApp: {0}	WhatsApp : {0}
+Chat on WhatsApp	Discuter sur WhatsApp
+WhatsApp isn't installed	WhatsApp n'est pas installé
 About	À propos
 Plan for {0}	Plan de {0}
 Edit ›	Modifier ›
@@ -510,3 +510,5 @@ Export expenses to Excel (CSV)	Exporter les dépenses vers Excel (CSV)
 Yesterday	Hier
 Later	Plus tard
 + Add spending	+ Ajouter un achat
+Email	E-mail
+Contact us from More → About: chat on WhatsApp or send an email.	Contact dans Plus → À propos : discussion WhatsApp ou e-mail.
