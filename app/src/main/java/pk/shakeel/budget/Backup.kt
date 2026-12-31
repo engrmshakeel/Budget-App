@@ -138,7 +138,7 @@ object Backup {
     private fun esc(s: String) = if (s.contains(',') || s.contains('"') || s.contains('\n')) "\"" + s.replace("\"", "\"\"") + "\"" else s
 
     fun csv(db: Db): String {
-        val sb = StringBuilder("Date,Category,Amount (Rs),Paid with,Note\n")
+        val sb = StringBuilder("Date,Category,Amount (${if (Cur.code == "PKR") "Rs" else Cur.code}),Paid with,Note\n")
         val rows = db.q("SELECT e.*, c.name AS cat FROM expense e LEFT JOIN category c ON c.id=e.category_id ORDER BY e.date, e.id")
         for (r in rows) sb.append(r.s("date")).append(',').append(esc(r.s("cat"))).append(',').append(Ui.num(r.d("amount")))
             .append(',').append(esc(r.s("method"))).append(',').append(esc(r.s("note"))).append('\n')

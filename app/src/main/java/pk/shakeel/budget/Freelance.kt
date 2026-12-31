@@ -50,7 +50,7 @@ object Freelance {
             db.rawQuery("SELECT id, amount FROM work WHERE client_id=? ORDER BY date, id", arrayOf(cid.toString())).use {
                 while (it.moveToNext()) {
                     val amt = it.getDouble(1)
-                    if (amt > left + 0.5) break
+                    if (amt > left + Cur.tiny) break
                     left -= amt
                     db.execSQL("UPDATE work SET status='Paid', paid_date=? WHERE id=?", arrayOf<Any>(lastDate, it.getLong(0)))
                 }
@@ -150,7 +150,7 @@ object Freelance {
         list.forEachIndexed { i, co ->
             if (i > 0) cc.add(a.divider(), h = 1)
             val unpaid = co.d("unpaid")
-            val right = a.tv(if (unpaid > 0.5) tr("Not Paid {0}", Ui.money(unpaid)) else "All clear", 12.5f, if (unpaid > 0.5) Ui.RED else Ui.GREEN, true)
+            val right = a.tv(if (unpaid > Cur.tiny) tr("Not Paid {0}", Ui.money(unpaid)) else "All clear", 12.5f, if (unpaid > Cur.tiny) Ui.RED else Ui.GREEN, true)
             val row = a.listRow(initial(a, co.s("name"), i), co.s("name"), tr("{0} project{1} · {2}", co.i("projects"), if (co.i("projects") == 1) "" else "s", Ui.money(co.d("total"))), right)
             row.setOnClickListener { a.open("client:" + co.s("id")) }
             cc.add(row)
@@ -349,7 +349,7 @@ object Freelance {
             y += 6; text("Date", colDate, 10f, muted, true)
             if (co == null) text("Company", colCo, 10f, muted, true)
             text("Website / project", colProj, 10f, muted, true)
-            text("Status", colStatus, 10f, muted, true); text("Amount (Rs)", colAmt, 10f, muted, true, right = true)
+            text("Status", colStatus, 10f, muted, true); text("Amount (${Cur.fileSign})", colAmt, 10f, muted, true, right = true)
             y += 8; hline(); y += 16
         }
         fun footer() {
@@ -392,9 +392,9 @@ object Freelance {
         ensure(120f)
         y += 12
         p.color = 0xFFF6F7FB.toInt(); c.drawRect(M, y - 4, W - M, y + 74, p)
-        y += 16; text("Total (${tot.count} project${if (tot.count == 1) "" else "s"})", M + 12, 12f, dark, true); text("Rs " + Ui.plain(tot.all), colAmt - 12, 12.5f, dark, true, right = true)
-        y += 22; text("Paid", M + 12, 11.5f); text("Rs " + Ui.plain(tot.paid), colAmt - 12, 11.5f, statusColor(PAID), true, right = true)
-        y += 22; text("Not Paid", M + 12, 11.5f); text("Rs " + Ui.plain(tot.unpaid), colAmt - 12, 11.5f, statusColor(NOT_PAID), true, right = true)
+        y += 16; text("Total (${tot.count} project${if (tot.count == 1) "" else "s"})", M + 12, 12f, dark, true); text(Cur.fileSign + " " + Ui.plain(tot.all), colAmt - 12, 12.5f, dark, true, right = true)
+        y += 22; text("Paid", M + 12, 11.5f); text(Cur.fileSign + " " + Ui.plain(tot.paid), colAmt - 12, 11.5f, statusColor(PAID), true, right = true)
+        y += 22; text("Not Paid", M + 12, 11.5f); text(Cur.fileSign + " " + Ui.plain(tot.unpaid), colAmt - 12, 11.5f, statusColor(NOT_PAID), true, right = true)
         footer()
         doc.finishPage(page)
 

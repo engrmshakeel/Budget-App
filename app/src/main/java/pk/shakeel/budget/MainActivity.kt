@@ -26,7 +26,6 @@ class MainActivity : Activity() {
     private lateinit var fab: TextView
     private var unlocked = false
     private var leftAt = 0L
-    private var setupShown = false
 
     private val tabs = listOf(
         Triple("home", "🏠", "Home"), Triple("expenses", "📋", "Expenses"), Triple("savings", "💰", "Savings"),
@@ -41,7 +40,7 @@ class MainActivity : Activity() {
         window.statusBarColor = Ui.DARK
 
         val root = FrameLayout(this)
-        root.layoutDirection = if (Lang.urdu) View.LAYOUT_DIRECTION_RTL else View.LAYOUT_DIRECTION_LTR
+        root.layoutDirection = if (Lang.rtl) View.LAYOUT_DIRECTION_RTL else View.LAYOUT_DIRECTION_LTR
         root.setBackgroundColor(Ui.BG)
         val col = vbox()
         col.setBackgroundColor(Ui.BG)
@@ -92,12 +91,17 @@ class MainActivity : Activity() {
             val ime = insets.getInsets(android.view.WindowInsets.Type.ime())
             val navBottom = if (ime.bottom > 0) 0 else bars.bottom
             v.setPadding(bars.left, bars.top, bars.right, if (ime.bottom > 0) ime.bottom else 0)
+            if (bottomInset != navBottom) { bottomInset = navBottom; if (Setup.needed(db)) root.post { render() } }
             nav.setPadding(0, dp(6), 0, dp(8) + navBottom)
             fp.bottomMargin = dp(80) + navBottom
             fab.layoutParams = fp
             insets
         }
     }
+
+    private var bottomInset = 0
+    /** Height of the phone's navigation bar in dp, for full-screen pages that have no tabs under them. */
+    fun navInset() = (bottomInset / resources.displayMetrics.density).toInt()
 
     /** Rebuilds the current screen, keeping the scroll position. */
     fun refresh() {
@@ -115,6 +119,10 @@ class MainActivity : Activity() {
             content.addView(lockView()); return
         }
         unlocked = true
+        if (Setup.needed(db)) {
+            nav.visibility = View.GONE; fab.visibility = View.GONE
+            content.addView(Setup.view(this)); return
+        }
         val page = stack.lastOrNull()
         val v: View = if (page != null) More.page(this, page) else when (tab) {
             "expenses" -> Screens.expenses(this)
@@ -131,10 +139,6 @@ class MainActivity : Activity() {
             val on = item.tag == tab
             (item.getChildAt(1) as TextView).setTextColor(if (on) Ui.PRIMARY else 0xFF9CA3AF.toInt())
             item.getChildAt(0).alpha = if (on) 1f else 0.55f
-        }
-        if (!setupShown && db.setting("setup_done").isEmpty()) {
-            setupShown = true
-            More.editSalary(this, firstRun = true)
         }
     }
 
@@ -169,6 +173,7 @@ class MainActivity : Activity() {
 
     override fun onBackPressed() {
         when {
+            Setup.back(this) -> {}
             stack.isNotEmpty() -> { stack.removeAt(stack.size - 1); render() }
             tab != "home" -> { tab = "home"; render() }
             else -> super.onBackPressed()
@@ -254,7 +259,7 @@ class MainActivity : Activity() {
         val h = hbox()
         h.setBackgroundColor(Ui.DARK)
         h.setPaddingRelative(dp(8), dp(14), dp(16), dp(14))
-        val back = tv(if (Lang.urdu) " → " else " ← ", 22f, Color.WHITE, true)
+        val back = tv(if (Lang.rtl) " → " else " ← ", 22f, Color.WHITE, true)
         back.setOnClickListener { onBackPressed() }
         h.add(back, w = WRAP)
         h.add(tv(title, 18f, Color.WHITE, true), w = 0, weight = 1f, l = 4)

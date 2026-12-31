@@ -33,6 +33,17 @@ object Quick {
             arrayOf<Any>(p.name, p.icon, p.amount, p.category))
     }
 
+    /** Names, icons and prices that fit the chosen currency. Without known prices the buttons go; the user can add their own. */
+    fun localizeStarters(db: Db, southAsia: Boolean, prices: List<Double>?) {
+        db.exec("DELETE FROM quick")
+        val names = if (southAsia) STARTERS.map { it.name to it.icon } else
+            listOf("Coffee" to "☕", "Meal" to "🍽️", "Bus fare" to "🚌", "Fuel" to "⛽", "Mobile top-up" to "📱")
+        prices?.forEachIndexed { i, p ->
+            val cat = db.categories().firstOrNull { it.s("name") == STARTERS[i].category }?.l("id") ?: 0L
+            db.insert("quick", "name" to names[i].first, "icon" to names[i].second, "amount" to p, "category_id" to cat, "method" to "Cash")
+        }
+    }
+
     private fun list(db: Db) = db.q("SELECT * FROM quick ORDER BY id")
 
     // ---------------- Home card ----------------
@@ -140,7 +151,7 @@ object Quick {
         val db = a.db
         val cats = db.categories()
         val food = cats.firstOrNull { it.s("name") == "Food & Dining" }?.s("id") ?: ""
-        val methods = mutableListOf("Cash" to "Cash", "Bank" to "Bank / Debit card", "Wallet" to "JazzCash / Easypaisa")
+        val methods = mutableListOf("Cash" to "Cash", "Bank" to "Bank / Debit card", "Wallet" to Cur.walletName)
         for (cd in db.cards()) methods.add("card:" + cd.s("id") to "💳 " + cd.s("name"))
         Form(a, if (x == null) "New button" else "Edit button")
             .text("name", "Name", tr(x?.s("name") ?: ""), hint = "e.g. Tea")

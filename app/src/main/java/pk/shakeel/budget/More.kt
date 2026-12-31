@@ -24,7 +24,7 @@ object More {
             val c = a.card(); c.setPaddingRelative(a.dp(16), a.dp(4), a.dp(16), a.dp(4))
             items.forEachIndexed { i, (icon, title, key) ->
                 if (i > 0) c.add(a.divider(), h = 1)
-                val r = a.listRow(a.iconBox(icon, Ui.PALETTE[(i + key.length) % Ui.PALETTE.size], 36), title, null, a.tv("›", 20f, Ui.MUTED))
+                val r = a.listRow(a.iconBox(icon, Ui.PALETTE[(i + key.length) % Ui.PALETTE.size], 36), title, null, right(a, key))
                 r.setOnClickListener { a.open(key) }
                 c.add(r)
             }
@@ -43,13 +43,23 @@ object More {
             Triple("💼", "Salary & profile", "salary"),
             Triple("☁️", "Backup, restore & export", "backup"),
             Triple("🔒", "App lock (PIN)", "lock"),
-            Triple("🌐", if (Lang.urdu) "زبان / Language" else "Language / زبان", "language"),
+            Triple("🌐", Lang.title(), "language"),
+            Triple("💱", "Currency", "currency"),
             Triple("⬆️", "Check for updates", "update"),
             Triple("✨", "What's new", "whatsnew"),
             Triple("ℹ️", "About Budget App", "about")
         ).filter { !(Store.PLAY && it.third == "update") })
         body.add(a.tv(tr("Budget App v{0}", Updater.installedName(a)), 12f, Ui.MUTED).also { it.gravity = Gravity.CENTER }, t = 6)
         return a.pageOf(header, body)
+    }
+
+    /** "›", with the current choice in front of it for language and currency. */
+    private fun right(a: MainActivity, key: String): View {
+        val now = when (key) { "language" -> Lang.current.name; "currency" -> if (Cur.sign == Cur.code) Cur.code else Cur.sign + " · " + Cur.code; else -> "" }
+        val r = a.hbox()
+        if (now.isNotEmpty()) r.add(a.tv(now, 12.5f, Ui.MUTED), w = WRAP, r = 6)
+        r.add(a.tv("›", 20f, Ui.MUTED), w = WRAP)
+        return r
     }
 
     fun page(a: MainActivity, key: String): View = when (key) {
@@ -64,8 +74,9 @@ object More {
         "work" -> Freelance.page(a)
         "whatsnew" -> { a.stack.removeAt(a.stack.size - 1); Changelog.showAll(a); menu(a) }
         "update" -> { a.stack.removeAt(a.stack.size - 1); if (!Store.PLAY) Updater.check(a, manual = true); menu(a) }
-        "salary" -> { a.stack.removeAt(a.stack.size - 1); editSalary(a, false); menu(a) }
+        "salary" -> { a.stack.removeAt(a.stack.size - 1); editSalary(a); menu(a) }
         "language" -> { a.stack.removeAt(a.stack.size - 1); Lang.choose(a); menu(a) }
+        "currency" -> { a.stack.removeAt(a.stack.size - 1); Cur.choose(a); menu(a) }
         "lock" -> { a.stack.removeAt(a.stack.size - 1); Security.setup(a); menu(a) }
         else -> if (key.startsWith("client:")) Freelance.clientPage(a, key.removePrefix("client:").toLongOrNull() ?: 0L) else menu(a)
     }
@@ -172,7 +183,7 @@ object More {
     /** Buttons for preset bills not added yet; null when all exist. */
     fun presetRow(a: MainActivity): View? {
         val names = a.db.bills().map { it.s("name").lowercase() }
-        val missing = PRESETS.filter { p -> names.none { it.startsWith(p.second.lowercase()) || it.startsWith(Lang.UR.getValue(p.second)) } }
+        val missing = PRESETS.filter { p -> names.none { it.startsWith(p.second.lowercase()) || it.startsWith(tr(p.second).lowercase()) || it.startsWith(URDU.getValue(p.second)) } }
         if (missing.isEmpty()) return null
         val box = a.vbox()
         missing.chunked(2).forEachIndexed { n, pair ->
@@ -197,7 +208,7 @@ object More {
         val months = ((-2L..11L).map { now.plusMonths(it) } + dueMonth).distinct().sorted().map { it.toString() to it.format(Ui.MONTH) }
         var auto = dueMonth.toString()
         val f = Form(a, if (b == null) (if (presetName.isNotEmpty()) tr("Add {0} bill", presetName) else "Add bill") else "Edit bill")
-            .text("name", "Bill name", b?.s("name") ?: presetName, hint = "e.g. Electric (LESCO)")
+            .text("name", "Bill name", b?.s("name") ?: presetName, hint = "e.g. Electricity")
             .text("amount", "Usual amount (Rs)", b?.let { Ui.num(it.d("amount")) } ?: "", number = true)
             .text("day", "Due day of month (1-31)", b?.s("due_day") ?: "", number = true)
             .more {
@@ -220,7 +231,7 @@ object More {
         f.show(onDelete = if (b == null) null else ({ db.delete("bill", b.l("id")); a.refresh() })) { v ->
                 if (!Form.required(a, v["name"], "a bill name")) return@show false
                 val amt = Form.amount(a, v["amount"]) ?: return@show false
-                val day = v["day"]?.toDoubleOrNull()?.toInt()
+                val day = v["day"]?.num()?.toInt()
                 if (day == null || day !in 1..31) { toast(a, "Due day must be 1 to 31"); return@show false }
                 val p = arrayOf<Pair<String, Any?>>("name" to v["name"], "amount" to amt, "due_day" to day, "due_month" to v["month"],
                     "category_id" to (v["cat"]?.toLongOrNull() ?: 0L),
@@ -323,7 +334,7 @@ object More {
     fun editCard(a: MainActivity, cd: Row?) {
         val db = a.db
         Form(a, if (cd == null) "Add credit card" else "Edit card")
-            .text("name", "Card name", cd?.s("name") ?: "", hint = "e.g. Meezan Visa")
+            .text("name", "Card name", cd?.s("name") ?: "", hint = "e.g. My Visa")
             .text("last4", "Last 4 digits (optional)", cd?.s("last4") ?: "", number = true)
             .text("limit", "Credit limit (Rs)", cd?.let { Ui.num(it.d("card_limit")) } ?: "", number = true)
             .text("due", "Payment due day of month", cd?.s("due_day") ?: "", number = true)
@@ -336,14 +347,14 @@ object More {
                 db.delete("card", cd.l("id")); a.refresh()
             })) { v ->
                 if (!Form.required(a, v["name"], "a card name")) return@show false
-                val day = v["due"]?.toDoubleOrNull()?.toInt() ?: 0
+                val day = v["due"]?.num()?.toInt() ?: 0
                 if (day !in 1..31) { toast(a, "Due day must be 1 to 31"); return@show false }
                 val p = arrayOf<Pair<String, Any?>>(
                     "name" to v["name"], "last4" to (v["last4"] ?: "").takeLast(4),
-                    "card_limit" to (v["limit"]?.replace(",", "")?.toDoubleOrNull() ?: 0.0), "due_day" to day,
-                    "min_pct" to (v["min"]?.toDoubleOrNull() ?: 5.0)
+                    "card_limit" to (v["limit"]?.num() ?: 0.0), "due_day" to day,
+                    "min_pct" to (v["min"]?.num() ?: 5.0)
                 )
-                val bal = v["opening"]?.replace(",", "")?.toDoubleOrNull() ?: 0.0
+                val bal = v["opening"]?.num() ?: 0.0
                 val id = if (cd == null) db.insert("card", *p) else { db.update("card", cd.l("id"), *p); cd.l("id") }
                 CardBill.saveBalance(db, id, v["name"] ?: "Card", bal)
                 a.refresh(); true
@@ -353,7 +364,7 @@ object More {
     private fun cardPayment(a: MainActivity, cd: Row, p: Row?) {
         val db = a.db
         val f = Form(a, if (p == null) tr("Pay {0}", cd.s("name")) else "Edit payment")
-            .text("amount", "Amount paid (Rs)", p?.let { Ui.num(it.d("amount")) } ?: Ui.num(Math.max(0.0, Math.round(db.cardOutstanding(cd.l("id"))).toDouble())), number = true)
+            .text("amount", "Amount paid (Rs)", p?.let { Ui.num(it.d("amount")) } ?: Ui.num(Math.max(0.0, Ui.round(db.cardOutstanding(cd.l("id"))))), number = true)
             .date("date", "Date", p?.s("date") ?: LocalDate.now().toString())
             .text("note", "Note (optional)", p?.s("note") ?: "")
         val linked = p?.l("expense_id") ?: 0L
@@ -388,13 +399,13 @@ object More {
         mid.add(a.tv(l.s("person") + if (l.s("relation").isNotEmpty()) " (${l.s("relation")})" else "", 14f).ellipsize1())
         val next = Ui.parse(l.s("next_date"))
         val sub = StringBuilder(tr(if (side == LoanSide.OWE) "{0} of {1} paid" else "{0} of {1} received", Ui.money(l.d("paid")), Ui.plain(l.d("total"))))
-        if (left <= 0.5) sub.append(tr(if (side == LoanSide.OWE) " · fully paid ✓" else " · fully received ✓"))
+        if (left <= Cur.tiny) sub.append(tr(if (side == LoanSide.OWE) " · fully paid ✓" else " · fully received ✓"))
         else if (next != null) sub.append(if (l.d("installment") > 0) tr(" · next {0} on {1}", Ui.money(l.d("installment")), next.format(Ui.DAY)) else tr(" · next on {0}", next.format(Ui.DAY)))
         else if (l.d("installment") > 0) sub.append(tr(" · {0}/month", Ui.money(l.d("installment"))))
-        mid.add(a.tv(sub.toString(), 11.5f, if (next != null && left > 0.5 && next.isBefore(LocalDate.now())) Ui.RED else Ui.MUTED), t = 2)
+        mid.add(a.tv(sub.toString(), 11.5f, if (next != null && left > Cur.tiny && next.isBefore(LocalDate.now())) Ui.RED else Ui.MUTED), t = 2)
         mid.add(a.progress(if (l.d("total") > 0) (l.d("paid") / l.d("total")).toFloat() else 0f, col, 6), t = 6)
         r.add(mid, w = 0, weight = 1f)
-        r.add(a.tv(Ui.money(Math.max(0.0, left)), 13.5f, if (left > 0.5) Ui.TEXT else Ui.GREEN, true), w = WRAP, l = 10)
+        r.add(a.tv(Ui.money(Math.max(0.0, left)), 13.5f, if (left > Cur.tiny) Ui.TEXT else Ui.GREEN, true), w = WRAP, l = 10)
         r.setOnClickListener { loanMenu(a, l, side) }
         return r
     }
@@ -413,7 +424,7 @@ object More {
     /** Puts the next repayment of a loan on the to-do list. */
     private fun loanTodo(a: MainActivity, l: Row, side: LoanSide) {
         val left = l.d("total") - l.d("paid")
-        if (left <= 0.5) { toast(a, if (side == LoanSide.OWE) "This loan is fully paid" else "This loan is fully received"); return }
+        if (left <= Cur.tiny) { toast(a, if (side == LoanSide.OWE) "This loan is fully paid" else "This loan is fully received"); return }
         val amt = if (l.d("installment") > 0) Math.min(l.d("installment"), left) else left
         Form(a, "Add to to-do list")
             .text("title", "To-do", loanTodoTitle(amt, l.s("person"), side))
@@ -477,10 +488,10 @@ object More {
                 if (!Form.required(a, v["person"], "the person's name")) return@show false
                 val total = Form.amount(a, v["total"]) ?: return@show false
                 val p = arrayOf<Pair<String, Any?>>("person" to v["person"], "relation" to v["rel"], "total" to total,
-                    "installment" to (v["inst"]?.replace(",", "")?.toDoubleOrNull() ?: 0.0), "next_date" to v["next"], "note" to v["note"])
+                    "installment" to (v["inst"]?.num() ?: 0.0), "next_date" to v["next"], "note" to v["note"])
                 if (l == null) db.insert(side.table, *p) else db.update(side.table, l.l("id"), *p)
                 if (v["todo"] == "1") {
-                    val inst = v["inst"]?.replace(",", "")?.toDoubleOrNull() ?: 0.0
+                    val inst = v["inst"]?.num() ?: 0.0
                     val amt = if (inst > 0) Math.min(inst, total) else total
                     val due = Ui.parse(v["next"] ?: "") ?: LocalDate.now()
                     db.insert("todo", "title" to loanTodoTitle(amt, v["person"] ?: "", side), "due" to due.toString(), "month" to YearMonth.from(due).toString(), "done" to 0)
@@ -519,7 +530,7 @@ object More {
         val list = db.todos(a.ym)
         val done = list.count { it.i("done") == 1 }
         c.addView(a.titleRow(a.ym.format(Ui.MONTH), tr("{0} of {1} done", done, list.size)))
-        if (list.isEmpty()) c.add(a.emptyNote("Nothing yet. Add things like \"Pay electricity bill\" or \"Return Rs 10,000 to Imran\"."), t = 6)
+        if (list.isEmpty()) c.add(a.emptyNote("Nothing yet. Add things like \"Pay electricity bill\" or \"Return money to Imran\"."), t = 6)
         list.forEachIndexed { i, t -> if (i > 0) c.add(a.divider(), h = 1); c.add(Screens.todoRow(a, t)) }
         body.addCard(c)
         val prev = db.todos(a.ym.minusMonths(1)).filter { it.i("done") == 0 }
@@ -581,9 +592,9 @@ object More {
                 db.delete("category", x.l("id")); a.refresh()
             })) { v ->
                 if (!Form.required(a, v["name"], "a name")) return@show false
-                // Built-in categories are stored in English and only shown in Urdu.
-                val name = if (x != null && v["name"] == tr(x.s("name"))) x.s("name") else v["name"]
-                val b = v["budget"]?.replace(",", "")?.toDoubleOrNull() ?: 0.0
+                // Built-in categories are stored in English and only shown translated.
+                val name = if (x != null && v["name"] == Lang.plain(tr(x.s("name")))) x.s("name") else v["name"]
+                val b = v["budget"]?.num() ?: 0.0
                 if (x == null) {
                     val n = db.num("SELECT COUNT(*) FROM category").toInt()
                     db.insert("category", "name" to v["name"], "icon" to v["icon"], "budget" to b, "color" to Ui.PALETTE[n % Ui.PALETTE.size])
@@ -593,24 +604,28 @@ object More {
     }
 
     // ---------------- Salary / profile ----------------
-    fun editSalary(a: MainActivity, firstRun: Boolean) {
+    fun salaryForm(a: MainActivity, title: String): Form {
         val db = a.db
-        val f = Form(a, if (firstRun) "Welcome to Budget App" else "Salary & profile")
-        if (firstRun) f.note("Let's set up your monthly salary. You can change this any time from More → Salary & profile.")
-        f.text("name", "Your name", db.userName)
+        return Form(a, title).text("name", "Your name", db.userName)
             .text("salary", "Monthly salary (take-home, Rs)", if (db.salary > 0) Ui.num(db.salary) else "", number = true)
             .text("payday", "Salary day of month (1-28)", db.payday.toString(), number = true)
             .text("target", "Monthly savings target (Rs, optional)", if (db.saveTarget > 0) Ui.num(db.saveTarget) else "", number = true)
-            .show(saveLabel = if (firstRun) "Start" else "Save") { v ->
-                val s = Form.amount(a, v["salary"]) ?: return@show false
-                val p = v["payday"]?.toDoubleOrNull()?.toInt() ?: 1
-                if (p !in 1..28) { toast(a, "Salary day must be 1 to 28"); return@show false }
-                db.setSetting("name", v["name"] ?: ""); db.setSetting("salary", s.toString())
-                db.setSetting("payday", p.toString())
-                db.setSetting("save_target", (v["target"]?.replace(",", "")?.toDoubleOrNull() ?: 0.0).toString())
-                db.setSetting("setup_done", "1")
-                a.refresh(); true
-            }
+    }
+
+    fun editSalary(a: MainActivity) = salaryForm(a, "Salary & profile").show { v -> saveSalary(a, v).also { if (it) a.refresh() } }
+
+    fun saveSalary(a: MainActivity, v: Map<String, String>): Boolean {
+        val db = a.db
+        val s = Form.amount(a, v["salary"]) ?: return false
+        val p = v["payday"]?.num()?.toInt() ?: 1
+        if (p !in 1..28) { toast(a, "Salary day must be 1 to 28"); return false }
+        db.setSetting("name", v["name"] ?: ""); db.setSetting("salary", s.toString())
+        db.setSetting("payday", p.toString())
+        db.setSetting("save_target", (v["target"]?.num() ?: 0.0).toString())
+        // from now on a later change of the phone's language or an update can't change these
+        db.setSetting("lang", Lang.code); db.setSetting("currency", Cur.code)
+        db.setSetting("setup_done", "1")
+        return true
     }
 
     // ---------------- About ----------------

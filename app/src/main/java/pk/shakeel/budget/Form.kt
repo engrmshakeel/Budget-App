@@ -7,6 +7,7 @@ import android.content.DialogInterface
 import android.text.Editable
 import android.text.InputType
 import android.text.TextWatcher
+import android.text.method.DigitsKeyListener
 import android.view.Gravity
 import android.view.View
 import android.widget.ArrayAdapter
@@ -116,9 +117,13 @@ class Form(private val a: Activity, private val title: String) {
     fun text(key: String, label: String, value: String = "", number: Boolean = false, hint: String = ""): Form {
         label(label)
         val e = EditText(a)
-        e.setText(Lang.plain(value)); e.hint = tr(hint); e.textSize = 16f
-        e.inputType = if (number) InputType.TYPE_CLASS_NUMBER or InputType.TYPE_NUMBER_FLAG_DECIMAL
+        e.hint = tr(hint); e.textSize = 16f
+        val type = if (number) InputType.TYPE_CLASS_NUMBER or InputType.TYPE_NUMBER_FLAG_DECIMAL
         else InputType.TYPE_CLASS_TEXT or InputType.TYPE_TEXT_FLAG_CAP_SENTENCES
+        e.inputType = type
+        // accept a comma, a point and local digits whatever the language, or "4.5" would lose its point in Spanish
+        if (number) { e.keyListener = DigitsKeyListener.getInstance("0123456789.,٫٠١٢٣٤٥٦٧٨٩۰۱۲۳۴۵۶۷۸۹०१२३४५६७८९০১২৩৪৫৬৭৮৯"); e.setRawInputType(type) }
+        e.setText(Lang.plain(value))
         into.add(e)
         getters[key] = { e.text.toString().trim() }
         e.addTextChangedListener(object : TextWatcher {
@@ -204,6 +209,10 @@ class Form(private val a: Activity, private val title: String) {
 
     fun note(text: String): Form { into.add(a.tv(text, 12f, Ui.MUTED), t = 10); return this }
 
+    /** The fields without a dialog, for a full-screen page. */
+    fun view(): View { updateSummary(); return root }
+    fun values(): Map<String, String> = getters.mapValues { it.value() }
+
     fun show(deleteLabel: String? = null, onDelete: (() -> Unit)? = null, saveLabel: String = "Save", onSave: (Map<String, String>) -> Boolean) {
         updateSummary()
         val sv = ScrollView(a); sv.addView(root)
@@ -236,7 +245,7 @@ class Form(private val a: Activity, private val title: String) {
             parts.filter { it.second.isNotEmpty() }.joinToString(" · ") { tr(it.first) + ": " + it.second }
 
         fun amount(a: Activity, v: String?): Double? {
-            val x = v?.replace(",", "")?.toDoubleOrNull()
+            val x = v?.num()
             if (x == null || x < 0) { toast(a, "Please enter a valid amount"); return null }
             return x
         }
@@ -245,6 +254,13 @@ class Form(private val a: Activity, private val title: String) {
             return true
         }
     }
+}
+
+/** Reads a typed number: "1,500", "4.50", "4,50" and local digits. A single comma before one or two last digits is a decimal comma. */
+fun String.num(): Double? {
+    var s = map { c -> val d = Character.digit(c, 10); if (d >= 0) '0' + d else if (c == '٫') '.' else c }.joinToString("").trim()
+    s = if ('.' !in s && Regex("\\d+,\\d{1,2}").matches(s)) s.replace(',', '.') else s.replace(",", "")
+    return s.toDoubleOrNull()
 }
 
 fun toast(a: Activity, msg: String) = Toast.makeText(a, tr(msg), Toast.LENGTH_SHORT).show()
