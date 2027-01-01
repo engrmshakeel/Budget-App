@@ -91,7 +91,7 @@ class MainActivity : Activity() {
             val ime = insets.getInsets(android.view.WindowInsets.Type.ime())
             val navBottom = if (ime.bottom > 0) 0 else bars.bottom
             v.setPadding(bars.left, bars.top, bars.right, if (ime.bottom > 0) ime.bottom else 0)
-            if (bottomInset != navBottom) { bottomInset = navBottom; if (Setup.needed(db)) root.post { render() } }
+            bottomInset = navBottom; padContent()
             nav.setPadding(0, dp(6), 0, dp(8) + navBottom)
             fp.bottomMargin = dp(80) + navBottom
             fab.layoutParams = fp
@@ -100,8 +100,9 @@ class MainActivity : Activity() {
     }
 
     private var bottomInset = 0
-    /** Height of the phone's navigation bar in dp, for full-screen pages that have no tabs under them. */
-    fun navInset() = (bottomInset / resources.displayMetrics.density).toInt()
+    /** Setup has no tabs under it, so it must clear the phone's navigation bar itself. Only padding changes here:
+     *  rebuilding the page when the keyboard opens would drop the field being typed in and close the keyboard. */
+    private fun padContent() = content.setPadding(0, 0, 0, if (unlocked && Setup.needed(db)) bottomInset else 0)
 
     /** Rebuilds the current screen, keeping the scroll position. */
     fun refresh() {
@@ -119,6 +120,7 @@ class MainActivity : Activity() {
             content.addView(lockView()); return
         }
         unlocked = true
+        padContent()
         if (Setup.needed(db)) {
             nav.visibility = View.GONE; fab.visibility = View.GONE
             content.addView(Setup.view(this)); return

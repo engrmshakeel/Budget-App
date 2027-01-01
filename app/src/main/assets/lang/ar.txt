@@ -512,3 +512,4 @@ Later	لاحقًا
 + Add spending	+ إضافة مشتريات
 Email	البريد الإلكتروني
 Contact us from More → About: chat on WhatsApp or send an email.	للتواصل من المزيد ← حول التطبيق: دردشة WhatsApp أو البريد الإلكتروني.
+Fixed: the keyboard no longer closes by itself during the first setup.	تم الإصلاح: لم تعد لوحة المفاتيح تُغلق من تلقاء نفسها أثناء الإعداد الأول.

@@ -512,3 +512,4 @@ Later	Plus tard
 + Add spending	+ Ajouter un achat
 Email	E-mail
 Contact us from More → About: chat on WhatsApp or send an email.	Contact dans Plus → À propos : discussion WhatsApp ou e-mail.
+Fixed: the keyboard no longer closes by itself during the first setup.	Corrigé : le clavier ne se ferme plus tout seul pendant la première configuration.

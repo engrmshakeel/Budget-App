@@ -57,7 +57,7 @@ object Setup {
             it.gravity = android.view.Gravity.CENTER; it.setPadding(0, a.dp(10), 0, a.dp(4))
             it.setOnClickListener { skipped = true; a.render() }
         })
-        v.add(a.button(button) { next() }, l = 16, t = 8, r = 16, b = 16 + a.navInset())
+        v.add(a.button(button) { next() }, l = 16, t = 8, r = 16, b = 16)
         return v
     }
 }

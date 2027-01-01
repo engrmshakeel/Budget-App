@@ -512,3 +512,4 @@ Later	Nanti
 + Add spending	+ Tambah belanja
 Email	Email
 Contact us from More → About: chat on WhatsApp or send an email.	Kontak di Lainnya → Tentang: chat di WhatsApp atau email.
+Fixed: the keyboard no longer closes by itself during the first setup.	Diperbaiki: keyboard tidak lagi tertutup sendiri saat penyiapan pertama.

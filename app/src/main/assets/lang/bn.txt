@@ -512,3 +512,4 @@ Later	পরে
 + Add spending	+ খরচ যোগ করুন
 Email	ইমেইল
 Contact us from More → About: chat on WhatsApp or send an email.	যোগাযোগ: আরও → অ্যাপ সম্পর্কে থেকে WhatsApp চ্যাট বা ইমেইল।
+Fixed: the keyboard no longer closes by itself during the first setup.	ঠিক করা হয়েছে: প্রথম সেটআপের সময় কীবোর্ড আর নিজে থেকে বন্ধ হয় না।

@@ -512,3 +512,4 @@ Later	बाद में
 + Add spending	+ खर्च जोड़ें
 Email	ईमेल
 Contact us from More → About: chat on WhatsApp or send an email.	संपर्क के लिए और → ऐप के बारे में: WhatsApp चैट या ईमेल।
+Fixed: the keyboard no longer closes by itself during the first setup.	ठीक किया: पहले सेटअप के दौरान कीबोर्ड अब अपने आप बंद नहीं होता।

@@ -102,7 +102,8 @@ object CardBill {
 /** What's new, per version; shown once after an update and from About. */
 object Changelog {
     val NOTES = linkedMapOf(
-        "1.22" to listOf("Use the app in 10 languages: English, Urdu, Hindi, Arabic, Spanish, French, Portuguese, Indonesian, Turkish and Bengali (More → Language).",
+        "1.23" to listOf("Fixed: the keyboard no longer closes by itself during the first setup.",
+            "Use the app in 10 languages: English, Urdu, Hindi, Arabic, Spanish, French, Portuguese, Indonesian, Turkish and Bengali (More → Language).",
             "Choose your own currency (More → Currency). Only the sign changes; your amounts stay the same.",
             "Amounts can have cents, like 4.50, in currencies that use them.",
             "New app icon.",

@@ -512,3 +512,4 @@ Later	Sonra
 + Add spending	+ Harcama ekle
 Email	E-posta
 Contact us from More → About: chat on WhatsApp or send an email.	İletişim: Daha fazla → Hakkında bölümünden WhatsApp veya e-posta.
+Fixed: the keyboard no longer closes by itself during the first setup.	Düzeltildi: ilk kurulum sırasında klavye artık kendiliğinden kapanmıyor.

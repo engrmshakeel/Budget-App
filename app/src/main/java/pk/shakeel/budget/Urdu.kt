@@ -6,6 +6,7 @@ val URDU: Map<String, String> = mapOf(
     "Choose your own currency (More → Currency). Only the sign changes; your amounts stay the same." to "اپنی کرنسی خود چنیں (مزید ← کرنسی)۔ صرف نشان بدلتا ہے، رقمیں وہی رہتی ہیں۔",
     "Amounts can have cents, like 4.50, in currencies that use them." to "جن کرنسیوں میں پیسے چلتے ہیں ان میں 4.50 جیسی رقم بھی لکھ سکتے ہیں۔",
     "New app icon." to "ایپ کا نیا آئیکن۔",
+    "Fixed: the keyboard no longer closes by itself during the first setup." to "ٹھیک کر دیا: پہلی سیٹنگ کے دوران کی بورڈ اب خود بند نہیں ہوتا۔",
     "Choose your language" to "اپنی زبان چنیں",
     "You can change it later in More" to "بعد میں \"مزید\" سے بدل سکتے ہیں",
     "Next" to "آگے",
