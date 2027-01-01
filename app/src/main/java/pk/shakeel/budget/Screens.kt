@@ -22,7 +22,8 @@ object Screens {
         val payday = db.nextPayday(today)
         val daysToPay = ChronoUnit.DAYS.between(today, payday).toInt()
         val name = db.userName
-        val hello = if (name.isEmpty()) "Salam!" else tr("Salam, {0}", name)
+        val salam = Lang.code == "ur" || (Lang.code == "en" && Cur.code == "PKR")
+        val hello = if (name.isEmpty()) (if (salam) "Salam!" else "Hello!") else tr(if (salam) "Salam, {0}" else "Hello, {0}", name)
         val outflow = StringBuilder()
         outflow.append(tr("Income {0}", Ui.money(income)))
         val header = a.header(
@@ -106,13 +107,14 @@ object Screens {
         val c = a.card()
         c.addView(a.titleRow("Quick add"))
         val r = a.hbox()
+        val size = a.fitSize(items.map { it.label }, 12f, 9f, (a.resources.displayMetrics.widthPixels - a.dp(62)) / items.size - a.dp(3))
         for (it in items) {
             val b = a.vbox(); b.gravity = Gravity.CENTER_HORIZONTAL
             b.background = android.graphics.drawable.RippleDrawable(
                 android.content.res.ColorStateList.valueOf(Ui.tint(Ui.PRIMARY)), null, rounded(Color.WHITE, a.dpf(14f)))
             b.setPadding(0, a.dp(6), 0, a.dp(6))
             b.add(a.iconBox(it.icon, it.color, 42), w = WRAP)
-            b.add(a.tv(it.label, 12f, Ui.TEXT, true).also { t -> t.gravity = Gravity.CENTER }.ellipsize1(), t = 4)
+            b.add(a.tv(it.label, size, Ui.TEXT, true).also { t -> t.gravity = Gravity.CENTER }.ellipsize1(), t = 4)
             b.setOnClickListener { _ -> it.open() }
             r.add(b, w = 0, weight = 1f)
         }
@@ -122,7 +124,7 @@ object Screens {
 
     fun expenseRow(a: MainActivity, e: Row): View {
         val sub = Ui.nice(e.s("date")) + (if (e.s("note").isNotEmpty()) " · " + e.s("note") else "") +
-            (if (e.s("method") != "Cash" && e.s("method").isNotEmpty()) " · " + tr(e.s("method").let { if (it == "Wallet") "JazzCash / Easypaisa" else it }) else "")
+            (if (e.s("method") != "Cash" && e.s("method").isNotEmpty()) " · " + tr(e.s("method").let { if (it == "Wallet") Cur.walletName else it }) else "")
         val r = a.listRow(a.iconBox(e.s("icon").ifEmpty { "📦" }, e.i("color").takeIf { it != 0 } ?: Ui.MUTED, 36),
             e.s("cat").ifEmpty { "Uncategorised" }, sub, a.tv(Ui.signed("- ", e.d("amount")), 13.5f, Ui.RED, true))
         r.setOnClickListener { editExpense(a, e) }
@@ -173,7 +175,7 @@ object Screens {
     fun loansSummary(a: MainActivity, side: LoanSide): View? {
         val owe = side == LoanSide.OWE
         val textCol = if (owe) 0xFFB83232.toInt() else 0xFF0F6B58.toInt()
-        val loans = a.db.loans(side).filter { it.d("total") - it.d("paid") > 0.5 }
+        val loans = a.db.loans(side).filter { it.d("total") - it.d("paid") > Cur.tiny }
         if (loans.isEmpty()) return null
         val c = a.card()
         c.addView(a.titleRow(if (owe) "Loans to pay" else "Loans to receive", "All ›") { a.open("loans") })
@@ -226,8 +228,8 @@ object Screens {
         return c
     }
 
-    /** Spending exactly the budget is still within it. Compared in whole rupees, as shown on screen. */
-    fun overBudget(spent: Double, budget: Double) = Math.round(spent) > Math.round(budget)
+    /** Spending exactly the budget is still within it. Compared as shown on screen. */
+    fun overBudget(spent: Double, budget: Double) = Ui.round(spent) > Ui.round(budget)
 
     fun budgetsCard(a: MainActivity): View? {
         val rows = a.db.spentByCategory(a.ym).filter { it.d("budget") > 0 }
@@ -323,7 +325,7 @@ object Screens {
             }
         } else {
             val c = a.card()
-            c.addView(a.titleRow("Monthly salary", "Edit ›") { More.editSalary(a, false) })
+            c.addView(a.titleRow("Monthly salary", "Edit ›") { More.editSalary(a) })
             c.add(a.listRow(a.iconBox("💼", Ui.PRIMARY), Ui.money(db.salary), tr("Counted every month · payday on day {0}", db.payday), null), t = 4)
             body.addCard(c)
             val fl = db.freelanceIncome(ym)
@@ -363,7 +365,7 @@ object Screens {
     fun editExpense(a: MainActivity, e: Row?, presetCard: Long = 0L) {
         val db = a.db
         val cats = db.categories().map { it.s("id") to (it.s("icon") + " " + tr(it.s("name"))) }
-        val methods = mutableListOf("Cash" to "Cash", "Bank" to "Bank / Debit card", "Wallet" to "JazzCash / Easypaisa")
+        val methods = mutableListOf("Cash" to "Cash", "Bank" to "Bank / Debit card", "Wallet" to Cur.walletName)
         for (cd in db.cards()) methods.add("card:" + cd.s("id") to "💳 " + cd.s("name"))
         val curMethod = if (e != null && e.l("card_id") > 0) "card:" + e.s("card_id") else if (e == null && presetCard > 0) "card:$presetCard" else e?.s("method") ?: "Cash"
         val defDate = if (a.ym == YearMonth.now()) LocalDate.now().toString() else a.ym.atDay(1).toString()
@@ -375,7 +377,7 @@ object Screens {
             .more { Form.summary("Date" to Ui.nice(value("date")), "Payment" to tr(methods.firstOrNull { it.first == value("method") }?.second ?: "")) + noteHint() }
             .date("date", "Date", e?.s("date") ?: defDate)
             .choice("method", "Paid with", methods, curMethod)
-            .text("note", "Note (optional)", e?.s("note") ?: "", hint = "e.g. Imtiaz Mart")
+            .text("note", "Note (optional)", e?.s("note") ?: "", hint = "e.g. Supermarket")
         f.show(onDelete = if (e == null) null else ({ db.delete("expense", e.l("id")); CardBill.onExpenseDeleted(db, e.l("id")); a.refresh() })) { v ->
             val amt = Form.amount(a, v["amount"]) ?: return@show false
             if (amt == 0.0) { toast(a, "Amount can't be zero"); return@show false }
@@ -472,7 +474,7 @@ object Screens {
             r.setOnClickListener { goalMenu(a, g) }
             gc.add(r)
         }
-        if (goals.isEmpty()) gc.add(a.emptyNote("Create goals like Emergency fund, Bike or Umrah."), t = 6)
+        if (goals.isEmpty()) gc.add(a.emptyNote("Create goals like Emergency fund, Bike or Travel."), t = 6)
         body.addCard(gc)
 
         // per-month chart (last 6 months)
@@ -554,15 +556,15 @@ object Screens {
             .more { value("monthly").let { m -> if (m.isEmpty()) tr("Monthly amount") else tr("Monthly amount") + ": " + m } + " · " +
                 tr("Target date") + (if (value("td").isEmpty()) "" else ": " + Ui.nice(value("td"))) }
             .text("monthly", "Amount you'll add each month (Rs, optional)", g?.d("monthly")?.takeIf { it > 0 }?.let { Ui.num(it) } ?: "", number = true)
-            .note("Example: a laptop for Rs 150,000 at Rs 10,000 a month takes 15 months.")
+            .note("Example: a laptop for 150,000 at 10,000 a month takes 15 months.")
             .date("td", "Target date (optional)", g?.s("target_date") ?: "", optional = true)
             .show(onDelete = if (g == null) null else ({
                 db.exec("DELETE FROM saving WHERE goal_id=?", g.l("id")); db.delete("goal", g.l("id")); a.refresh()
             })) { v ->
                 if (!Form.required(a, v["name"], "a goal name")) return@show false
-                val tgt = v["target"]?.replace(",", "")?.toDoubleOrNull() ?: 0.0
+                val tgt = v["target"]?.num() ?: 0.0
                 val p = arrayOf<Pair<String, Any?>>("name" to (if (g != null && v["name"] == tr(g.s("name"))) g.s("name") else v["name"]), "icon" to v["icon"], "target" to tgt, "target_date" to v["td"],
-                    "monthly" to (v["monthly"]?.replace(",", "")?.toDoubleOrNull() ?: 0.0))
+                    "monthly" to (v["monthly"]?.num() ?: 0.0))
                 if (g == null) db.insert("goal", *p) else db.update("goal", g.l("id"), *p)
                 a.refresh(); true
             }

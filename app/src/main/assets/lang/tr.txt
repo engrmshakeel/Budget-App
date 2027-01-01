@@ -1,0 +1,515 @@
+Use the app in 10 languages: English, Urdu, Hindi, Arabic, Spanish, French, Portuguese, Indonesian, Turkish and Bengali (More → Language).	Uygulamayı 10 dilde kullanın: İngilizce, Urduca, Hintçe, Arapça, İspanyolca, Fransızca, Portekizce, Endonezce, Türkçe ve Bengalce (Daha fazla → Dil).
+Choose your own currency (More → Currency). Only the sign changes; your amounts stay the same.	Para biriminizi seçin (Daha fazla → Para birimi). Yalnızca simge değişir; tutarlarınız aynı kalır.
+Amounts can have cents, like 4.50, in currencies that use them.	Kuruş kullanan para birimlerinde tutarlar 4.50 gibi yazılabilir.
+New app icon.	Yeni uygulama simgesi.
+Choose your language	Dilinizi seçin
+You can change it later in More	Bunu sonra Daha fazla bölümünden değiştirebilirsiniz
+Next	İleri
+Choose your currency	Para biriminizi seçin
+Amounts will show this sign	Tutarlar bu simgeyle gösterilir
+Search country or currency	Ülke veya para birimi ara
+Your monthly salary	Aylık maaşınız
+Language	Dil
+Currency	Para birimi
+Only the sign changes. Your amounts stay the same.	Yalnızca simge değişir. Tutarlarınız aynı kalır.
+{0} will show as {1}	{0} şöyle görünecek: {1}
+No currency found	Para birimi bulunamadı
+Mobile wallet	Mobil cüzdan
+Hello!	Merhaba!
+Hello, {0}	Merhaba, {0}
+Coffee	Kahve
+Bus fare	Otobüs
+Fuel	Yakıt
+Mobile top-up	Telefon yükleme
+Choose an icon	Simge seçin
+Another emoji	Başka emoji
+Payment method	Ödeme yöntemi
+First payment	İlk ödeme
+Next payment	Sonraki ödeme
+Monthly amount	Aylık tutar
+Target date	Hedef tarihi
+Relation	Yakınlık
+Monthly installment	Aylık taksit
+Note	Not
+Mark paid	Ödendi yap
+{0} day{1} left	{0} gün kaldı
+Only for this payment. The bill keeps its usual amount.	Yalnızca bu ödeme için. Faturanın normal tutarı aynı kalır.
+One-tap expense	Tek dokunuşla gider
+Tap a button to save the expense. Hold it to change the amount.	Gideri kaydetmek için bir düğmeye dokunun. Tutarı değiştirmek için basılı tutun.
+Spent today	Bugün harcanan
+New button	Yeni düğme
+Edit button	Düğmeyi düzenle
+Which button do you want to change?	Hangi düğmeyi değiştirmek istiyorsunuz?
+{0} · {1} added ✓	{0} · {1} eklendi ✓
+Undo	Geri al
+Only for this expense. The button keeps its own amount.	Yalnızca bu gider için. Düğme kendi tutarını korur.
+e.g. Tea	örn. Çay
+Tea	Çay
+Meal	Yemek
+Fare	Yol ücreti
+Petrol	Benzin
+Mobile load	Telefon yükleme
+Backup	Yedekleme
+Save a backup file of all your data to your phone.	Tüm verilerinizin yedek dosyasını telefonunuza kaydedin.
+Last backup: {0}	Son yedek: {0}
+Create backup file	Yedek dosyası oluştur
+Restore	Geri yükle
+Load a backup file. This replaces all data currently in the app.	Bir yedek dosyasını yükler. Uygulamadaki tüm mevcut verilerin yerini alır.
+Restore from backup	Yedekten geri yükle
+Export to Excel	Excel'e aktar
+All expenses as a CSV file that opens in Excel or Google Sheets.	Tüm giderler, Excel veya Google Sheets'te açılan bir CSV dosyasında.
+Export expenses (CSV)	Giderleri aktar (CSV)
+Backup & restore	Yedekle ve geri yükle
+Backup saved	Yedek kaydedildi
+Expenses exported	Giderler aktarıldı
+This is not a Budget App backup file	Bu bir Budget App yedek dosyası değil
+Restore backup?	Yedek geri yüklensin mi?
+This replaces all current data with the backup from {0}.	Tüm mevcut veriler {0} tarihli yedekle değiştirilecek.
+Backup restored	Yedek geri yüklendi
+Restore failed: {0}	Geri yükleme başarısız: {0}
+Cancel	Vazgeç
+Something went wrong: {0}	Bir sorun oluştu: {0}
+Water	Su
+Change or remove PIN	PIN'i değiştir veya kaldır
+Set app PIN	Uygulama PIN'i belirle
+The app will ask for this PIN when you open it. If you forget it, you'll need to clear the app's data, so keep a backup.	Uygulama açılırken bu PIN'i soracak. Unutursanız uygulama verilerini silmeniz gerekir; bu yüzden bir yedek bulundurun.
+New PIN (4-8 digits)	Yeni PIN (4-8 rakam)
+Repeat PIN	PIN'i tekrar girin
+Remove PIN	PIN'i kaldır
+PIN removed	PIN kaldırıldı
+PIN must be 4 to 8 digits	PIN 4 ile 8 rakam arasında olmalı
+PINs don't match	PIN'ler eşleşmiyor
+PIN set	PIN ayarlandı
+Credit card bill	Kredi kartı borcu
+Credit card spending	Kredi kartı harcaması
+Credit card	Kredi kartı
+Card	Kart
+{0} balance	{0} bakiyesi
+{0} balance reduced	{0} bakiyesi azaltıldı
+Which card did you pay?	Hangi kartı ödediniz?
+None	Hiçbiri
+What's new in v{0}	v{0} yenilikleri
+OK	Tamam
+What's new	Yenilikler
+Groceries	Market
+Rent	Kira
+Electricity	Elektrik
+Gas	Doğal gaz
+WiFi / Internet	Wi-Fi / İnternet
+Fuel / Transport	Yakıt / Ulaşım
+Mobile	Telefon
+Food & Dining	Yeme içme
+Health	Sağlık
+Education	Eğitim
+Family support	Aile desteği
+Shopping	Alışveriş
+Other	Diğer
+Emergency fund	Acil durum fonu
+Not set	Ayarlanmadı
+Clear	Temizle
+Type the description	Açıklamayı yazın
+Save	Kaydet
+Delete	Sil
+Delete this item?	Bu öğe silinsin mi?
+Please enter a valid amount	Geçerli bir tutar girin
+Please enter {0}	Şunu girin: {0}
+Yes	Evet
+No	Hayır
+Not Paid	Ödenmedi
+Paid	Ödendi
+New website	Yeni web sitesi
+Website redesign	Web sitesi yenileme
+Website migration	Web sitesi taşıma
+Website fix	Web sitesi düzeltme
+Website maintenance	Web sitesi bakımı
+Total ({0} project{1})	Toplam ({0} proje)
+Company work this month	Bu ayki şirket işleri
+Open ›	Aç ›
+Total	Toplam
++ Project	+ Proje
+Companies	Şirketler
++ Company	+ Şirket
+Add the company you make websites for, then add its projects.	Web sitesi yaptığınız şirketi, ardından projelerini ekleyin.
+Not Paid {0}	Ödenmedi {0}
+All clear	Hepsi ödendi
+{0} project{1} · {2}	{0} proje · {2}
+Projects in {0}	{0} projeleri
+No projects added for this month.	Bu ay eklenmiş proje yok.
+📄 PDF report	📄 PDF raporu
+Company work	Şirket işleri
+Projects	Projeler
+No projects yet.	Henüz proje yok.
+Edit	Düzenle
+Website project	Web sitesi projesi
+Mark as {0}	{0} olarak işaretle
+Edit project	Projeyi düzenle
+Project	Proje
+New company	Yeni şirket
+Edit company	Şirketi düzenle
+Company name	Şirket adı
+the company name	şirket adı
+Add a company first	Önce bir şirket ekleyin
+Add project	Proje ekle
+Company	Şirket
+Website / project	Web sitesi / proje
+e.g. abcstore.com	örn. abcstore.com
+Description	Açıklama
+Amount (Rs)	Tutar (Rs)
+Date	Tarih
+Status	Durum
+the website or project name	web sitesi veya proje adı
+{0} added to income	{0} gelire eklendi
+All companies	Tüm şirketler
+PDF report	PDF raporu
+From	Başlangıç
+To	Bitiş
+Create PDF	PDF oluştur
+'To' must be after 'From'	'Bitiş', 'Başlangıç'tan sonra olmalı
+Couldn't create PDF: {0}	PDF oluşturulamadı: {0}
+PDF ready	PDF hazır
+Send on WhatsApp	WhatsApp ile gönder
+Open	Aç
+No PDF viewer found	PDF görüntüleyici bulunamadı
+Share / Save	Paylaş / Kaydet
+Share PDF	PDF'yi paylaş
+WhatsApp isn't installed. Choose an app to share.	WhatsApp yüklü değil. Paylaşmak için bir uygulama seçin.
+Home	Ana sayfa
+Expenses	Giderler
+Savings	Birikim
+Reports	Raporlar
+More	Daha fazla
+Enter your PIN	PIN'inizi girin
+Unlock	Kilidi aç
+Wrong PIN	Yanlış PIN
+App design by Muhammad Shakeel	Uygulama tasarımı: Muhammad Shakeel
+Bills, cards, loans and settings	Faturalar, kartlar, borçlar ve ayarlar
+Recurring bills	Düzenli faturalar
+Credit cards	Kredi kartları
+Loans (per person)	Borçlar (kişiye göre)
+To-do list	Yapılacaklar listesi
+Next month expense plan	Gelecek ayın gider planı
+Company work & PDF reports	Şirket işleri ve PDF raporları
+Categories & budgets	Kategoriler ve bütçeler
+Salary & profile	Maaş ve profil
+Backup, restore & export	Yedekle, geri yükle ve dışa aktar
+App lock (PIN)	Uygulama kilidi (PIN)
+Check for updates	Güncellemeleri denetle
+About Budget App	Budget App hakkında
+Budget App v{0}	Budget App v{0}
+Overdue	Gecikmiş
+Today	Bugün
+{0} day{1}	{0} gün
+Paid · next due {0}	Ödendi · sonraki son tarih {0}
+Mark as not paid	Ödenmedi olarak işaretle
+Edit bill	Faturayı düzenle
+Mark as paid (adds an expense)	Ödendi olarak işaretle (gider ekler)
+Cash	Nakit
+{0} paid · expense added	{0} ödendi · gider eklendi
+Monthly bills	Aylık faturalar
+Total {0}	Toplam {0}
+Add Electric, Gas, Water, WiFi, rent, school fees or subscriptions. You'll get a reminder before each due date.	Elektrik, gaz, su, Wi-Fi, kira, okul ücreti veya abonelik ekleyin. Her son tarihten önce hatırlatma alırsınız.
+Quick add	Hızlı ekle
++ Add	+ Ekle
+Electric	Elektrik
+WiFi	Wi-Fi
+Add {0} bill	Fatura ekle: {0}
+Add bill	Fatura ekle
+Bill name	Fatura adı
+e.g. Electricity	örn. Elektrik
+Usual amount (Rs)	Normal tutar (Rs)
+Due day of month (1-31)	Son ödeme günü (1-31)
+Due month	Son ödeme ayı
+Pick the month you have to pay in. For example, December's bill due on 3 January: day 3, month January. After you mark it paid, it moves to the next month.	Ödemeniz gereken ayı seçin. Örneğin son tarihi 3 Ocak olan aralık faturası için: gün 3, ay ocak. Ödendi olarak işaretleyince sonraki aya geçer.
+Category	Kategori
+a bill name	fatura adı
+Due day must be 1 to 31	Gün 1 ile 31 arasında olmalı
+Limit {0}	Limit {0}
+Outstanding balance	Kalan borç
+{0}% of limit used	Limitin {0}% kadarı kullanıldı
+Available {0}	Kullanılabilir {0}
+Payment due	Son tarih
+Minimum due	Asgari ödeme
+Pay in full	Tam ödeme
+Record a payment to the card	Karta yapılan ödemeyi kaydet
+Add a card purchase	Kart harcaması ekle
+Edit card	Kartı düzenle
+Choose this card under "Paid with"	"Ödeme şekli" bölümünde bu kartı seçin
+Add your credit card to track its outstanding balance, limit and payment due date. Spending on the card, and its current balance, also goes to Expenses.	Kalan borcunu, limitini ve son tarihini izlemek için kredi kartınızı ekleyin. Kart harcamaları ve şu anki borcu Giderler'e de eklenir.
++ Add credit card	+ Kredi kartı ekle
+Recent spending	Son harcamalar
+No spending on this card yet. Everything you add here also goes to Expenses.	Bu kartta henüz harcama yok. Burada eklediğiniz her şey Giderler'e de eklenir.
+Payments made	Yapılan ödemeler
++ Pay bill	+ Borç öde
+No bill payments yet.	Henüz ödeme yok.
+Payment	Ödeme
+Add credit card	Kredi kartı ekle
+Card name	Kart adı
+e.g. My Visa	örn. Visa kartım
+Last 4 digits (optional)	Son 4 rakam (isteğe bağlı)
+Credit limit (Rs)	Kredi limiti (Rs)
+Payment due day of month	Ayın ödeme günü
+Minimum payment %	Asgari ödeme %
+Current outstanding balance (Rs)	Şu anki kalan borç (Rs)
+This balance is added to Expenses as Credit card spending.	Bu borç, Giderler'e kredi kartı harcaması olarak eklenir.
+a card name	kart adı
+Pay {0}	{0} öde
+Edit payment	Ödemeyi düzenle
+Amount paid (Rs)	Ödenen tutar (Rs)
+Note (optional)	Not (isteğe bağlı)
+Also count this payment as an expense	Bu ödemeyi gider olarak da say
+Your card spending is already in Expenses, so leave this off to avoid counting it twice.	Kart harcamaları zaten Giderler'de; iki kez sayılmaması için bunu kapalı bırakın.
+{0} bill	{0} borcu
+Bank	Banka
+{0} of {1} paid	{0} / {1} ödendi
+{0} of {1} received	{0} / {1} alındı
+ · fully paid ✓	 · tamamı ödendi ✓
+ · fully received ✓	 · tamamı alındı ✓
+ · next {0} on {1}	 · sonraki {0}, tarih {1}
+ · next on {0}	 · sonraki tarih {0}
+ · {0}/month	 · {0}/ay
+Record a repayment	Geri ödeme kaydet
+Add payment to to-do list	Ödemeyi yapılacaklara ekle
+See repayments	Geri ödemeleri gör
+Edit loan	Borcu düzenle
+Record money received	Alınan parayı kaydet
+Add to to-do list	Yapılacaklara ekle
+See money received	Alınan parayı gör
+Repay {0} to {1}	{1} kişisine {0} geri öde
+Collect {0} from {1}	{1} kişisinden {0} al
+This loan is fully paid	Bu borcun tamamı ödendi
+This loan is fully received	Bu borcun tamamı alındı
+To-do	Görev
+Due date	Son tarih
+Add	Ekle
+a title	bir başlık
+Added to {0} to-do list	{0} yapılacaklarına eklendi
+No repayments yet	Henüz geri ödeme yok
+Nothing received yet	Henüz para alınmadı
+Repayments to {0}	{0} için geri ödemeler
+Received from {0}	Alınan para: {0}
+Close	Kapat
++ Money I borrowed	+ Borç aldığım para
++ Money someone borrowed from me	+ Borç verdiğim para
+You owe	Borcunuz
+Add money you borrowed from a friend, relative, or a salary advance from your office, and track repayments per person.	Arkadaşınızdan, akrabanızdan aldığınız borcu veya iş avansını ekleyin; geri ödemeleri kişiye göre izleyin.
+Repayments are counted as money going out in the month you pay them.	Geri ödemeler, ödediğiniz ayda çıkan para olarak sayılır.
+Others owe you	Alacağınız
+Add money someone borrowed from you, and track what they pay back.	Birine verdiğiniz borcu ekleyin ve geri ödediklerini izleyin.
+This is a record only. It doesn't change your income, expenses or remaining money.	Bu yalnızca bir kayıttır. Gelirinizi, giderinizi veya kalan paranızı değiştirmez.
+Loans	Borçlar
+Add loan	Borç ekle
+I borrowed money	Borç para aldım
+Someone borrowed from me	Borç para verdim
+Money you borrowed	Borç aldığınız para
+Money someone borrowed from you	Borç verdiğiniz para
+Person / lender	Kişi / borç veren
+Who borrowed from you?	Kim borç aldı?
+e.g. Imran	örn. Mehmet
+Relation (optional)	Yakınlık (isteğe bağlı)
+friend, brother, office…	arkadaş, kardeş, iş yeri…
+friend, brother, colleague…	arkadaş, kardeş, iş arkadaşı…
+Total amount borrowed (Rs)	Toplam alınan borç (Rs)
+Total amount you gave (Rs)	Toplam verilen borç (Rs)
+Monthly installment (Rs, optional)	Aylık taksit (Rs, isteğe bağlı)
+Next payment date (optional)	Sonraki ödeme tarihi (isteğe bağlı)
+Date they will pay you (optional)	Size ödeyecekleri tarih (isteğe bağlı)
+Add the next payment to my to-do list	Sonraki ödemeyi yapılacaklarıma ekle
+Add collecting this to my to-do list	Bu tahsilatı yapılacaklarıma ekle
+the person's name	kişinin adı
+Repay {0}	{0} için geri ödeme
+Edit repayment	Geri ödemeyi düzenle
+Edit money received	Alınan parayı düzenle
+{0} of {1} done	{0} / {1} tamamlandı
+Nothing yet. Add things like "Pay electricity bill" or "Return money to Imran".	Henüz bir şey yok. "Elektrik faturasını öde" veya "Mehmet'in parasını geri ver" gibi şeyler ekleyin.
+{0} unfinished from last month	Geçen aydan {0} tamamlanmamış
+Move here	Buraya taşı
+Add to-do	Görev ekle
+Edit to-do	Görevi düzenle
+What needs doing?	Ne yapılacak?
+e.g. Pay electricity bill	örn. Elektrik faturasını öde
+Due date (optional)	Son tarih (isteğe bağlı)
+Monthly budgets	Aylık bütçeler
+Tap a category to set its monthly limit. You'll be warned at 80% and when you go over.	Aylık sınır koymak için bir kategoriye dokunun. 80% olunca ve sınırı aşınca uyarı alırsınız.
+No limit	Sınır yok
+New category	Yeni kategori
+Edit category	Kategoriyi düzenle
+Name	Ad
+Emoji icon	Emoji simgesi
+Monthly budget (Rs, 0 = no limit)	Aylık bütçe (Rs, 0 = sınır yok)
+a name	bir ad
+Your name	Adınız
+Monthly salary (take-home, Rs)	Aylık maaş (net, Rs)
+Salary day of month (1-28)	Maaş günü (1-28)
+Monthly savings target (Rs, optional)	Aylık birikim hedefi (Rs, isteğe bağlı)
+Start	Başla
+Salary day must be 1 to 28	Maaş günü 1 ile 28 arasında olmalı
+Version {0}	Sürüm {0}
+A simple, private budget planner for salaried people. All your data stays on this phone. No account, no internet needed.	Maaşlı çalışanlar için basit ve özel bir bütçe planlayıcı. Tüm verileriniz bu telefonda kalır. Hesap yok, internet gerekmez.
+Credits	Emeği geçenler
+Chat on WhatsApp	WhatsApp'ta yazış
+WhatsApp isn't installed	WhatsApp yüklü değil
+About	Hakkında
+Plan for {0}	{0} planı
+Edit ›	Düzenle ›
+Plan next month's expenses before your salary arrives: bills, groceries, fees, and anything else.	Gelecek ayın giderlerini maaştan önce planlayın: faturalar, market, okul ücretleri ve diğerleri.
+Income	Gelir
+Planned	Planlanan
+Left over	Kalan
+ (this month)	 (bu ay)
+ (next month)	 (gelecek ay)
+Expected income	Beklenen gelir
+Planned expenses	Planlanan giderler
+Savings target	Birikim hedefi
+Short by	Eksik
+Your plan is more than your income. Reduce some items or the savings target.	Planınız gelirinizden fazla. Bazı kalemleri veya birikim hedefini azaltın.
+Income = your monthly salary. Extra income added for this month is included automatically.	Gelir = aylık maaşınız. Bu ayın ek geliri otomatik olarak dahil edilir.
+Quick fill	Hızlı doldur
+Add my bills	Faturalarımı ekle
+Copy last plan	Son planı kopyala
+Use {0} spending	{0} giderlerini kullan
+Planned items	Planlanan kalemler
+No items yet. Use Quick fill or tap + Add.	Henüz kalem yok. Hızlı doldur'u kullanın veya + Ekle'ye dokunun.
+spent {0} / {1}	harcanan {0} / {1}
+Turn plan into budgets	Planı bütçeye dönüştür
+Set each category's monthly budget to its planned total, so you get warnings at 80% and when you go over.	Her kategorinin aylık bütçesini planlanan toplama ayarlar; 80% olunca ve aşınca uyarı alırsınız.
+Use this plan as my budgets	Bu planı bütçem olarak kullan
+Expense plan	Gider planı
+Add to {0} plan	{0} planına ekle
+Edit planned item	Planlanan kalemi düzenle
+What for?	Ne için?
+e.g. Monthly groceries	örn. Aylık market
+what it's for	ne için olduğu
+No new bills to add (add them in More → Recurring bills)	Eklenecek yeni fatura yok (Daha fazla → Düzenli faturalar bölümünden ekleyin)
+Added {0} item{1}	{0} kalem eklendi
+No plan for {0}	{0} için plan bulunamadı
+Copied {0} item{1}	{0} kalem kopyalandı
+No spending recorded in {0}	{0} için kayıtlı gider yok
+Added {0} categor{1} (rounded up to the nearest {2})	{0} kategori eklendi (yukarı yuvarlandı: {2})
+Set category budgets from the {0} plan? Categories that aren't in the plan keep their current budget.	Kategori bütçeleri {0} planından ayarlansın mı? Planda olmayan kategoriler mevcut bütçesini korur.
+Budgets updated for {0} categor{1}	{0} kategorinin bütçesi güncellendi
+today	bugün
+in {0} day{1}	{0} gün içinde
+{0} {1} due {2}	{0}: {1}, son tarih {2}
+{0} payment {1} due {2}	{0} ödemesi: {1}, son tarih {2}
+Repay {0} {1} {2}	{0} için geri ödeme: {1} {2}
+Repay {0} {1}	{0} için geri ödeme: {1}
+{0} is due to pay you back {1} {2}	{0} size ödeyecek: {1} {2}
+To-do: {0}	Yapılacak: {0}
+{0} reminders today	Bugün {0} hatırlatma
+Bill & payment reminders	Fatura ve ödeme hatırlatmaları
+Income {0}	Gelir {0}
+Payday in {0} day{1} ({2})	Maaşa {0} gün ({2})
+Remaining this month	Bu ay kalan
+after expenses, loan payments and savings	giderler, borçlar ve birikimden sonra
+Spent	Harcanan
+Saved	Biriken
+{0}% of income used	Gelirin {0}% kadarı kullanıldı
+Day {0} of {1}	Gün {0} / {1}
+{0} / day	{0} / gün
+Safe to spend each day until payday	Maaşa kadar günlük harcanabilir
+Reports ›	Raporlar ›
+Recent expenses	Son giderler
+See all ›	Tümünü gör ›
+Expense	Gider
+Loan	Borç
+Bill	Fatura
+Uncategorised	Kategorisiz
+To-do this month	Bu ay yapılacaklar
+Nothing planned. Add reminders like bills to pay or money to return.	Planlanan bir şey yok. Ödenecek faturalar veya geri verilecek para gibi hatırlatmalar ekleyin.
+See all {0} ›	Tümünü gör ({0}) ›
+Details ›	Ayrıntılar ›
+Loans to pay	Ödenecek borçlar
+Loans to receive	Alınacak borçlar
+All ›	Tümü ›
+Total you owe	Toplam borcunuz
+Total others owe you	Toplam alacağınız
+Spending by category	Kategoriye göre giderler
+No spending recorded this month.	Bu ay gider yok.
+Others	Diğerleri
+Budgets	Bütçeler
+Over budget	Bütçe aşıldı
+{0}% used	{0}% kullanıldı
+Upcoming bills	Yaklaşan faturalar
+Spent in {0}	{0} harcaması
+Income in {0}	{0} geliri
+All	Tümü
+No expenses for this month yet. Tap + to add one.	Bu ay henüz gider yok. Eklemek için + düğmesine dokunun.
+Monthly salary	Aylık maaş
+Counted every month · payday on day {0}	Her ay sayılır · maaş günü {0}
+Company projects	Şirket projeleri
+Every company project you add is counted here as income, in the month of its date.	Eklediğiniz her proje, tarihinin ayında burada gelir sayılır.
+{0} project{1} in {2}	{0} proje, {2}
+Other income	Diğer gelirler
+Bonus, freelance, profit or gifts go here.	Prim, ek iş, kâr veya hediyeler buraya yazılır.
+Bank / Debit card	Banka / Banka kartı
+Add expense	Gider ekle
+Edit expense	Gideri düzenle
+Paid with	Ödeme şekli
+e.g. Supermarket	örn. Süpermarket
+Amount can't be zero	Tutar sıfır olamaz
+⚠️ {0} is over budget ({1} of {2})	⚠️ {0} bütçeyi aştı ({1} / {2})
+{0}: {1}% of budget used	{0}: bütçenin {1}% kadarı kullanıldı
+Add income	Gelir ekle
+Edit income	Geliri düzenle
+Source	Kaynak
+Bonus, freelance, profit…	Prim, ek iş, kâr…
+Your money set aside	Kenara koyduğunuz para
+Total savings	Toplam birikim
+{0} this month	Bu ay {0}
+ · target {0}	 · hedef {0}
+This month's target	Bu ayın hedefi
+{0} of {1}	{0} / {1}
+Set how much you want to save every month.	Her ay ne kadar biriktirmek istediğinizi belirleyin.
++ Add to savings	+ Birikime ekle
+− Withdraw	− Para çek
+Savings goals	Birikim hedefleri
++ New goal	+ Yeni hedef
+ · by {0}	 · son tarih {0}
+ · no fixed target	 · sabit hedef yok
+Save {0}/month to reach it	Ulaşmak için ayda {0} biriktirin
+Create goals like Emergency fund, Bike or Travel.	Acil durum fonu, motosiklet veya gezi gibi hedefler oluşturun.
+Saved per month	Aylara göre birikim
+Recent activity	Son hareketler
+No savings yet.	Henüz birikim yok.
+Added to {0}	{0} hedefine eklendi
+Withdrawn from {0}	{0} hedefinden çekildi
+savings	birikim
+Monthly savings target	Aylık birikim hedefi
+Amount to save each month (Rs)	Her ay biriktirilecek tutar (Rs)
+Add money	Para ekle
+Withdraw	Çek
+Edit goal	Hedefi düzenle
+Create a savings goal first	Önce bir birikim hedefi oluşturun
+Edit entry	Kaydı düzenle
+Add to savings	Birikime ekle
+Withdraw from savings	Birikimden çek
+Goal	Hedef
+New savings goal	Yeni birikim hedefi
+Goal name	Hedef adı
+e.g. New bike	örn. Yeni motosiklet
+Target amount (Rs, optional)	Hedef tutar (Rs, isteğe bağlı)
+Amount you'll add each month (Rs, optional)	Her ay ekleyeceğiniz tutar (Rs, isteğe bağlı)
+Example: a laptop for 150,000 at 10,000 a month takes 15 months.	Örnek: 150,000 tutarındaki bir dizüstü bilgisayar, ayda 10,000 ile 15 ay sürer.
+{0}/month · {1} month{2} left ({3})	{0}/ay · {1} ay kaldı ({3})
+Target date (optional)	Hedef tarihi (isteğe bağlı)
+a goal name	hedef adı
+Where your money goes	Paranız nereye gidiyor
+Net for {0}	{0} neti
+Income {0} · Spent {1}	Gelir {0} · Harcanan {1}
+Category details	Kategori ayrıntıları
+No data for this month.	Bu ay için veri yok.
+{0}% of spending	Giderlerin {0}% kadarı
+{0} vs last month	geçen aya göre {0}
+new this month	bu ay yeni
+Last 6 months	Son 6 ay
+Spent {0}	Harcanan {0}
+Saved {0}	Biriken {0}
+Export	Dışa aktar
+Save all your expenses as a CSV file you can open in Excel or Google Sheets.	Tüm giderlerinizi Excel veya Google Sheets'te açabileceğiniz bir CSV dosyasına kaydedin.
+Export expenses to Excel (CSV)	Giderleri Excel'e aktar (CSV)
+Yesterday	Dün
+Later	Sonra
++ Add spending	+ Harcama ekle
+Email	E-posta
+Contact us from More → About: chat on WhatsApp or send an email.	İletişim: Daha fazla → Hakkında bölümünden WhatsApp veya e-posta.
+Fixed: the keyboard no longer closes by itself during the first setup.	Düzeltildi: ilk kurulum sırasında klavye artık kendiliğinden kapanmıyor.

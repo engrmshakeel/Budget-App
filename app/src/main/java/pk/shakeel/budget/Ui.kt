@@ -15,8 +15,10 @@ import android.widget.FrameLayout
 import android.widget.LinearLayout
 import android.widget.TextView
 import java.text.DecimalFormat
+import java.text.DecimalFormatSymbols
 import java.time.LocalDate
 import java.time.format.DateTimeFormatter
+import java.util.Locale
 
 object Ui {
     const val PRIMARY = 0xFF14806A.toInt()
@@ -36,12 +38,21 @@ object Ui {
         0xFF2BB3C0.toInt(), 0xFF8D6E63.toInt(), 0xFF7CB342.toInt(), 0xFFEF6C00.toInt(), 0xFF5C6BC0.toInt(), 0xFF90A4AE.toInt()
     )
 
-    private val fmt = DecimalFormat("#,##0")
-    fun money(v: Double): String = Lang.ltr((if (v < 0) "- " else "") + "Rs " + fmt.format(Math.abs(Math.round(v))))
-    /** An amount with a "+ " or "- " in front, kept in that order in Urdu too. */
-    fun signed(sign: String, v: Double): String = Lang.ltr(sign + money(v))
-    fun plain(v: Double): String = fmt.format(Math.round(v))
-    fun num(v: Double): String = if (v == Math.floor(v)) Math.round(v).toString() else v.toString()
+    // the same digits and separators in every language
+    private val fmt = DecimalFormat("#,##0", DecimalFormatSymbols(Locale.ENGLISH))
+    fun money(v: Double): String = Cur.format(Math.abs(v), if (round(v) < 0) "- " else "")
+    /** The amount as shown: whole, or with the cents of the currency. */
+    fun round(v: Double): Double { val p = Math.pow(10.0, Cur.digits.toDouble()); return Math.round(v * p) / p }
+    /** An amount with a "+ " or "- " in front, kept in that order in right-to-left text too. */
+    fun signed(sign: String, v: Double): String = Cur.format(Math.abs(v), sign)
+    fun plain(v: Double): String {
+        val r = round(v); val whole = Math.floor(Math.abs(r)).toLong()
+        if (Math.abs(r) == whole.toDouble()) return fmt.format(r)
+        val cents = Math.round((Math.abs(r) - whole) * Math.pow(10.0, Cur.digits.toDouble()))
+        return (if (r < 0) "-" else "") + fmt.format(whole) + "." + cents.toString().padStart(Cur.digits, '0')
+    }
+    /** For an amount field. Three decimals only where the currency has them, or [String.num] would read them as thousands. */
+    fun num(v: Double): String = if (v == Math.floor(v)) Math.round(v).toString() else java.math.BigDecimal(v).setScale(maxOf(2, Cur.digits), java.math.RoundingMode.HALF_UP).stripTrailingZeros().toPlainString()
 
     val DAY: DateTimeFormatter get() = DateTimeFormatter.ofPattern("d MMM", Lang.locale)
     val DAYY: DateTimeFormatter get() = DateTimeFormatter.ofPattern("d MMM yyyy", Lang.locale)
@@ -76,10 +87,17 @@ fun rounded(color: Int, radius: Float, stroke: Int = 0, strokeColor: Int = 0): G
 fun Context.tv(text: CharSequence, size: Float = 14f, color: Int = Ui.TEXT, bold: Boolean = false): TextView {
     val t = TextView(this)
     t.text = tr(text.toString())
-    if (Lang.urdu) t.gravity = Gravity.RIGHT  // also for Latin names, which would otherwise align left
+    if (Lang.rtl) t.gravity = Gravity.RIGHT  // also for Latin names, which would otherwise align left
     t.textSize = size; t.setTextColor(color)
     if (bold) t.typeface = Typeface.create("sans-serif-medium", Typeface.BOLD)
     return t
+}
+
+/** Text size at which the longest of [texts] still fits on one line of [width] pixels, so long words in some languages aren't cut. */
+fun Context.fitSize(texts: List<String>, size: Float, min: Float, width: Int): Float {
+    val p = android.text.TextPaint().also { it.typeface = android.graphics.Typeface.DEFAULT_BOLD; it.textSize = 100f }
+    val longest = texts.maxOf { p.measureText(tr(it)) } / 100f * resources.displayMetrics.density * resources.configuration.fontScale
+    return (width / longest).coerceIn(min, size)
 }
 
 fun TextView.ellipsize1(): TextView { maxLines = 1; ellipsize = TextUtils.TruncateAt.END; return this }

@@ -102,6 +102,12 @@ object CardBill {
 /** What's new, per version; shown once after an update and from About. */
 object Changelog {
     val NOTES = linkedMapOf(
+        "1.23" to listOf("Fixed: the keyboard no longer closes by itself during the first setup.",
+            "Use the app in 10 languages: English, Urdu, Hindi, Arabic, Spanish, French, Portuguese, Indonesian, Turkish and Bengali (More → Language).",
+            "Choose your own currency (More → Currency). Only the sign changes; your amounts stay the same.",
+            "Amounts can have cents, like 4.50, in currencies that use them.",
+            "New app icon.",
+            "Contact us from More → About: chat on WhatsApp or send an email."),
         "1.20" to listOf("Home is shorter: the quick buttons are one small row, and cards with nothing in them stay hidden until you use them.",
             "Forms ask only for what is needed. Tap More for the date, payment method, note and other details.",
             "Choose an icon by tapping it. No need to search for an emoji on the keyboard.",
@@ -147,7 +153,7 @@ object Changelog {
     }
 
     fun showAll(a: MainActivity) {
-        val all = NOTES.entries.joinToString("\n\n") { (v, l) -> "v$v\n" + l.joinToString("\n") { "• " + tr(it) } }
+        val all = NOTES.entries.filter { (_, l) -> Lang.code in listOf("en", "ur") || l.all { it in Lang.texts } }.joinToString("\n\n") { (v, l) -> "v$v\n" + l.joinToString("\n") { "• " + tr(it) } }
         AlertDialog.Builder(a).setTitle(tr("What's new")).setMessage(all).setPositiveButton(tr("OK"), null).show()
     }
 

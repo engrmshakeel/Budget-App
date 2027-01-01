@@ -1,0 +1,515 @@
+Use the app in 10 languages: English, Urdu, Hindi, Arabic, Spanish, French, Portuguese, Indonesian, Turkish and Bengali (More → Language).	استخدام التطبيق بعشر لغات: الإنجليزية والأردية والهندية والعربية والإسبانية والفرنسية والبرتغالية والإندونيسية والتركية والبنغالية (المزيد ← اللغة).
+Choose your own currency (More → Currency). Only the sign changes; your amounts stay the same.	اختيار العملة (المزيد ← العملة). يتغير الرمز فقط وتبقى المبالغ كما هي.
+Amounts can have cents, like 4.50, in currencies that use them.	يمكن كتابة الكسور مثل 4.50 في العملات التي تستخدمها.
+New app icon.	أيقونة جديدة للتطبيق.
+Choose your language	اختيار اللغة
+You can change it later in More	يمكن تغييرها لاحقًا من المزيد
+Next	التالي
+Choose your currency	اختيار العملة
+Amounts will show this sign	ستظهر المبالغ بهذا الرمز
+Search country or currency	البحث عن دولة أو عملة
+Your monthly salary	الراتب الشهري
+Language	اللغة
+Currency	العملة
+Only the sign changes. Your amounts stay the same.	يتغير الرمز فقط. تبقى المبالغ كما هي.
+{0} will show as {1}	{0} سيظهر هكذا: {1}
+No currency found	لم يتم العثور على عملة
+Mobile wallet	محفظة الهاتف
+Hello!	مرحبًا!
+Hello, {0}	مرحبًا، {0}
+Coffee	قهوة
+Bus fare	أجرة الحافلة
+Fuel	وقود
+Mobile top-up	شحن الهاتف
+Choose an icon	اختيار أيقونة
+Another emoji	رمز تعبيري آخر
+Payment method	طريقة الدفع
+First payment	الدفعة الأولى
+Next payment	الدفعة القادمة
+Monthly amount	المبلغ الشهري
+Target date	تاريخ الهدف
+Relation	العلاقة
+Monthly installment	القسط الشهري
+Note	ملاحظة
+Mark paid	تم الدفع
+{0} day{1} left	المتبقي بالأيام: {0}
+Only for this payment. The bill keeps its usual amount.	لهذه الدفعة فقط. يبقى مبلغ الفاتورة المعتاد كما هو.
+One-tap expense	مصروف بلمسة واحدة
+Tap a button to save the expense. Hold it to change the amount.	لمس الزر يحفظ المصروف. الضغط المطوّل يغيّر المبلغ.
+Spent today	مصروف اليوم
+New button	زر جديد
+Edit button	تعديل الزر
+Which button do you want to change?	أي زر تريد تغييره؟
+{0} · {1} added ✓	{0} · {1} تمت الإضافة ✓
+Undo	تراجع
+Only for this expense. The button keeps its own amount.	لهذا المصروف فقط. يبقى مبلغ الزر كما هو.
+e.g. Tea	مثال: شاي
+Tea	شاي
+Meal	وجبة
+Fare	أجرة المواصلات
+Petrol	بنزين
+Mobile load	شحن الهاتف
+Backup	نسخة احتياطية
+Save a backup file of all your data to your phone.	حفظ ملف نسخة احتياطية لكل البيانات على الهاتف.
+Last backup: {0}	آخر نسخة احتياطية: {0}
+Create backup file	إنشاء نسخة احتياطية
+Restore	استعادة
+Load a backup file. This replaces all data currently in the app.	تحميل ملف نسخة احتياطية. سيحل محل كل البيانات الحالية في التطبيق.
+Restore from backup	استعادة من نسخة احتياطية
+Export to Excel	تصدير إلى Excel
+All expenses as a CSV file that opens in Excel or Google Sheets.	كل المصروفات في ملف CSV يفتح في Excel أو Google Sheets.
+Export expenses (CSV)	تصدير المصروفات (CSV)
+Backup & restore	النسخ الاحتياطي والاستعادة
+Backup saved	تم حفظ النسخة الاحتياطية
+Expenses exported	تم تصدير المصروفات
+This is not a Budget App backup file	هذا الملف ليس نسخة احتياطية من Budget App
+Restore backup?	استعادة النسخة الاحتياطية؟
+This replaces all current data with the backup from {0}.	ستحل النسخة المؤرخة {0} محل كل البيانات الحالية.
+Backup restored	تمت استعادة النسخة الاحتياطية
+Restore failed: {0}	فشلت الاستعادة: {0}
+Cancel	إلغاء
+Something went wrong: {0}	حدث خطأ: {0}
+Water	ماء
+Change or remove PIN	تغيير رمز PIN أو إزالته
+Set app PIN	تعيين رمز PIN
+The app will ask for this PIN when you open it. If you forget it, you'll need to clear the app's data, so keep a backup.	سيطلب التطبيق هذا الرمز عند فتحه. عند نسيانه يجب مسح بيانات التطبيق، لذلك يُنصح بالاحتفاظ بنسخة احتياطية.
+New PIN (4-8 digits)	رمز PIN جديد (4-8 أرقام)
+Repeat PIN	تكرار رمز PIN
+Remove PIN	إزالة رمز PIN
+PIN removed	تمت إزالة رمز PIN
+PIN must be 4 to 8 digits	يجب أن يتكون رمز PIN من 4 إلى 8 أرقام
+PINs don't match	رمزا PIN غير متطابقين
+PIN set	تم تعيين رمز PIN
+Credit card bill	فاتورة بطاقة الائتمان
+Credit card spending	مشتريات بطاقة الائتمان
+Credit card	بطاقة ائتمان
+Card	بطاقة
+{0} balance	رصيد {0}
+{0} balance reduced	انخفض رصيد {0}
+Which card did you pay?	أي بطاقة تم سدادها؟
+None	لا شيء
+What's new in v{0}	الجديد في الإصدار {0}
+OK	حسنًا
+What's new	ما الجديد
+Groceries	البقالة
+Rent	الإيجار
+Electricity	الكهرباء
+Gas	الغاز
+WiFi / Internet	WiFi / الإنترنت
+Fuel / Transport	الوقود / المواصلات
+Mobile	الهاتف
+Food & Dining	الطعام والمطاعم
+Health	الصحة
+Education	التعليم
+Family support	دعم العائلة
+Shopping	التسوق
+Other	أخرى
+Emergency fund	صندوق الطوارئ
+Not set	غير محدد
+Clear	مسح
+Type the description	كتابة الوصف
+Save	حفظ
+Delete	حذف
+Delete this item?	حذف هذا العنصر؟
+Please enter a valid amount	يجب إدخال مبلغ صحيح
+Please enter {0}	يجب إدخال {0}
+Yes	نعم
+No	لا
+Not Paid	غير مدفوع
+Paid	مدفوع
+New website	موقع جديد
+Website redesign	إعادة تصميم موقع
+Website migration	نقل موقع
+Website fix	إصلاح موقع
+Website maintenance	صيانة موقع
+Total ({0} project{1})	الإجمالي (المشاريع: {0})
+Company work this month	أعمال الشركات هذا الشهر
+Open ›	فتح ›
+Total	الإجمالي
++ Project	+ مشروع
+Companies	الشركات
++ Company	+ شركة
+Add the company you make websites for, then add its projects.	يمكن إضافة الشركة التي تصمم لها المواقع ثم مشاريعها.
+Not Paid {0}	غير مدفوع {0}
+All clear	كله مدفوع
+{0} project{1} · {2}	المشاريع: {0} · {2}
+Projects in {0}	مشاريع {0}
+No projects added for this month.	لا توجد مشاريع هذا الشهر.
+📄 PDF report	📄 تقرير PDF
+Company work	أعمال الشركات
+Projects	المشاريع
+No projects yet.	لا توجد مشاريع بعد.
+Edit	تعديل
+Website project	مشروع موقع
+Mark as {0}	تغيير الحالة إلى {0}
+Edit project	تعديل المشروع
+Project	مشروع
+New company	شركة جديدة
+Edit company	تعديل الشركة
+Company name	اسم الشركة
+the company name	اسم الشركة
+Add a company first	يجب إضافة شركة أولًا
+Add project	إضافة مشروع
+Company	الشركة
+Website / project	الموقع / المشروع
+e.g. abcstore.com	مثال: abcstore.com
+Description	الوصف
+Amount (Rs)	المبلغ (Rs)
+Date	التاريخ
+Status	الحالة
+the website or project name	اسم الموقع أو المشروع
+{0} added to income	تمت إضافة {0} إلى الدخل
+All companies	كل الشركات
+PDF report	تقرير PDF
+From	من
+To	إلى
+Create PDF	إنشاء PDF
+'To' must be after 'From'	يجب أن يكون تاريخ "إلى" بعد تاريخ "من"
+Couldn't create PDF: {0}	تعذّر إنشاء PDF: {0}
+PDF ready	ملف PDF جاهز
+Send on WhatsApp	إرسال عبر WhatsApp
+Open	فتح
+No PDF viewer found	لا يوجد تطبيق لعرض PDF
+Share / Save	مشاركة / حفظ
+Share PDF	مشاركة PDF
+WhatsApp isn't installed. Choose an app to share.	تطبيق WhatsApp غير مثبت. يمكن اختيار تطبيق آخر للمشاركة.
+Home	الرئيسية
+Expenses	المصروفات
+Savings	الادخار
+Reports	التقارير
+More	المزيد
+Enter your PIN	إدخال رمز PIN
+Unlock	فتح القفل
+Wrong PIN	رمز PIN غير صحيح
+App design by Muhammad Shakeel	تصميم التطبيق: Muhammad Shakeel
+Bills, cards, loans and settings	الفواتير والبطاقات والديون والإعدادات
+Recurring bills	الفواتير المتكررة
+Credit cards	بطاقات الائتمان
+Loans (per person)	الديون (حسب الشخص)
+To-do list	قائمة المهام
+Next month expense plan	خطة مصروفات الشهر القادم
+Company work & PDF reports	أعمال الشركات وتقارير PDF
+Categories & budgets	الفئات والميزانيات
+Salary & profile	الراتب والملف الشخصي
+Backup, restore & export	النسخ الاحتياطي والاستعادة والتصدير
+App lock (PIN)	قفل التطبيق (PIN)
+Check for updates	البحث عن تحديثات
+About Budget App	حول Budget App
+Budget App v{0}	Budget App v{0}
+Overdue	متأخرة
+Today	اليوم
+{0} day{1}	الأيام: {0}
+Paid · next due {0}	مدفوعة · الاستحقاق القادم {0}
+Mark as not paid	تغيير إلى غير مدفوعة
+Edit bill	تعديل الفاتورة
+Mark as paid (adds an expense)	تغيير إلى مدفوعة (يضيف مصروفًا)
+Cash	نقدًا
+{0} paid · expense added	تم دفع {0} · أضيف المصروف
+Monthly bills	الفواتير الشهرية
+Total {0}	الإجمالي {0}
+Add Electric, Gas, Water, WiFi, rent, school fees or subscriptions. You'll get a reminder before each due date.	يمكن إضافة الكهرباء والغاز والماء وWiFi والإيجار ورسوم المدرسة والاشتراكات. سيصل تذكير قبل كل موعد استحقاق.
+Quick add	إضافة سريعة
++ Add	+ إضافة
+Electric	كهرباء
+WiFi	WiFi
+Add {0} bill	إضافة فاتورة {0}
+Add bill	إضافة فاتورة
+Bill name	اسم الفاتورة
+e.g. Electricity	مثال: الكهرباء
+Usual amount (Rs)	المبلغ المعتاد (Rs)
+Due day of month (1-31)	يوم الاستحقاق (1-31)
+Due month	شهر الاستحقاق
+Pick the month you have to pay in. For example, December's bill due on 3 January: day 3, month January. After you mark it paid, it moves to the next month.	يجب اختيار الشهر الذي يتم فيه الدفع. مثلًا فاتورة ديسمبر المستحقة في 3 يناير: اليوم 3 والشهر يناير. بعد تسجيل الدفع تنتقل إلى الشهر التالي.
+Category	الفئة
+a bill name	اسم الفاتورة
+Due day must be 1 to 31	يجب أن يكون اليوم بين 1 و31
+Limit {0}	الحد {0}
+Outstanding balance	الرصيد المستحق
+{0}% of limit used	تم استخدام {0}% من الحد
+Available {0}	المتاح {0}
+Payment due	تاريخ الاستحقاق
+Minimum due	الحد الأدنى للدفع
+Pay in full	الدفع الكامل
+Record a payment to the card	تسجيل دفعة للبطاقة
+Add a card purchase	إضافة مشتريات بالبطاقة
+Edit card	تعديل البطاقة
+Choose this card under "Paid with"	اختيار هذه البطاقة في "الدفع بواسطة"
+Add your credit card to track its outstanding balance, limit and payment due date. Spending on the card, and its current balance, also goes to Expenses.	يمكن إضافة بطاقة الائتمان لمتابعة الرصيد المستحق والحد وموعد الاستحقاق. مشتريات البطاقة ورصيدها الحالي يضافان أيضًا إلى المصروفات.
++ Add credit card	+ إضافة بطاقة ائتمان
+Recent spending	أحدث المشتريات
+No spending on this card yet. Everything you add here also goes to Expenses.	لا توجد مشتريات على هذه البطاقة بعد. كل ما يضاف هنا يظهر أيضًا في المصروفات.
+Payments made	الدفعات السابقة
++ Pay bill	+ سداد الفاتورة
+No bill payments yet.	لا توجد دفعات بعد.
+Payment	دفعة
+Add credit card	إضافة بطاقة ائتمان
+Card name	اسم البطاقة
+e.g. My Visa	مثال: بطاقتي Visa
+Last 4 digits (optional)	آخر 4 أرقام (اختياري)
+Credit limit (Rs)	حد الائتمان (Rs)
+Payment due day of month	يوم الدفع من الشهر
+Minimum payment %	الحد الأدنى للدفع %
+Current outstanding balance (Rs)	الرصيد المستحق الآن (Rs)
+This balance is added to Expenses as Credit card spending.	يضاف هذا الرصيد إلى المصروفات كمشتريات بطاقة ائتمان.
+a card name	اسم البطاقة
+Pay {0}	سداد {0}
+Edit payment	تعديل الدفعة
+Amount paid (Rs)	المبلغ المدفوع (Rs)
+Note (optional)	ملاحظة (اختياري)
+Also count this payment as an expense	احتساب هذه الدفعة كمصروف أيضًا
+Your card spending is already in Expenses, so leave this off to avoid counting it twice.	مشتريات البطاقة موجودة بالفعل في المصروفات، لذلك يُفضّل ترك هذا الخيار مغلقًا كي لا تُحسب مرتين.
+{0} bill	فاتورة {0}
+Bank	البنك
+{0} of {1} paid	تم دفع {0} من {1}
+{0} of {1} received	تم استلام {0} من {1}
+ · fully paid ✓	 · مدفوع بالكامل ✓
+ · fully received ✓	 · مستلم بالكامل ✓
+ · next {0} on {1}	 · القادم {0} في {1}
+ · next on {0}	 · القادم في {0}
+ · {0}/month	 · {0}/شهر
+Record a repayment	تسجيل سداد
+Add payment to to-do list	إضافة الدفعة إلى قائمة المهام
+See repayments	عرض السداد
+Edit loan	تعديل الدين
+Record money received	تسجيل مبلغ مستلم
+Add to to-do list	إضافة إلى قائمة المهام
+See money received	عرض المبالغ المستلمة
+Repay {0} to {1}	سداد {0} إلى {1}
+Collect {0} from {1}	تحصيل {0} من {1}
+This loan is fully paid	تم سداد هذا الدين بالكامل
+This loan is fully received	تم استرداد هذا الدين بالكامل
+To-do	مهمة
+Due date	تاريخ الاستحقاق
+Add	إضافة
+a title	العنوان
+Added to {0} to-do list	تمت الإضافة إلى مهام {0}
+No repayments yet	لا يوجد سداد بعد
+Nothing received yet	لم يتم استلام شيء بعد
+Repayments to {0}	المدفوع إلى {0}
+Received from {0}	المستلم من {0}
+Close	إغلاق
++ Money I borrowed	+ مال اقترضته
++ Money someone borrowed from me	+ مال أقرضته
+You owe	عليك
+Add money you borrowed from a friend, relative, or a salary advance from your office, and track repayments per person.	يمكن إضافة المال المقترض من صديق أو قريب أو سلفة من العمل، ومتابعة السداد لكل شخص.
+Repayments are counted as money going out in the month you pay them.	يُحسب السداد كمال خارج في الشهر الذي يتم فيه الدفع.
+Others owe you	لك
+Add money someone borrowed from you, and track what they pay back.	يمكن إضافة المال الذي أقرضته ومتابعة ما يعود إليك.
+This is a record only. It doesn't change your income, expenses or remaining money.	هذا سجل فقط. لا يغيّر الدخل أو المصروفات أو المال المتبقي.
+Loans	الديون
+Add loan	إضافة دين
+I borrowed money	اقترضت مالًا
+Someone borrowed from me	أقرضت مالًا
+Money you borrowed	المال الذي اقترضته
+Money someone borrowed from you	المال الذي أقرضته
+Person / lender	الشخص / المُقرض
+Who borrowed from you?	من الذي اقترض؟
+e.g. Imran	مثال: أحمد
+Relation (optional)	العلاقة (اختياري)
+friend, brother, office…	صديق، أخ، العمل…
+friend, brother, colleague…	صديق، أخ، زميل…
+Total amount borrowed (Rs)	إجمالي ما اقترضته (Rs)
+Total amount you gave (Rs)	إجمالي ما أقرضته (Rs)
+Monthly installment (Rs, optional)	القسط الشهري (Rs، اختياري)
+Next payment date (optional)	تاريخ الدفعة القادمة (اختياري)
+Date they will pay you (optional)	تاريخ السداد لك (اختياري)
+Add the next payment to my to-do list	إضافة الدفعة القادمة إلى قائمة مهامي
+Add collecting this to my to-do list	إضافة هذا التحصيل إلى قائمة مهامي
+the person's name	اسم الشخص
+Repay {0}	سداد إلى {0}
+Edit repayment	تعديل السداد
+Edit money received	تعديل المبلغ المستلم
+{0} of {1} done	تم {0} من {1}
+Nothing yet. Add things like "Pay electricity bill" or "Return money to Imran".	لا شيء بعد. يمكن إضافة مهام مثل "دفع فاتورة الكهرباء" أو "إعادة المال إلى أحمد".
+{0} unfinished from last month	غير منجز من الشهر الماضي: {0}
+Move here	نقل إلى هنا
+Add to-do	إضافة مهمة
+Edit to-do	تعديل المهمة
+What needs doing?	ما المطلوب؟
+e.g. Pay electricity bill	مثال: دفع فاتورة الكهرباء
+Due date (optional)	تاريخ الاستحقاق (اختياري)
+Monthly budgets	الميزانيات الشهرية
+Tap a category to set its monthly limit. You'll be warned at 80% and when you go over.	لمس أي فئة يحدد حدها الشهري. سيصل تنبيه عند 80% وعند تجاوز الحد.
+No limit	بدون حد
+New category	فئة جديدة
+Edit category	تعديل الفئة
+Name	الاسم
+Emoji icon	رمز تعبيري
+Monthly budget (Rs, 0 = no limit)	الميزانية الشهرية (Rs، 0 = بدون حد)
+a name	الاسم
+Your name	الاسم
+Monthly salary (take-home, Rs)	الراتب الشهري (الصافي، Rs)
+Salary day of month (1-28)	يوم الراتب من الشهر (1-28)
+Monthly savings target (Rs, optional)	هدف الادخار الشهري (Rs، اختياري)
+Start	ابدأ
+Salary day must be 1 to 28	يجب أن يكون يوم الراتب بين 1 و28
+Version {0}	الإصدار {0}
+A simple, private budget planner for salaried people. All your data stays on this phone. No account, no internet needed.	مخطط ميزانية بسيط وخاص لأصحاب الرواتب. كل البيانات تبقى على هذا الهاتف. بدون حساب وبدون إنترنت.
+Credits	شكر وتقدير
+Chat on WhatsApp	الدردشة على WhatsApp
+WhatsApp isn't installed	تطبيق WhatsApp غير مثبت
+About	حول التطبيق
+Plan for {0}	خطة {0}
+Edit ›	تعديل ›
+Plan next month's expenses before your salary arrives: bills, groceries, fees, and anything else.	تخطيط مصروفات الشهر القادم قبل الراتب: الفواتير والبقالة والرسوم وغيرها.
+Income	الدخل
+Planned	المخطط
+Left over	المتبقي
+ (this month)	 (هذا الشهر)
+ (next month)	 (الشهر القادم)
+Expected income	الدخل المتوقع
+Planned expenses	المصروفات المخططة
+Savings target	هدف الادخار
+Short by	النقص
+Your plan is more than your income. Reduce some items or the savings target.	الخطة أكبر من الدخل. يُنصح بتقليل بعض البنود أو هدف الادخار.
+Income = your monthly salary. Extra income added for this month is included automatically.	الدخل = الراتب الشهري. يُضاف الدخل الإضافي لهذا الشهر تلقائيًا.
+Quick fill	تعبئة سريعة
+Add my bills	إضافة فواتيري
+Copy last plan	نسخ آخر خطة
+Use {0} spending	استخدام مصروفات {0}
+Planned items	البنود المخططة
+No items yet. Use Quick fill or tap + Add.	لا توجد بنود بعد. يمكن استخدام التعبئة السريعة أو لمس + إضافة.
+spent {0} / {1}	المصروف {0} / {1}
+Turn plan into budgets	تحويل الخطة إلى ميزانيات
+Set each category's monthly budget to its planned total, so you get warnings at 80% and when you go over.	تحديد الميزانية الشهرية لكل فئة حسب الخطة، ليصل تنبيه عند 80% وعند تجاوز الحد.
+Use this plan as my budgets	استخدام هذه الخطة كميزانيات
+Expense plan	خطة المصروفات
+Add to {0} plan	إضافة إلى خطة {0}
+Edit planned item	تعديل البند المخطط
+What for?	لأي غرض؟
+e.g. Monthly groceries	مثال: بقالة الشهر
+what it's for	الغرض
+No new bills to add (add them in More → Recurring bills)	لا توجد فواتير جديدة (يمكن إضافتها من المزيد ← الفواتير المتكررة)
+Added {0} item{1}	البنود المضافة: {0}
+No plan for {0}	لا توجد خطة لشهر {0}
+Copied {0} item{1}	البنود المنسوخة: {0}
+No spending recorded in {0}	لا توجد مصروفات مسجلة في {0}
+Added {0} categor{1} (rounded up to the nearest {2})	الفئات المضافة: {0} (مقرّبة لأعلى إلى {2})
+Set category budgets from the {0} plan? Categories that aren't in the plan keep their current budget.	تحديد ميزانيات الفئات من خطة {0}؟ الفئات غير الموجودة في الخطة تحتفظ بميزانيتها الحالية.
+Budgets updated for {0} categor{1}	الفئات التي تم تحديث ميزانيتها: {0}
+today	اليوم
+in {0} day{1}	خلال {0} يوم
+{0} {1} due {2}	{0} {1} مستحقة {2}
+{0} payment {1} due {2}	دفعة {0} {1} مستحقة {2}
+Repay {0} {1} {2}	سداد إلى {0} {1} {2}
+Repay {0} {1}	سداد إلى {0} {1}
+{0} is due to pay you back {1} {2}	على {0} أن يدفع لك {1} {2}
+To-do: {0}	مهمة: {0}
+{0} reminders today	تذكيرات اليوم: {0}
+Bill & payment reminders	تذكيرات الفواتير والدفعات
+Income {0}	الدخل {0}
+Payday in {0} day{1} ({2})	الراتب خلال {0} يوم ({2})
+Remaining this month	المتبقي هذا الشهر
+after expenses, loan payments and savings	بعد المصروفات والديون والادخار
+Spent	المصروف
+Saved	المدخر
+{0}% of income used	تم استخدام {0}% من الدخل
+Day {0} of {1}	اليوم {0} من {1}
+{0} / day	{0} / يوم
+Safe to spend each day until payday	المتاح للصرف يوميًا حتى الراتب
+Reports ›	التقارير ›
+Recent expenses	أحدث المصروفات
+See all ›	عرض الكل ›
+Expense	مصروف
+Loan	دين
+Bill	فاتورة
+Uncategorised	بدون فئة
+To-do this month	مهام هذا الشهر
+Nothing planned. Add reminders like bills to pay or money to return.	لا شيء مخطط. يمكن إضافة تذكيرات مثل فواتير للدفع أو مال يجب إعادته.
+See all {0} ›	عرض الكل ({0}) ›
+Details ›	التفاصيل ›
+Loans to pay	ديون للسداد
+Loans to receive	ديون للاسترداد
+All ›	الكل ›
+Total you owe	إجمالي ما عليك
+Total others owe you	إجمالي ما لك
+Spending by category	المصروفات حسب الفئة
+No spending recorded this month.	لا توجد مصروفات هذا الشهر.
+Others	أخرى
+Budgets	الميزانيات
+Over budget	تجاوز الميزانية
+{0}% used	مستخدم {0}%
+Upcoming bills	الفواتير القادمة
+Spent in {0}	مصروف {0}
+Income in {0}	دخل {0}
+All	الكل
+No expenses for this month yet. Tap + to add one.	لا توجد مصروفات هذا الشهر بعد. لمس + يضيف مصروفًا.
+Monthly salary	الراتب الشهري
+Counted every month · payday on day {0}	يُحسب كل شهر · يوم الراتب {0}
+Company projects	مشاريع الشركات
+Every company project you add is counted here as income, in the month of its date.	كل مشروع مضاف يُحسب هنا كدخل في شهر تاريخه.
+{0} project{1} in {2}	المشاريع في {2}: {0}
+Other income	دخل آخر
+Bonus, freelance, profit or gifts go here.	المكافآت والعمل الحر والأرباح والهدايا تُسجل هنا.
+Bank / Debit card	البنك / بطاقة الخصم
+Add expense	إضافة مصروف
+Edit expense	تعديل المصروف
+Paid with	الدفع بواسطة
+e.g. Supermarket	مثال: سوبرماركت
+Amount can't be zero	لا يمكن أن يكون المبلغ صفرًا
+⚠️ {0} is over budget ({1} of {2})	⚠️ {0} تجاوز الميزانية ({1} من {2})
+{0}: {1}% of budget used	{0}: تم استخدام {1}% من الميزانية
+Add income	إضافة دخل
+Edit income	تعديل الدخل
+Source	المصدر
+Bonus, freelance, profit…	مكافأة، عمل حر، ربح…
+Your money set aside	المال الذي تدخره
+Total savings	إجمالي المدخرات
+{0} this month	{0} هذا الشهر
+ · target {0}	 · الهدف {0}
+This month's target	هدف هذا الشهر
+{0} of {1}	{0} من {1}
+Set how much you want to save every month.	تحديد المبلغ المراد ادخاره كل شهر.
++ Add to savings	+ إضافة إلى الادخار
+− Withdraw	− سحب
+Savings goals	أهداف الادخار
++ New goal	+ هدف جديد
+ · by {0}	 · قبل {0}
+ · no fixed target	 · بدون هدف محدد
+Save {0}/month to reach it	ادخار {0}/شهر للوصول إليه
+Create goals like Emergency fund, Bike or Travel.	يمكن إنشاء أهداف مثل صندوق الطوارئ أو دراجة أو رحلة.
+Saved per month	المدخر كل شهر
+Recent activity	أحدث الحركات
+No savings yet.	لا توجد مدخرات بعد.
+Added to {0}	أضيف إلى {0}
+Withdrawn from {0}	سُحب من {0}
+savings	الادخار
+Monthly savings target	هدف الادخار الشهري
+Amount to save each month (Rs)	المبلغ المراد ادخاره كل شهر (Rs)
+Add money	إضافة مال
+Withdraw	سحب
+Edit goal	تعديل الهدف
+Create a savings goal first	يجب إنشاء هدف ادخار أولًا
+Edit entry	تعديل القيد
+Add to savings	إضافة إلى الادخار
+Withdraw from savings	سحب من الادخار
+Goal	الهدف
+New savings goal	هدف ادخار جديد
+Goal name	اسم الهدف
+e.g. New bike	مثال: دراجة جديدة
+Target amount (Rs, optional)	المبلغ المستهدف (Rs، اختياري)
+Amount you'll add each month (Rs, optional)	المبلغ المضاف كل شهر (Rs، اختياري)
+Example: a laptop for 150,000 at 10,000 a month takes 15 months.	مثال: حاسوب محمول بمبلغ 150,000 مع 10,000 شهريًا يحتاج 15 شهرًا.
+{0}/month · {1} month{2} left ({3})	{0}/شهر · الأشهر المتبقية: {1} ({3})
+Target date (optional)	تاريخ الهدف (اختياري)
+a goal name	اسم الهدف
+Where your money goes	أين يذهب المال
+Net for {0}	صافي {0}
+Income {0} · Spent {1}	الدخل {0} · المصروف {1}
+Category details	تفاصيل الفئات
+No data for this month.	لا توجد بيانات لهذا الشهر.
+{0}% of spending	{0}% من المصروفات
+{0} vs last month	{0} مقارنة بالشهر الماضي
+new this month	جديد هذا الشهر
+Last 6 months	آخر 6 أشهر
+Spent {0}	المصروف {0}
+Saved {0}	المدخر {0}
+Export	تصدير
+Save all your expenses as a CSV file you can open in Excel or Google Sheets.	حفظ كل المصروفات في ملف CSV يفتح في Excel أو Google Sheets.
+Export expenses to Excel (CSV)	تصدير المصروفات إلى Excel (CSV)
+Yesterday	أمس
+Later	لاحقًا
++ Add spending	+ إضافة مشتريات
+Email	البريد الإلكتروني
+Contact us from More → About: chat on WhatsApp or send an email.	للتواصل من المزيد ← حول التطبيق: دردشة WhatsApp أو البريد الإلكتروني.
+Fixed: the keyboard no longer closes by itself during the first setup.	تم الإصلاح: لم تعد لوحة المفاتيح تُغلق من تلقاء نفسها أثناء الإعداد الأول.

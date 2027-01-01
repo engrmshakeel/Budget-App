@@ -176,13 +176,14 @@ object Plan {
         val rows = db.spentByCategory(ym.minusMonths(1)).filter { it.d("spent") > 0 }
         if (rows.isEmpty()) { toast(a, tr("No spending recorded in {0}", ym.minusMonths(1).format(Ui.MONTH))); return }
         var n = 0
+        val step = Cur.step
         for (r in rows) {
             val name = r.s("name")
             if (exists(db, ym, name)) continue
-            val rounded = Math.ceil(r.d("spent") / 500.0) * 500.0
+            val rounded = Math.ceil(r.d("spent") / step) * step
             db.insert("plan", "month" to ym.toString(), "name" to name, "amount" to rounded, "category_id" to r.l("id")); n++
         }
-        toast(a, tr("Added {0} categor{1} (rounded up to the nearest Rs 500)", n, if (n == 1) "y" else "ies")); a.refresh()
+        toast(a, tr("Added {0} categor{1} (rounded up to the nearest {2})", n, if (n == 1) "y" else "ies", Ui.money(step))); a.refresh()
     }
 
     private fun applyBudgets(a: MainActivity, ym: YearMonth) {

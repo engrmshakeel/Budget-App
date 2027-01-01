@@ -1,0 +1,515 @@
+Use the app in 10 languages: English, Urdu, Hindi, Arabic, Spanish, French, Portuguese, Indonesian, Turkish and Bengali (More → Language).	Gunakan aplikasi dalam 10 bahasa: Inggris, Urdu, Hindi, Arab, Spanyol, Prancis, Portugis, Indonesia, Turki, dan Bengali (Lainnya → Bahasa).
+Choose your own currency (More → Currency). Only the sign changes; your amounts stay the same.	Pilih mata uang Anda (Lainnya → Mata uang). Hanya simbolnya yang berubah; jumlah uang tetap sama.
+Amounts can have cents, like 4.50, in currencies that use them.	Jumlah bisa memakai sen, seperti 4.50, untuk mata uang yang menggunakannya.
+New app icon.	Ikon aplikasi baru.
+Choose your language	Pilih bahasa Anda
+You can change it later in More	Bisa diubah nanti di Lainnya
+Next	Lanjut
+Choose your currency	Pilih mata uang Anda
+Amounts will show this sign	Jumlah uang akan memakai simbol ini
+Search country or currency	Cari negara atau mata uang
+Your monthly salary	Gaji bulanan Anda
+Language	Bahasa
+Currency	Mata uang
+Only the sign changes. Your amounts stay the same.	Hanya simbolnya yang berubah. Jumlah uang tetap sama.
+{0} will show as {1}	{0} akan tampil sebagai {1}
+No currency found	Mata uang tidak ditemukan
+Mobile wallet	Dompet digital
+Hello!	Halo!
+Hello, {0}	Halo, {0}
+Coffee	Kopi
+Bus fare	Ongkos bus
+Fuel	Bensin
+Mobile top-up	Pulsa
+Choose an icon	Pilih ikon
+Another emoji	Emoji lain
+Payment method	Cara bayar
+First payment	Pembayaran pertama
+Next payment	Pembayaran berikutnya
+Monthly amount	Jumlah per bulan
+Target date	Tanggal target
+Relation	Hubungan
+Monthly installment	Cicilan bulanan
+Note	Catatan
+Mark paid	Tandai lunas
+{0} day{1} left	{0} hari lagi
+Only for this payment. The bill keeps its usual amount.	Hanya untuk pembayaran ini. Jumlah biasa tagihan tetap sama.
+One-tap expense	Catat sekali ketuk
+Tap a button to save the expense. Hold it to change the amount.	Ketuk tombol untuk menyimpan pengeluaran. Tahan untuk mengubah jumlahnya.
+Spent today	Pengeluaran hari ini
+New button	Tombol baru
+Edit button	Ubah tombol
+Which button do you want to change?	Tombol mana yang ingin diubah?
+{0} · {1} added ✓	{0} · {1} ditambahkan ✓
+Undo	Urungkan
+Only for this expense. The button keeps its own amount.	Hanya untuk pengeluaran ini. Jumlah pada tombol tetap sama.
+e.g. Tea	mis. Teh
+Tea	Teh
+Meal	Makan
+Fare	Ongkos
+Petrol	Bensin
+Mobile load	Pulsa
+Backup	Cadangan
+Save a backup file of all your data to your phone.	Simpan file cadangan semua data Anda di ponsel.
+Last backup: {0}	Cadangan terakhir: {0}
+Create backup file	Buat file cadangan
+Restore	Pulihkan
+Load a backup file. This replaces all data currently in the app.	Muat file cadangan. Semua data di aplikasi saat ini akan diganti.
+Restore from backup	Pulihkan dari cadangan
+Export to Excel	Ekspor ke Excel
+All expenses as a CSV file that opens in Excel or Google Sheets.	Semua pengeluaran dalam file CSV yang bisa dibuka di Excel atau Google Sheets.
+Export expenses (CSV)	Ekspor pengeluaran (CSV)
+Backup & restore	Cadangkan & pulihkan
+Backup saved	Cadangan disimpan
+Expenses exported	Pengeluaran diekspor
+This is not a Budget App backup file	Ini bukan file cadangan Budget App
+Restore backup?	Pulihkan cadangan?
+This replaces all current data with the backup from {0}.	Semua data saat ini akan diganti dengan cadangan dari {0}.
+Backup restored	Cadangan dipulihkan
+Restore failed: {0}	Gagal memulihkan: {0}
+Cancel	Batal
+Something went wrong: {0}	Terjadi kesalahan: {0}
+Water	Air
+Change or remove PIN	Ubah atau hapus PIN
+Set app PIN	Atur PIN aplikasi
+The app will ask for this PIN when you open it. If you forget it, you'll need to clear the app's data, so keep a backup.	Aplikasi akan meminta PIN ini saat dibuka. Jika lupa, Anda harus menghapus data aplikasi, jadi simpanlah cadangan.
+New PIN (4-8 digits)	PIN baru (4-8 angka)
+Repeat PIN	Ulangi PIN
+Remove PIN	Hapus PIN
+PIN removed	PIN dihapus
+PIN must be 4 to 8 digits	PIN harus 4 sampai 8 angka
+PINs don't match	PIN tidak sama
+PIN set	PIN disimpan
+Credit card bill	Tagihan kartu kredit
+Credit card spending	Belanja kartu kredit
+Credit card	Kartu kredit
+Card	Kartu
+{0} balance	Saldo {0}
+{0} balance reduced	Saldo {0} berkurang
+Which card did you pay?	Kartu mana yang Anda bayar?
+None	Tidak ada
+What's new in v{0}	Yang baru di v{0}
+OK	OK
+What's new	Yang baru
+Groceries	Belanja dapur
+Rent	Sewa rumah
+Electricity	Listrik
+Gas	Gas
+WiFi / Internet	WiFi / Internet
+Fuel / Transport	Bensin / Transportasi
+Mobile	Ponsel
+Food & Dining	Makan & Minum
+Health	Kesehatan
+Education	Pendidikan
+Family support	Bantuan keluarga
+Shopping	Belanja
+Other	Lain-lain
+Emergency fund	Dana darurat
+Not set	Belum diatur
+Clear	Kosongkan
+Type the description	Tulis deskripsi
+Save	Simpan
+Delete	Hapus
+Delete this item?	Hapus item ini?
+Please enter a valid amount	Masukkan jumlah yang benar
+Please enter {0}	Masukkan {0}
+Yes	Ya
+No	Tidak
+Not Paid	Belum dibayar
+Paid	Lunas
+New website	Situs web baru
+Website redesign	Desain ulang situs web
+Website migration	Migrasi situs web
+Website fix	Perbaikan situs web
+Website maintenance	Pemeliharaan situs web
+Total ({0} project{1})	Total ({0} proyek)
+Company work this month	Pekerjaan perusahaan bulan ini
+Open ›	Buka ›
+Total	Total
++ Project	+ Proyek
+Companies	Perusahaan
++ Company	+ Perusahaan
+Add the company you make websites for, then add its projects.	Tambahkan perusahaan yang Anda buatkan situs web, lalu tambahkan proyeknya.
+Not Paid {0}	Belum dibayar {0}
+All clear	Semua lunas
+{0} project{1} · {2}	{0} proyek · {2}
+Projects in {0}	Proyek di {0}
+No projects added for this month.	Belum ada proyek bulan ini.
+📄 PDF report	📄 Laporan PDF
+Company work	Pekerjaan perusahaan
+Projects	Proyek
+No projects yet.	Belum ada proyek.
+Edit	Ubah
+Website project	Proyek situs web
+Mark as {0}	Tandai sebagai {0}
+Edit project	Ubah proyek
+Project	Proyek
+New company	Perusahaan baru
+Edit company	Ubah perusahaan
+Company name	Nama perusahaan
+the company name	nama perusahaan
+Add a company first	Tambahkan perusahaan dulu
+Add project	Tambah proyek
+Company	Perusahaan
+Website / project	Situs web / proyek
+e.g. abcstore.com	mis. abcstore.com
+Description	Deskripsi
+Amount (Rs)	Jumlah (Rs)
+Date	Tanggal
+Status	Status
+the website or project name	nama situs web atau proyek
+{0} added to income	{0} ditambahkan ke pemasukan
+All companies	Semua perusahaan
+PDF report	Laporan PDF
+From	Dari
+To	Sampai
+Create PDF	Buat PDF
+'To' must be after 'From'	'Sampai' harus setelah 'Dari'
+Couldn't create PDF: {0}	Tidak bisa membuat PDF: {0}
+PDF ready	PDF siap
+Send on WhatsApp	Kirim lewat WhatsApp
+Open	Buka
+No PDF viewer found	Tidak ada aplikasi pembaca PDF
+Share / Save	Bagikan / Simpan
+Share PDF	Bagikan PDF
+WhatsApp isn't installed. Choose an app to share.	WhatsApp belum terpasang. Pilih aplikasi untuk berbagi.
+Home	Beranda
+Expenses	Pengeluaran
+Savings	Tabungan
+Reports	Laporan
+More	Lainnya
+Enter your PIN	Masukkan PIN Anda
+Unlock	Buka kunci
+Wrong PIN	PIN salah
+App design by Muhammad Shakeel	Desain aplikasi oleh Muhammad Shakeel
+Bills, cards, loans and settings	Tagihan, kartu, pinjaman, dan pengaturan
+Recurring bills	Tagihan rutin
+Credit cards	Kartu kredit
+Loans (per person)	Pinjaman (per orang)
+To-do list	Daftar tugas
+Next month expense plan	Rencana pengeluaran bulan depan
+Company work & PDF reports	Pekerjaan perusahaan & laporan PDF
+Categories & budgets	Kategori & anggaran
+Salary & profile	Gaji & profil
+Backup, restore & export	Cadangkan, pulihkan & ekspor
+App lock (PIN)	Kunci aplikasi (PIN)
+Check for updates	Periksa pembaruan
+About Budget App	Tentang Budget App
+Budget App v{0}	Budget App v{0}
+Overdue	Lewat jatuh tempo
+Today	Hari ini
+{0} day{1}	{0} hari
+Paid · next due {0}	Lunas · jatuh tempo berikutnya {0}
+Mark as not paid	Tandai belum dibayar
+Edit bill	Ubah tagihan
+Mark as paid (adds an expense)	Tandai lunas (menambah pengeluaran)
+Cash	Tunai
+{0} paid · expense added	{0} lunas · pengeluaran ditambahkan
+Monthly bills	Tagihan bulanan
+Total {0}	Total {0}
+Add Electric, Gas, Water, WiFi, rent, school fees or subscriptions. You'll get a reminder before each due date.	Tambahkan listrik, gas, air, WiFi, sewa, uang sekolah, atau langganan. Anda akan diingatkan sebelum jatuh tempo.
+Quick add	Tambah cepat
++ Add	+ Tambah
+Electric	Listrik
+WiFi	WiFi
+Add {0} bill	Tambah tagihan {0}
+Add bill	Tambah tagihan
+Bill name	Nama tagihan
+e.g. Electricity	mis. Listrik
+Usual amount (Rs)	Jumlah biasa (Rs)
+Due day of month (1-31)	Tanggal jatuh tempo (1-31)
+Due month	Bulan jatuh tempo
+Pick the month you have to pay in. For example, December's bill due on 3 January: day 3, month January. After you mark it paid, it moves to the next month.	Pilih bulan saat Anda harus membayar. Contoh, tagihan Desember yang jatuh tempo 3 Januari: tanggal 3, bulan Januari. Setelah ditandai lunas, tagihan pindah ke bulan berikutnya.
+Category	Kategori
+a bill name	nama tagihan
+Due day must be 1 to 31	Tanggal harus 1 sampai 31
+Limit {0}	Limit {0}
+Outstanding balance	Saldo terutang
+{0}% of limit used	{0}% limit terpakai
+Available {0}	Tersedia {0}
+Payment due	Jatuh tempo
+Minimum due	Minimum
+Pay in full	Bayar penuh
+Record a payment to the card	Catat pembayaran ke kartu
+Add a card purchase	Tambah belanja kartu
+Edit card	Ubah kartu
+Choose this card under "Paid with"	Pilih kartu ini di "Dibayar dengan"
+Add your credit card to track its outstanding balance, limit and payment due date. Spending on the card, and its current balance, also goes to Expenses.	Tambahkan kartu kredit untuk memantau saldo terutang, limit, dan jatuh temponya. Belanja kartu dan saldonya saat ini juga masuk ke Pengeluaran.
++ Add credit card	+ Tambah kartu kredit
+Recent spending	Belanja terbaru
+No spending on this card yet. Everything you add here also goes to Expenses.	Belum ada belanja di kartu ini. Semua yang ditambahkan di sini juga masuk ke Pengeluaran.
+Payments made	Pembayaran yang dilakukan
++ Pay bill	+ Bayar tagihan
+No bill payments yet.	Belum ada pembayaran.
+Payment	Pembayaran
+Add credit card	Tambah kartu kredit
+Card name	Nama kartu
+e.g. My Visa	mis. Visa Saya
+Last 4 digits (optional)	4 angka terakhir (opsional)
+Credit limit (Rs)	Limit kredit (Rs)
+Payment due day of month	Tanggal pembayaran tiap bulan
+Minimum payment %	Pembayaran minimum %
+Current outstanding balance (Rs)	Saldo terutang saat ini (Rs)
+This balance is added to Expenses as Credit card spending.	Saldo ini ditambahkan ke Pengeluaran sebagai belanja kartu kredit.
+a card name	nama kartu
+Pay {0}	Bayar {0}
+Edit payment	Ubah pembayaran
+Amount paid (Rs)	Jumlah dibayar (Rs)
+Note (optional)	Catatan (opsional)
+Also count this payment as an expense	Hitung juga pembayaran ini sebagai pengeluaran
+Your card spending is already in Expenses, so leave this off to avoid counting it twice.	Belanja kartu sudah ada di Pengeluaran, jadi biarkan ini mati agar tidak terhitung dua kali.
+{0} bill	Tagihan {0}
+Bank	Bank
+{0} of {1} paid	{0} dari {1} dibayar
+{0} of {1} received	{0} dari {1} diterima
+ · fully paid ✓	 · lunas ✓
+ · fully received ✓	 · diterima semua ✓
+ · next {0} on {1}	 · berikutnya {0} pada {1}
+ · next on {0}	 · berikutnya pada {0}
+ · {0}/month	 · {0}/bulan
+Record a repayment	Catat pengembalian
+Add payment to to-do list	Tambahkan pembayaran ke daftar tugas
+See repayments	Lihat pengembalian
+Edit loan	Ubah pinjaman
+Record money received	Catat uang diterima
+Add to to-do list	Tambahkan ke daftar tugas
+See money received	Lihat uang diterima
+Repay {0} to {1}	Kembalikan {0} ke {1}
+Collect {0} from {1}	Tagih {0} dari {1}
+This loan is fully paid	Pinjaman ini sudah lunas
+This loan is fully received	Pinjaman ini sudah diterima semua
+To-do	Tugas
+Due date	Batas waktu
+Add	Tambah
+a title	judul
+Added to {0} to-do list	Ditambahkan ke daftar tugas {0}
+No repayments yet	Belum ada pengembalian
+Nothing received yet	Belum ada yang diterima
+Repayments to {0}	Pengembalian ke {0}
+Received from {0}	Diterima dari {0}
+Close	Tutup
++ Money I borrowed	+ Uang yang saya pinjam
++ Money someone borrowed from me	+ Uang yang saya pinjamkan
+You owe	Utang Anda
+Add money you borrowed from a friend, relative, or a salary advance from your office, and track repayments per person.	Tambahkan uang yang Anda pinjam dari teman, kerabat, atau kasbon kantor, dan pantau pengembaliannya per orang.
+Repayments are counted as money going out in the month you pay them.	Pengembalian dihitung sebagai uang keluar pada bulan Anda membayarnya.
+Others owe you	Piutang Anda
+Add money someone borrowed from you, and track what they pay back.	Tambahkan uang yang Anda pinjamkan dan pantau pengembaliannya.
+This is a record only. It doesn't change your income, expenses or remaining money.	Ini hanya catatan. Pemasukan, pengeluaran, dan sisa uang Anda tidak berubah.
+Loans	Pinjaman
+Add loan	Tambah pinjaman
+I borrowed money	Saya meminjam uang
+Someone borrowed from me	Saya meminjamkan uang
+Money you borrowed	Uang yang Anda pinjam
+Money someone borrowed from you	Uang yang Anda pinjamkan
+Person / lender	Orang / pemberi pinjaman
+Who borrowed from you?	Siapa yang meminjam dari Anda?
+e.g. Imran	mis. Budi
+Relation (optional)	Hubungan (opsional)
+friend, brother, office…	teman, saudara, kantor…
+friend, brother, colleague…	teman, saudara, rekan…
+Total amount borrowed (Rs)	Total yang dipinjam (Rs)
+Total amount you gave (Rs)	Total yang Anda pinjamkan (Rs)
+Monthly installment (Rs, optional)	Cicilan bulanan (Rs, opsional)
+Next payment date (optional)	Tanggal pembayaran berikutnya (opsional)
+Date they will pay you (optional)	Tanggal mereka akan membayar (opsional)
+Add the next payment to my to-do list	Tambahkan pembayaran berikutnya ke daftar tugas saya
+Add collecting this to my to-do list	Tambahkan penagihan ini ke daftar tugas saya
+the person's name	nama orangnya
+Repay {0}	Pengembalian ke {0}
+Edit repayment	Ubah pengembalian
+Edit money received	Ubah uang diterima
+{0} of {1} done	{0} dari {1} selesai
+Nothing yet. Add things like "Pay electricity bill" or "Return money to Imran".	Belum ada apa-apa. Tambahkan misalnya "Bayar listrik" atau "Kembalikan uang ke Budi".
+{0} unfinished from last month	{0} belum selesai dari bulan lalu
+Move here	Pindahkan ke sini
+Add to-do	Tambah tugas
+Edit to-do	Ubah tugas
+What needs doing?	Apa yang perlu dilakukan?
+e.g. Pay electricity bill	mis. Bayar listrik
+Due date (optional)	Batas waktu (opsional)
+Monthly budgets	Anggaran bulanan
+Tap a category to set its monthly limit. You'll be warned at 80% and when you go over.	Ketuk kategori untuk mengatur batas bulanannya. Anda akan diingatkan pada 80% dan saat melewati batas.
+No limit	Tanpa batas
+New category	Kategori baru
+Edit category	Ubah kategori
+Name	Nama
+Emoji icon	Ikon emoji
+Monthly budget (Rs, 0 = no limit)	Anggaran bulanan (Rs, 0 = tanpa batas)
+a name	nama
+Your name	Nama Anda
+Monthly salary (take-home, Rs)	Gaji bulanan (bersih, Rs)
+Salary day of month (1-28)	Tanggal gajian (1-28)
+Monthly savings target (Rs, optional)	Target tabungan bulanan (Rs, opsional)
+Start	Mulai
+Salary day must be 1 to 28	Tanggal gajian harus 1 sampai 28
+Version {0}	Versi {0}
+A simple, private budget planner for salaried people. All your data stays on this phone. No account, no internet needed.	Perencana anggaran yang sederhana dan pribadi untuk karyawan bergaji. Semua data tersimpan di ponsel ini. Tanpa akun, tanpa internet.
+Credits	Kredit
+Chat on WhatsApp	Chat di WhatsApp
+WhatsApp isn't installed	WhatsApp belum terpasang
+About	Tentang
+Plan for {0}	Rencana {0}
+Edit ›	Ubah ›
+Plan next month's expenses before your salary arrives: bills, groceries, fees, and anything else.	Rencanakan pengeluaran bulan depan sebelum gajian: tagihan, belanja dapur, uang sekolah, dan lainnya.
+Income	Pemasukan
+Planned	Direncanakan
+Left over	Sisa
+ (this month)	 (bulan ini)
+ (next month)	 (bulan depan)
+Expected income	Perkiraan pemasukan
+Planned expenses	Rencana pengeluaran
+Savings target	Target tabungan
+Short by	Kurang
+Your plan is more than your income. Reduce some items or the savings target.	Rencana Anda melebihi pemasukan. Kurangi beberapa item atau target tabungan.
+Income = your monthly salary. Extra income added for this month is included automatically.	Pemasukan = gaji bulanan Anda. Pemasukan tambahan bulan ini otomatis dihitung.
+Quick fill	Isi cepat
+Add my bills	Tambahkan tagihan saya
+Copy last plan	Salin rencana terakhir
+Use {0} spending	Pakai pengeluaran {0}
+Planned items	Item rencana
+No items yet. Use Quick fill or tap + Add.	Belum ada item. Gunakan Isi cepat atau ketuk + Tambah.
+spent {0} / {1}	terpakai {0} / {1}
+Turn plan into budgets	Jadikan rencana sebagai anggaran
+Set each category's monthly budget to its planned total, so you get warnings at 80% and when you go over.	Atur anggaran bulanan tiap kategori sesuai rencana, agar Anda diingatkan pada 80% dan saat melewati batas.
+Use this plan as my budgets	Pakai rencana ini sebagai anggaran
+Expense plan	Rencana pengeluaran
+Add to {0} plan	Tambahkan ke rencana {0}
+Edit planned item	Ubah item rencana
+What for?	Untuk apa?
+e.g. Monthly groceries	mis. Belanja bulanan
+what it's for	keperluannya
+No new bills to add (add them in More → Recurring bills)	Tidak ada tagihan baru (tambahkan di Lainnya → Tagihan rutin)
+Added {0} item{1}	{0} item ditambahkan
+No plan for {0}	Tidak ada rencana untuk {0}
+Copied {0} item{1}	{0} item disalin
+No spending recorded in {0}	Tidak ada pengeluaran di {0}
+Added {0} categor{1} (rounded up to the nearest {2})	{0} kategori ditambahkan (dibulatkan ke atas per {2})
+Set category budgets from the {0} plan? Categories that aren't in the plan keep their current budget.	Atur anggaran kategori dari rencana {0}? Kategori di luar rencana tetap memakai anggaran saat ini.
+Budgets updated for {0} categor{1}	Anggaran {0} kategori diperbarui
+today	hari ini
+in {0} day{1}	dalam {0} hari
+{0} {1} due {2}	{0} {1} jatuh tempo {2}
+{0} payment {1} due {2}	Pembayaran {0} {1} jatuh tempo {2}
+Repay {0} {1} {2}	Kembalikan ke {0} {1} {2}
+Repay {0} {1}	Kembalikan ke {0} {1}
+{0} is due to pay you back {1} {2}	{0} harus membayar Anda {1} {2}
+To-do: {0}	Tugas: {0}
+{0} reminders today	{0} pengingat hari ini
+Bill & payment reminders	Pengingat tagihan & pembayaran
+Income {0}	Pemasukan {0}
+Payday in {0} day{1} ({2})	Gajian {0} hari lagi ({2})
+Remaining this month	Sisa bulan ini
+after expenses, loan payments and savings	setelah pengeluaran, pinjaman, dan tabungan
+Spent	Terpakai
+Saved	Ditabung
+{0}% of income used	{0}% pemasukan terpakai
+Day {0} of {1}	Hari {0} dari {1}
+{0} / day	{0} / hari
+Safe to spend each day until payday	Aman dibelanjakan per hari sampai gajian
+Reports ›	Laporan ›
+Recent expenses	Pengeluaran terbaru
+See all ›	Lihat semua ›
+Expense	Biaya
+Loan	Pinjaman
+Bill	Tagihan
+Uncategorised	Tanpa kategori
+To-do this month	Tugas bulan ini
+Nothing planned. Add reminders like bills to pay or money to return.	Belum ada rencana. Tambahkan pengingat seperti tagihan atau uang yang harus dikembalikan.
+See all {0} ›	Lihat semua {0} ›
+Details ›	Detail ›
+Loans to pay	Utang yang harus dibayar
+Loans to receive	Piutang yang akan diterima
+All ›	Semua ›
+Total you owe	Total utang Anda
+Total others owe you	Total piutang Anda
+Spending by category	Pengeluaran per kategori
+No spending recorded this month.	Belum ada pengeluaran bulan ini.
+Others	Lainnya
+Budgets	Anggaran
+Over budget	Lewat anggaran
+{0}% used	{0}% terpakai
+Upcoming bills	Tagihan mendatang
+Spent in {0}	Terpakai di {0}
+Income in {0}	Pemasukan di {0}
+All	Semua
+No expenses for this month yet. Tap + to add one.	Belum ada pengeluaran bulan ini. Ketuk + untuk menambah.
+Monthly salary	Gaji bulanan
+Counted every month · payday on day {0}	Dihitung tiap bulan · gajian tanggal {0}
+Company projects	Proyek perusahaan
+Every company project you add is counted here as income, in the month of its date.	Setiap proyek yang Anda tambahkan dihitung di sini sebagai pemasukan, pada bulan sesuai tanggalnya.
+{0} project{1} in {2}	{0} proyek di {2}
+Other income	Pemasukan lain
+Bonus, freelance, profit or gifts go here.	Bonus, kerja lepas, keuntungan, atau hadiah dicatat di sini.
+Bank / Debit card	Bank / Kartu debit
+Add expense	Tambah pengeluaran
+Edit expense	Ubah pengeluaran
+Paid with	Dibayar dengan
+e.g. Supermarket	mis. Supermarket
+Amount can't be zero	Jumlah tidak boleh nol
+⚠️ {0} is over budget ({1} of {2})	⚠️ {0} melewati anggaran ({1} dari {2})
+{0}: {1}% of budget used	{0}: {1}% anggaran terpakai
+Add income	Tambah pemasukan
+Edit income	Ubah pemasukan
+Source	Sumber
+Bonus, freelance, profit…	Bonus, kerja lepas, keuntungan…
+Your money set aside	Uang yang Anda sisihkan
+Total savings	Total tabungan
+{0} this month	{0} bulan ini
+ · target {0}	 · target {0}
+This month's target	Target bulan ini
+{0} of {1}	{0} dari {1}
+Set how much you want to save every month.	Atur berapa yang ingin Anda tabung tiap bulan.
++ Add to savings	+ Tambah tabungan
+− Withdraw	− Tarik
+Savings goals	Target tabungan
++ New goal	+ Target baru
+ · by {0}	 · sebelum {0}
+ · no fixed target	 · tanpa target tetap
+Save {0}/month to reach it	Tabung {0}/bulan untuk mencapainya
+Create goals like Emergency fund, Bike or Travel.	Buat target seperti dana darurat, motor, atau liburan.
+Saved per month	Tabungan per bulan
+Recent activity	Aktivitas terbaru
+No savings yet.	Belum ada tabungan.
+Added to {0}	Ditambahkan ke {0}
+Withdrawn from {0}	Ditarik dari {0}
+savings	tabungan
+Monthly savings target	Target tabungan bulanan
+Amount to save each month (Rs)	Jumlah ditabung tiap bulan (Rs)
+Add money	Tambah uang
+Withdraw	Tarik
+Edit goal	Ubah target
+Create a savings goal first	Buat target tabungan dulu
+Edit entry	Ubah catatan
+Add to savings	Tambah tabungan
+Withdraw from savings	Tarik dari tabungan
+Goal	Target
+New savings goal	Target tabungan baru
+Goal name	Nama target
+e.g. New bike	mis. Motor baru
+Target amount (Rs, optional)	Jumlah target (Rs, opsional)
+Amount you'll add each month (Rs, optional)	Jumlah yang ditambahkan tiap bulan (Rs, opsional)
+Example: a laptop for 150,000 at 10,000 a month takes 15 months.	Contoh: laptop seharga 150,000 dengan 10,000 per bulan butuh 15 bulan.
+{0}/month · {1} month{2} left ({3})	{0}/bulan · {1} bulan lagi ({3})
+Target date (optional)	Tanggal target (opsional)
+a goal name	nama target
+Where your money goes	Ke mana uang Anda pergi
+Net for {0}	Selisih {0}
+Income {0} · Spent {1}	Pemasukan {0} · Terpakai {1}
+Category details	Rincian kategori
+No data for this month.	Tidak ada data untuk bulan ini.
+{0}% of spending	{0}% dari pengeluaran
+{0} vs last month	{0} dibanding bulan lalu
+new this month	baru bulan ini
+Last 6 months	6 bulan terakhir
+Spent {0}	Terpakai {0}
+Saved {0}	Ditabung {0}
+Export	Ekspor
+Save all your expenses as a CSV file you can open in Excel or Google Sheets.	Simpan semua pengeluaran dalam file CSV yang bisa dibuka di Excel atau Google Sheets.
+Export expenses to Excel (CSV)	Ekspor pengeluaran ke Excel (CSV)
+Yesterday	Kemarin
+Later	Nanti
++ Add spending	+ Tambah belanja
+Email	Email
+Contact us from More → About: chat on WhatsApp or send an email.	Kontak di Lainnya → Tentang: chat di WhatsApp atau email.
+Fixed: the keyboard no longer closes by itself during the first setup.	Diperbaiki: keyboard tidak lagi tertutup sendiri saat penyiapan pertama.

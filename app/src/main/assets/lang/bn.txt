@@ -1,0 +1,515 @@
+Use the app in 10 languages: English, Urdu, Hindi, Arabic, Spanish, French, Portuguese, Indonesian, Turkish and Bengali (More → Language).	অ্যাপটি ১০টি ভাষায় ব্যবহার করুন: ইংরেজি, উর্দু, হিন্দি, আরবি, স্প্যানিশ, ফরাসি, পর্তুগিজ, ইন্দোনেশীয়, তুর্কি ও বাংলা (আরও → ভাষা)।
+Choose your own currency (More → Currency). Only the sign changes; your amounts stay the same.	আপনার মুদ্রা বেছে নিন (আরও → মুদ্রা)। শুধু চিহ্ন বদলায়; আপনার টাকার অঙ্ক একই থাকে।
+Amounts can have cents, like 4.50, in currencies that use them.	যেসব মুদ্রায় পয়সা বা সেন্ট আছে, সেখানে 4.50 এর মতো অঙ্ক লেখা যায়।
+New app icon.	অ্যাপের নতুন আইকন।
+Choose your language	আপনার ভাষা বেছে নিন
+You can change it later in More	পরে "আরও" থেকে বদলাতে পারবেন
+Next	পরবর্তী
+Choose your currency	আপনার মুদ্রা বেছে নিন
+Amounts will show this sign	টাকার অঙ্কে এই চিহ্ন দেখা যাবে
+Search country or currency	দেশ বা মুদ্রা খুঁজুন
+Your monthly salary	আপনার মাসিক বেতন
+Language	ভাষা
+Currency	মুদ্রা
+Only the sign changes. Your amounts stay the same.	শুধু চিহ্ন বদলায়। আপনার টাকার অঙ্ক একই থাকে।
+{0} will show as {1}	{0} দেখাবে {1}
+No currency found	কোনো মুদ্রা পাওয়া যায়নি
+Mobile wallet	মোবাইল ওয়ালেট
+Hello!	স্বাগতম!
+Hello, {0}	হ্যালো, {0}
+Coffee	কফি
+Bus fare	বাস ভাড়া
+Fuel	জ্বালানি
+Mobile top-up	মোবাইল রিচার্জ
+Choose an icon	আইকন বেছে নিন
+Another emoji	অন্য ইমোজি
+Payment method	পরিশোধের মাধ্যম
+First payment	প্রথম পরিশোধ
+Next payment	পরের পরিশোধ
+Monthly amount	মাসিক পরিমাণ
+Target date	লক্ষ্যের তারিখ
+Relation	সম্পর্ক
+Monthly installment	মাসিক কিস্তি
+Note	নোট
+Mark paid	পরিশোধিত
+{0} day{1} left	{0} দিন বাকি
+Only for this payment. The bill keeps its usual amount.	শুধু এই পরিশোধের জন্য। বিলের সাধারণ পরিমাণ একই থাকবে।
+One-tap expense	এক ট্যাপে খরচ
+Tap a button to save the expense. Hold it to change the amount.	খরচ সেভ করতে বোতামে ট্যাপ করুন। পরিমাণ বদলাতে চেপে ধরে রাখুন।
+Spent today	আজকের খরচ
+New button	নতুন বোতাম
+Edit button	বোতাম বদলান
+Which button do you want to change?	কোন বোতামটি বদলাতে চান?
+{0} · {1} added ✓	{0} · {1} যোগ হয়েছে ✓
+Undo	ফিরিয়ে নিন
+Only for this expense. The button keeps its own amount.	শুধু এই খরচের জন্য। বোতামের পরিমাণ একই থাকবে।
+e.g. Tea	যেমন চা
+Tea	চা
+Meal	খাবার
+Fare	ভাড়া
+Petrol	পেট্রল
+Mobile load	মোবাইল রিচার্জ
+Backup	ব্যাকআপ
+Save a backup file of all your data to your phone.	আপনার সব ডেটার ব্যাকআপ ফাইল ফোনে সেভ করুন।
+Last backup: {0}	শেষ ব্যাকআপ: {0}
+Create backup file	ব্যাকআপ ফাইল তৈরি করুন
+Restore	পুনরুদ্ধার
+Load a backup file. This replaces all data currently in the app.	ব্যাকআপ ফাইল লোড করে। অ্যাপের বর্তমান সব ডেটা এর বদলে মুছে যাবে।
+Restore from backup	ব্যাকআপ থেকে পুনরুদ্ধার
+Export to Excel	Excel-এ নিন
+All expenses as a CSV file that opens in Excel or Google Sheets.	সব খরচ একটি CSV ফাইলে, যা Excel বা Google Sheets-এ খোলে।
+Export expenses (CSV)	খরচ এক্সপোর্ট করুন (CSV)
+Backup & restore	ব্যাকআপ ও পুনরুদ্ধার
+Backup saved	ব্যাকআপ সেভ হয়েছে
+Expenses exported	খরচ এক্সপোর্ট হয়েছে
+This is not a Budget App backup file	এটি Budget App-এর ব্যাকআপ ফাইল নয়
+Restore backup?	ব্যাকআপ পুনরুদ্ধার করবেন?
+This replaces all current data with the backup from {0}.	বর্তমান সব ডেটার জায়গায় {0} তারিখের ব্যাকআপ আসবে।
+Backup restored	ব্যাকআপ পুনরুদ্ধার হয়েছে
+Restore failed: {0}	পুনরুদ্ধার ব্যর্থ: {0}
+Cancel	বাতিল
+Something went wrong: {0}	কিছু ভুল হয়েছে: {0}
+Water	পানি
+Change or remove PIN	PIN বদলান বা সরান
+Set app PIN	অ্যাপের PIN দিন
+The app will ask for this PIN when you open it. If you forget it, you'll need to clear the app's data, so keep a backup.	অ্যাপ খোলার সময় এই PIN চাইবে। ভুলে গেলে অ্যাপের ডেটা মুছতে হবে, তাই একটি ব্যাকআপ রাখুন।
+New PIN (4-8 digits)	নতুন PIN (4-8 সংখ্যা)
+Repeat PIN	PIN আবার লিখুন
+Remove PIN	PIN সরান
+PIN removed	PIN সরানো হয়েছে
+PIN must be 4 to 8 digits	PIN 4 থেকে 8 সংখ্যার হতে হবে
+PINs don't match	PIN মেলেনি
+PIN set	PIN দেওয়া হয়েছে
+Credit card bill	ক্রেডিট কার্ডের বিল
+Credit card spending	ক্রেডিট কার্ডের খরচ
+Credit card	ক্রেডিট কার্ড
+Card	কার্ড
+{0} balance	{0} এর বকেয়া
+{0} balance reduced	{0} এর বকেয়া কমেছে
+Which card did you pay?	কোন কার্ডের টাকা দিয়েছেন?
+None	কোনোটি নয়
+What's new in v{0}	v{0} এ নতুন
+OK	ঠিক আছে
+What's new	নতুন কী আছে
+Groceries	বাজার
+Rent	বাসা ভাড়া
+Electricity	বিদ্যুৎ
+Gas	গ্যাস
+WiFi / Internet	WiFi / ইন্টারনেট
+Fuel / Transport	জ্বালানি / যাতায়াত
+Mobile	মোবাইল
+Food & Dining	খাওয়াদাওয়া
+Health	স্বাস্থ্য
+Education	শিক্ষা
+Family support	পরিবারের সহায়তা
+Shopping	কেনাকাটা
+Other	অন্যান্য
+Emergency fund	জরুরি তহবিল
+Not set	ঠিক করা হয়নি
+Clear	মুছুন
+Type the description	বিবরণ লিখুন
+Save	সেভ করুন
+Delete	মুছে ফেলুন
+Delete this item?	এটি মুছে ফেলবেন?
+Please enter a valid amount	সঠিক পরিমাণ লিখুন
+Please enter {0}	{0} লিখুন
+Yes	হ্যাঁ
+No	না
+Not Paid	অপরিশোধিত
+Paid	পরিশোধিত
+New website	নতুন ওয়েবসাইট
+Website redesign	ওয়েবসাইট নতুন ডিজাইন
+Website migration	ওয়েবসাইট স্থানান্তর
+Website fix	ওয়েবসাইট মেরামত
+Website maintenance	ওয়েবসাইট রক্ষণাবেক্ষণ
+Total ({0} project{1})	মোট ({0}টি প্রকল্প)
+Company work this month	এই মাসের কোম্পানির কাজ
+Open ›	খুলুন ›
+Total	মোট
++ Project	+ প্রকল্প
+Companies	কোম্পানি
++ Company	+ কোম্পানি
+Add the company you make websites for, then add its projects.	যে কোম্পানির ওয়েবসাইট বানান সেটি যোগ করুন, তারপর তার প্রকল্প যোগ করুন।
+Not Paid {0}	অপরিশোধিত {0}
+All clear	সব পরিশোধিত
+{0} project{1} · {2}	{0}টি প্রকল্প · {2}
+Projects in {0}	{0} এর প্রকল্প
+No projects added for this month.	এই মাসে কোনো প্রকল্প যোগ হয়নি।
+📄 PDF report	📄 PDF রিপোর্ট
+Company work	কোম্পানির কাজ
+Projects	প্রকল্প
+No projects yet.	এখনও কোনো প্রকল্প নেই।
+Edit	বদলান
+Website project	ওয়েবসাইট প্রকল্প
+Mark as {0}	{0} চিহ্ন দিন
+Edit project	প্রকল্প বদলান
+Project	প্রকল্প
+New company	নতুন কোম্পানি
+Edit company	কোম্পানি বদলান
+Company name	কোম্পানির নাম
+the company name	কোম্পানির নাম
+Add a company first	আগে একটি কোম্পানি যোগ করুন
+Add project	প্রকল্প যোগ করুন
+Company	কোম্পানি
+Website / project	ওয়েবসাইট / প্রকল্প
+e.g. abcstore.com	যেমন abcstore.com
+Description	বিবরণ
+Amount (Rs)	পরিমাণ (Rs)
+Date	তারিখ
+Status	অবস্থা
+the website or project name	ওয়েবসাইট বা প্রকল্পের নাম
+{0} added to income	{0} আয়ে যোগ হয়েছে
+All companies	সব কোম্পানি
+PDF report	PDF রিপোর্ট
+From	শুরু
+To	শেষ
+Create PDF	PDF তৈরি করুন
+'To' must be after 'From'	'শেষ' তারিখ 'শুরু' তারিখের পরে হতে হবে
+Couldn't create PDF: {0}	PDF তৈরি করা যায়নি: {0}
+PDF ready	PDF তৈরি
+Send on WhatsApp	WhatsApp-এ পাঠান
+Open	খুলুন
+No PDF viewer found	PDF দেখার অ্যাপ পাওয়া যায়নি
+Share / Save	শেয়ার / সেভ
+Share PDF	PDF শেয়ার করুন
+WhatsApp isn't installed. Choose an app to share.	WhatsApp ইনস্টল নেই। শেয়ার করতে একটি অ্যাপ বেছে নিন।
+Home	হোম
+Expenses	খরচ
+Savings	সঞ্চয়
+Reports	রিপোর্ট
+More	আরও
+Enter your PIN	আপনার PIN লিখুন
+Unlock	খুলুন
+Wrong PIN	ভুল PIN
+App design by Muhammad Shakeel	অ্যাপ ডিজাইন: Muhammad Shakeel
+Bills, cards, loans and settings	বিল, কার্ড, ধার ও সেটিংস
+Recurring bills	নিয়মিত বিল
+Credit cards	ক্রেডিট কার্ড
+Loans (per person)	ধার (ব্যক্তি অনুযায়ী)
+To-do list	কাজের তালিকা
+Next month expense plan	আগামী মাসের খরচের পরিকল্পনা
+Company work & PDF reports	কোম্পানির কাজ ও PDF রিপোর্ট
+Categories & budgets	ক্যাটাগরি ও বাজেট
+Salary & profile	বেতন ও প্রোফাইল
+Backup, restore & export	ব্যাকআপ, পুনরুদ্ধার ও এক্সপোর্ট
+App lock (PIN)	অ্যাপ লক (PIN)
+Check for updates	আপডেট দেখুন
+About Budget App	Budget App সম্পর্কে
+Budget App v{0}	Budget App v{0}
+Overdue	সময় পেরিয়ে গেছে
+Today	আজ
+{0} day{1}	{0} দিন
+Paid · next due {0}	পরিশোধিত · পরের তারিখ {0}
+Mark as not paid	অপরিশোধিত চিহ্ন দিন
+Edit bill	বিল বদলান
+Mark as paid (adds an expense)	পরিশোধিত চিহ্ন দিন (খরচ যোগ হবে)
+Cash	নগদ
+{0} paid · expense added	{0} পরিশোধিত · খরচ যোগ হয়েছে
+Monthly bills	মাসিক বিল
+Total {0}	মোট {0}
+Add Electric, Gas, Water, WiFi, rent, school fees or subscriptions. You'll get a reminder before each due date.	বিদ্যুৎ, গ্যাস, পানি, WiFi, ভাড়া, স্কুলের বেতন বা সাবস্ক্রিপশন যোগ করুন। প্রতিটি শেষ তারিখের আগে মনে করিয়ে দেওয়া হবে।
+Quick add	দ্রুত যোগ
++ Add	+ যোগ করুন
+Electric	বিদ্যুৎ
+WiFi	WiFi
+Add {0} bill	{0} বিল যোগ করুন
+Add bill	বিল যোগ করুন
+Bill name	বিলের নাম
+e.g. Electricity	যেমন বিদ্যুৎ
+Usual amount (Rs)	সাধারণ পরিমাণ (Rs)
+Due day of month (1-31)	শেষ তারিখের দিন (1-31)
+Due month	পরিশোধের মাস
+Pick the month you have to pay in. For example, December's bill due on 3 January: day 3, month January. After you mark it paid, it moves to the next month.	যে মাসে টাকা দিতে হবে সেটি বেছে নিন। যেমন ডিসেম্বরের বিল যা 3 জানুয়ারির মধ্যে দিতে হবে: দিন 3, মাস জানুয়ারি। পরিশোধিত চিহ্ন দিলে এটি পরের মাসে চলে যায়।
+Category	ক্যাটাগরি
+a bill name	বিলের নাম
+Due day must be 1 to 31	দিন 1 থেকে 31 এর মধ্যে হতে হবে
+Limit {0}	সীমা {0}
+Outstanding balance	বকেয়া
+{0}% of limit used	সীমার {0}% ব্যবহার হয়েছে
+Available {0}	বাকি আছে {0}
+Payment due	শেষ তারিখ
+Minimum due	সর্বনিম্ন পরিশোধ
+Pay in full	পুরো পরিশোধ
+Record a payment to the card	কার্ডের পরিশোধ লিখুন
+Add a card purchase	কার্ডের খরচ যোগ করুন
+Edit card	কার্ড বদলান
+Choose this card under "Paid with"	"যেভাবে পরিশোধ" এ এই কার্ড বেছে নিন
+Add your credit card to track its outstanding balance, limit and payment due date. Spending on the card, and its current balance, also goes to Expenses.	বকেয়া, সীমা ও শেষ তারিখ দেখতে আপনার ক্রেডিট কার্ড যোগ করুন। কার্ডের খরচ ও বর্তমান বকেয়া খরচেও যোগ হয়।
++ Add credit card	+ ক্রেডিট কার্ড যোগ করুন
+Recent spending	সাম্প্রতিক খরচ
+No spending on this card yet. Everything you add here also goes to Expenses.	এই কার্ডে এখনও কোনো খরচ নেই। এখানে যা যোগ করবেন তা খরচেও যোগ হবে।
+Payments made	করা পরিশোধ
++ Pay bill	+ বিল দিন
+No bill payments yet.	এখনও কোনো পরিশোধ নেই।
+Payment	পরিশোধ
+Add credit card	ক্রেডিট কার্ড যোগ করুন
+Card name	কার্ডের নাম
+e.g. My Visa	যেমন আমার Visa
+Last 4 digits (optional)	শেষ 4 সংখ্যা (ঐচ্ছিক)
+Credit limit (Rs)	ক্রেডিট সীমা (Rs)
+Payment due day of month	মাসের পরিশোধের দিন
+Minimum payment %	সর্বনিম্ন পরিশোধ %
+Current outstanding balance (Rs)	এখনকার বকেয়া (Rs)
+This balance is added to Expenses as Credit card spending.	এই বকেয়া ক্রেডিট কার্ডের খরচ হিসেবে খরচে যোগ হয়।
+a card name	কার্ডের নাম
+Pay {0}	{0} এর টাকা দিন
+Edit payment	পরিশোধ বদলান
+Amount paid (Rs)	পরিশোধ করা পরিমাণ (Rs)
+Note (optional)	নোট (ঐচ্ছিক)
+Also count this payment as an expense	এই পরিশোধকে খরচ হিসেবেও গণনা করুন
+Your card spending is already in Expenses, so leave this off to avoid counting it twice.	কার্ডের খরচ আগে থেকেই খরচে আছে, তাই এটি বন্ধ রাখুন যেন দুবার গণনা না হয়।
+{0} bill	{0} বিল
+Bank	ব্যাংক
+{0} of {1} paid	{1} এর মধ্যে {0} পরিশোধিত
+{0} of {1} received	{1} এর মধ্যে {0} পাওয়া গেছে
+ · fully paid ✓	 · পুরো পরিশোধিত ✓
+ · fully received ✓	 · পুরো পাওয়া গেছে ✓
+ · next {0} on {1}	 · পরের {0}, তারিখ {1}
+ · next on {0}	 · পরের তারিখ {0}
+ · {0}/month	 · {0}/মাস
+Record a repayment	ফেরত দেওয়া লিখুন
+Add payment to to-do list	পরিশোধ কাজের তালিকায় যোগ করুন
+See repayments	ফেরত দেওয়া দেখুন
+Edit loan	ধার বদলান
+Record money received	পাওয়া টাকা লিখুন
+Add to to-do list	কাজের তালিকায় যোগ করুন
+See money received	পাওয়া টাকা দেখুন
+Repay {0} to {1}	{1} কে {0} ফেরত দিন
+Collect {0} from {1}	{1} এর কাছ থেকে {0} নিন
+This loan is fully paid	এই ধার পুরো শোধ হয়েছে
+This loan is fully received	এই ধার পুরো ফেরত পাওয়া গেছে
+To-do	কাজ
+Due date	শেষ তারিখ
+Add	যোগ করুন
+a title	শিরোনাম
+Added to {0} to-do list	{0} এর কাজে যোগ হয়েছে
+No repayments yet	এখনও কিছু ফেরত দেওয়া হয়নি
+Nothing received yet	এখনও কিছু পাওয়া যায়নি
+Repayments to {0}	{0} কে ফেরত
+Received from {0}	{0} এর কাছ থেকে পাওয়া
+Close	বন্ধ করুন
++ Money I borrowed	+ আমি ধার নিয়েছি
++ Money someone borrowed from me	+ আমি ধার দিয়েছি
+You owe	আপনাকে দিতে হবে
+Add money you borrowed from a friend, relative, or a salary advance from your office, and track repayments per person.	বন্ধু, আত্মীয় বা অফিস থেকে নেওয়া ধার যোগ করুন এবং প্রত্যেকের ফেরতের হিসাব রাখুন।
+Repayments are counted as money going out in the month you pay them.	যে মাসে ফেরত দেন, সেই মাসে তা খরচ হওয়া টাকা হিসেবে গণনা হয়।
+Others owe you	আপনি পাবেন
+Add money someone borrowed from you, and track what they pay back.	কাউকে দেওয়া টাকা যোগ করুন এবং কত ফেরত পেলেন তার হিসাব রাখুন।
+This is a record only. It doesn't change your income, expenses or remaining money.	এটি শুধু একটি হিসাব। এতে আপনার আয়, খরচ বা বাকি টাকা বদলায় না।
+Loans	ধার
+Add loan	ধার যোগ করুন
+I borrowed money	আমি ধার নিয়েছি
+Someone borrowed from me	আমি ধার দিয়েছি
+Money you borrowed	আপনার নেওয়া ধার
+Money someone borrowed from you	আপনার দেওয়া ধার
+Person / lender	ব্যক্তি / যিনি ধার দিয়েছেন
+Who borrowed from you?	কে ধার নিয়েছে?
+e.g. Imran	যেমন রহিম
+Relation (optional)	সম্পর্ক (ঐচ্ছিক)
+friend, brother, office…	বন্ধু, ভাই, অফিস…
+friend, brother, colleague…	বন্ধু, ভাই, সহকর্মী…
+Total amount borrowed (Rs)	মোট নেওয়া ধার (Rs)
+Total amount you gave (Rs)	মোট দেওয়া ধার (Rs)
+Monthly installment (Rs, optional)	মাসিক কিস্তি (Rs, ঐচ্ছিক)
+Next payment date (optional)	পরের পরিশোধের তারিখ (ঐচ্ছিক)
+Date they will pay you (optional)	কবে ফেরত দেবে (ঐচ্ছিক)
+Add the next payment to my to-do list	পরের পরিশোধ আমার কাজের তালিকায় যোগ করুন
+Add collecting this to my to-do list	এই আদায় আমার কাজের তালিকায় যোগ করুন
+the person's name	ব্যক্তির নাম
+Repay {0}	{0} কে ফেরত
+Edit repayment	ফেরত বদলান
+Edit money received	পাওয়া টাকা বদলান
+{0} of {1} done	{1} এর মধ্যে {0}টি শেষ
+Nothing yet. Add things like "Pay electricity bill" or "Return money to Imran".	এখনও কিছু নেই। "বিদ্যুৎ বিল দিন" বা "রহিমের টাকা ফেরত দিন" এর মতো কাজ যোগ করুন।
+{0} unfinished from last month	গত মাসের {0}টি বাকি
+Move here	এখানে আনুন
+Add to-do	কাজ যোগ করুন
+Edit to-do	কাজ বদলান
+What needs doing?	কী করতে হবে?
+e.g. Pay electricity bill	যেমন বিদ্যুৎ বিল দিন
+Due date (optional)	শেষ তারিখ (ঐচ্ছিক)
+Monthly budgets	মাসিক বাজেট
+Tap a category to set its monthly limit. You'll be warned at 80% and when you go over.	মাসিক সীমা ঠিক করতে ক্যাটাগরিতে ট্যাপ করুন। 80% হলে এবং সীমা পেরোলে সতর্ক করা হবে।
+No limit	সীমা নেই
+New category	নতুন ক্যাটাগরি
+Edit category	ক্যাটাগরি বদলান
+Name	নাম
+Emoji icon	ইমোজি আইকন
+Monthly budget (Rs, 0 = no limit)	মাসিক বাজেট (Rs, 0 = সীমা নেই)
+a name	নাম
+Your name	আপনার নাম
+Monthly salary (take-home, Rs)	মাসিক বেতন (হাতে পাওয়া, Rs)
+Salary day of month (1-28)	বেতনের দিন (1-28)
+Monthly savings target (Rs, optional)	মাসিক সঞ্চয়ের লক্ষ্য (Rs, ঐচ্ছিক)
+Start	শুরু করুন
+Salary day must be 1 to 28	বেতনের দিন 1 থেকে 28 এর মধ্যে হতে হবে
+Version {0}	সংস্করণ {0}
+A simple, private budget planner for salaried people. All your data stays on this phone. No account, no internet needed.	বেতনভোগীদের জন্য সহজ ও ব্যক্তিগত বাজেট অ্যাপ। আপনার সব ডেটা এই ফোনেই থাকে। অ্যাকাউন্ট বা ইন্টারনেট লাগে না।
+Credits	কৃতজ্ঞতা
+Chat on WhatsApp	WhatsApp-এ চ্যাট করুন
+WhatsApp isn't installed	WhatsApp ইনস্টল নেই
+About	অ্যাপ সম্পর্কে
+Plan for {0}	{0} এর পরিকল্পনা
+Edit ›	বদলান ›
+Plan next month's expenses before your salary arrives: bills, groceries, fees, and anything else.	বেতনের আগে আগামী মাসের খরচের পরিকল্পনা করুন: বিল, বাজার, ফি ও বাকি সব।
+Income	আয়
+Planned	পরিকল্পিত
+Left over	থাকবে
+ (this month)	 (এই মাস)
+ (next month)	 (আগামী মাস)
+Expected income	সম্ভাব্য আয়
+Planned expenses	পরিকল্পিত খরচ
+Savings target	সঞ্চয়ের লক্ষ্য
+Short by	কম পড়ছে
+Your plan is more than your income. Reduce some items or the savings target.	আপনার পরিকল্পনা আয়ের চেয়ে বেশি। কিছু খরচ বা সঞ্চয়ের লক্ষ্য কমান।
+Income = your monthly salary. Extra income added for this month is included automatically.	আয় = আপনার মাসিক বেতন। এই মাসের বাড়তি আয় নিজে থেকেই যোগ হয়।
+Quick fill	দ্রুত পূরণ
+Add my bills	আমার বিল যোগ করুন
+Copy last plan	আগের পরিকল্পনা কপি করুন
+Use {0} spending	{0} এর খরচ নিন
+Planned items	পরিকল্পনার খরচ
+No items yet. Use Quick fill or tap + Add.	এখনও কিছু নেই। দ্রুত পূরণ ব্যবহার করুন বা + যোগ করুন চাপুন।
+spent {0} / {1}	খরচ {0} / {1}
+Turn plan into budgets	পরিকল্পনাকে বাজেট বানান
+Set each category's monthly budget to its planned total, so you get warnings at 80% and when you go over.	পরিকল্পনা অনুযায়ী প্রতিটি ক্যাটাগরির মাসিক বাজেট ঠিক করে, যাতে 80% হলে এবং সীমা পেরোলে সতর্ক করা যায়।
+Use this plan as my budgets	এই পরিকল্পনাকে আমার বাজেট করুন
+Expense plan	খরচের পরিকল্পনা
+Add to {0} plan	{0} এর পরিকল্পনায় যোগ করুন
+Edit planned item	পরিকল্পনার খরচ বদলান
+What for?	কীসের জন্য?
+e.g. Monthly groceries	যেমন মাসের বাজার
+what it's for	কীসের জন্য
+No new bills to add (add them in More → Recurring bills)	যোগ করার মতো নতুন বিল নেই (আরও → নিয়মিত বিল থেকে যোগ করুন)
+Added {0} item{1}	{0}টি যোগ হয়েছে
+No plan for {0}	{0} এর কোনো পরিকল্পনা নেই
+Copied {0} item{1}	{0}টি কপি হয়েছে
+No spending recorded in {0}	{0} এ কোনো খরচ লেখা নেই
+Added {0} categor{1} (rounded up to the nearest {2})	{0}টি ক্যাটাগরি যোগ হয়েছে ({2} পর্যন্ত উপরে পূর্ণ করা)
+Set category budgets from the {0} plan? Categories that aren't in the plan keep their current budget.	{0} এর পরিকল্পনা থেকে ক্যাটাগরির বাজেট ঠিক করবেন? যেগুলো পরিকল্পনায় নেই সেগুলোর বাজেট একই থাকবে।
+Budgets updated for {0} categor{1}	{0}টি ক্যাটাগরির বাজেট আপডেট হয়েছে
+today	আজ
+in {0} day{1}	{0} দিনে
+{0} {1} due {2}	{0} {1}, শেষ তারিখ {2}
+{0} payment {1} due {2}	{0} পরিশোধ {1}, শেষ তারিখ {2}
+Repay {0} {1} {2}	{0} কে {1} ফেরত দিন {2}
+Repay {0} {1}	{0} কে {1} ফেরত দিন
+{0} is due to pay you back {1} {2}	{0} আপনাকে {1} দেবে {2}
+To-do: {0}	কাজ: {0}
+{0} reminders today	আজ {0}টি মনে করানোর বিষয়
+Bill & payment reminders	বিল ও পরিশোধ মনে করানো
+Income {0}	আয় {0}
+Payday in {0} day{1} ({2})	বেতন {0} দিনে ({2})
+Remaining this month	এই মাসে বাকি
+after expenses, loan payments and savings	খরচ, ধার ও সঞ্চয়ের পরে
+Spent	খরচ
+Saved	সঞ্চয়
+{0}% of income used	আয়ের {0}% ব্যবহার হয়েছে
+Day {0} of {1}	দিন {0} / {1}
+{0} / day	{0} / দিন
+Safe to spend each day until payday	বেতন পর্যন্ত প্রতিদিন এত খরচ করতে পারেন
+Reports ›	রিপোর্ট ›
+Recent expenses	সাম্প্রতিক খরচ
+See all ›	সব দেখুন ›
+Expense	খরচ
+Loan	ধার
+Bill	বিল
+Uncategorised	ক্যাটাগরি ছাড়া
+To-do this month	এই মাসের কাজ
+Nothing planned. Add reminders like bills to pay or money to return.	কিছু ঠিক করা নেই। বিল দেওয়া বা টাকা ফেরত দেওয়ার মতো কাজ যোগ করুন।
+See all {0} ›	সব {0}টি দেখুন ›
+Details ›	বিস্তারিত ›
+Loans to pay	শোধ করার ধার
+Loans to receive	ফেরত পাওয়ার ধার
+All ›	সব ›
+Total you owe	মোট আপনাকে দিতে হবে
+Total others owe you	মোট আপনি পাবেন
+Spending by category	ক্যাটাগরি অনুযায়ী খরচ
+No spending recorded this month.	এই মাসে কোনো খরচ নেই।
+Others	বাকি সব
+Budgets	বাজেট
+Over budget	বাজেটের বেশি
+{0}% used	{0}% ব্যবহার হয়েছে
+Upcoming bills	সামনের বিল
+Spent in {0}	{0} এর খরচ
+Income in {0}	{0} এর আয়
+All	সব
+No expenses for this month yet. Tap + to add one.	এই মাসে এখনও কোনো খরচ নেই। যোগ করতে + চাপুন।
+Monthly salary	মাসিক বেতন
+Counted every month · payday on day {0}	প্রতি মাসে গণনা হয় · বেতনের দিন {0}
+Company projects	কোম্পানির প্রকল্প
+Every company project you add is counted here as income, in the month of its date.	আপনার যোগ করা প্রতিটি প্রকল্প তার তারিখের মাসে এখানে আয় হিসেবে গণনা হয়।
+{0} project{1} in {2}	{0}টি প্রকল্প, {2}
+Other income	অন্য আয়
+Bonus, freelance, profit or gifts go here.	বোনাস, ফ্রিল্যান্স, লাভ বা উপহার এখানে লিখুন।
+Bank / Debit card	ব্যাংক / ডেবিট কার্ড
+Add expense	খরচ যোগ করুন
+Edit expense	খরচ বদলান
+Paid with	যেভাবে পরিশোধ
+e.g. Supermarket	যেমন সুপারমার্কেট
+Amount can't be zero	পরিমাণ শূন্য হতে পারে না
+⚠️ {0} is over budget ({1} of {2})	⚠️ {0} বাজেট ছাড়িয়েছে ({2} এর মধ্যে {1})
+{0}: {1}% of budget used	{0}: বাজেটের {1}% ব্যবহার হয়েছে
+Add income	আয় যোগ করুন
+Edit income	আয় বদলান
+Source	উৎস
+Bonus, freelance, profit…	বোনাস, ফ্রিল্যান্স, লাভ…
+Your money set aside	যে টাকা আপনি সরিয়ে রাখেন
+Total savings	মোট সঞ্চয়
+{0} this month	এই মাসে {0}
+ · target {0}	 · লক্ষ্য {0}
+This month's target	এই মাসের লক্ষ্য
+{0} of {1}	{1} এর মধ্যে {0}
+Set how much you want to save every month.	প্রতি মাসে কত সঞ্চয় করতে চান তা ঠিক করুন।
++ Add to savings	+ সঞ্চয়ে যোগ করুন
+− Withdraw	− তুলুন
+Savings goals	সঞ্চয়ের লক্ষ্য
++ New goal	+ নতুন লক্ষ্য
+ · by {0}	 · {0} এর মধ্যে
+ · no fixed target	 · নির্দিষ্ট লক্ষ্য নেই
+Save {0}/month to reach it	লক্ষ্যে পৌঁছাতে {0}/মাস সঞ্চয় করুন
+Create goals like Emergency fund, Bike or Travel.	জরুরি তহবিল, মোটরসাইকেল বা ভ্রমণের মতো লক্ষ্য তৈরি করুন।
+Saved per month	মাস অনুযায়ী সঞ্চয়
+Recent activity	সাম্প্রতিক কার্যক্রম
+No savings yet.	এখনও কোনো সঞ্চয় নেই।
+Added to {0}	{0} এ যোগ হয়েছে
+Withdrawn from {0}	{0} থেকে তোলা হয়েছে
+savings	সঞ্চয়
+Monthly savings target	মাসিক সঞ্চয়ের লক্ষ্য
+Amount to save each month (Rs)	প্রতি মাসে সঞ্চয়ের পরিমাণ (Rs)
+Add money	টাকা যোগ করুন
+Withdraw	তুলুন
+Edit goal	লক্ষ্য বদলান
+Create a savings goal first	আগে একটি সঞ্চয়ের লক্ষ্য তৈরি করুন
+Edit entry	এন্ট্রি বদলান
+Add to savings	সঞ্চয়ে যোগ করুন
+Withdraw from savings	সঞ্চয় থেকে তুলুন
+Goal	লক্ষ্য
+New savings goal	নতুন সঞ্চয়ের লক্ষ্য
+Goal name	লক্ষ্যের নাম
+e.g. New bike	যেমন নতুন মোটরসাইকেল
+Target amount (Rs, optional)	লক্ষ্যের পরিমাণ (Rs, ঐচ্ছিক)
+Amount you'll add each month (Rs, optional)	প্রতি মাসে যত যোগ করবেন (Rs, ঐচ্ছিক)
+Example: a laptop for 150,000 at 10,000 a month takes 15 months.	উদাহরণ: 150,000 দামের ল্যাপটপ, মাসে 10,000 করে 15 মাস লাগে।
+{0}/month · {1} month{2} left ({3})	{0}/মাস · {1} মাস বাকি ({3})
+Target date (optional)	লক্ষ্যের তারিখ (ঐচ্ছিক)
+a goal name	লক্ষ্যের নাম
+Where your money goes	আপনার টাকা কোথায় যায়
+Net for {0}	{0} এর নিট
+Income {0} · Spent {1}	আয় {0} · খরচ {1}
+Category details	ক্যাটাগরির বিস্তারিত
+No data for this month.	এই মাসের কোনো ডেটা নেই।
+{0}% of spending	খরচের {0}%
+{0} vs last month	গত মাসের তুলনায় {0}
+new this month	এই মাসে নতুন
+Last 6 months	শেষ 6 মাস
+Spent {0}	খরচ {0}
+Saved {0}	সঞ্চয় {0}
+Export	এক্সপোর্ট
+Save all your expenses as a CSV file you can open in Excel or Google Sheets.	আপনার সব খরচ একটি CSV ফাইলে সেভ করুন, যা Excel বা Google Sheets-এ খোলে।
+Export expenses to Excel (CSV)	খরচ Excel-এ নিন (CSV)
+Yesterday	গতকাল
+Later	পরে
++ Add spending	+ খরচ যোগ করুন
+Email	ইমেইল
+Contact us from More → About: chat on WhatsApp or send an email.	যোগাযোগ: আরও → অ্যাপ সম্পর্কে থেকে WhatsApp চ্যাট বা ইমেইল।
+Fixed: the keyboard no longer closes by itself during the first setup.	ঠিক করা হয়েছে: প্রথম সেটআপের সময় কীবোর্ড আর নিজে থেকে বন্ধ হয় না।

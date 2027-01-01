@@ -1,8 +1,8 @@
 # Budget App
 
-A simple, private, **offline** budget planner for salaried people (Android). All data stays on the phone, with no account and no internet needed. Amounts are in Pakistani Rupees (Rs).
+A simple, private, **offline** budget planner for salaried people (Android). All data stays on the phone, with no account and no internet needed. 10 languages, and any currency (the sign only, no conversion).
 
-App design by **Muhammad Shakeel** · WhatsApp 03184097608
+App design by **Muhammad Shakeel**
 
 ## Features
 - **Home dashboard**: remaining money this month, income / spent / saved, safe-to-spend per day until payday, plus a month switcher. Cards with nothing in them stay hidden
@@ -20,7 +20,8 @@ App design by **Muhammad Shakeel** · WhatsApp 03184097608
 - **Daily reminders** (9 AM) for bills, card payments, loan repayments and to-dos
 - **Backup & restore** (JSON file, can be saved to Google Drive) and **CSV export** for Excel
 - **App lock** with a PIN
-- **English and Urdu** (More → Language), with right-to-left screens in Urdu. New texts: write them in English and add the Urdu line to `Urdu.kt`
+- **10 languages** (More → Language), right-to-left in Urdu and Arabic. New texts: write them in English, add the Urdu line to `Urdu.kt` and a line `English<TAB>translation` to every file in `app/src/main/assets/lang/`. Plurals are written `one||many`; keep `{0}` and `Rs` as they are
+- **Currency** (More → Currency): `Cur.kt`. Amounts are never converted
 - **Company work**: companies you build websites for, projects under each with an amount and a status (Not Paid / Paid), totals at the end of every list; Paid projects count as income
 - **PDF reports**: pick from–to dates and one company or all, with status and totals, then send on WhatsApp in one tap
 - **In-app updates** from https://budget.learnfastacademy.site/ (see *Releasing an update*)

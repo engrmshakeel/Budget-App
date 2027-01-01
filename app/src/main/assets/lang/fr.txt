@@ -1,0 +1,515 @@
+Use the app in 10 languages: English, Urdu, Hindi, Arabic, Spanish, French, Portuguese, Indonesian, Turkish and Bengali (More → Language).	Utilisez l'application en 10 langues : anglais, ourdou, hindi, arabe, espagnol, français, portugais, indonésien, turc et bengali (Plus → Langue).
+Choose your own currency (More → Currency). Only the sign changes; your amounts stay the same.	Choisissez votre devise (Plus → Devise). Seul le symbole change ; vos montants restent les mêmes.
+Amounts can have cents, like 4.50, in currencies that use them.	Les montants peuvent avoir des centimes, comme 4.50, dans les devises qui en utilisent.
+New app icon.	Nouvelle icône de l'application.
+Choose your language	Choisissez votre langue
+You can change it later in More	Modifiable plus tard dans Plus
+Next	Suivant
+Choose your currency	Choisissez votre devise
+Amounts will show this sign	Les montants afficheront ce symbole
+Search country or currency	Rechercher un pays ou une devise
+Your monthly salary	Votre salaire mensuel
+Language	Langue
+Currency	Devise
+Only the sign changes. Your amounts stay the same.	Seul le symbole change. Vos montants restent les mêmes.
+{0} will show as {1}	{0} s'affichera {1}
+No currency found	Aucune devise trouvée
+Mobile wallet	Portefeuille mobile
+Hello!	Bonjour !
+Hello, {0}	Bonjour, {0}
+Coffee	Café
+Bus fare	Bus
+Fuel	Carburant
+Mobile top-up	Recharge
+Choose an icon	Choisissez une icône
+Another emoji	Autre emoji
+Payment method	Mode de paiement
+First payment	Premier paiement
+Next payment	Prochain paiement
+Monthly amount	Montant mensuel
+Target date	Date visée
+Relation	Relation
+Monthly installment	Mensualité
+Note	Note
+Mark paid	Marquer payée
+{0} day{1} left	{0} jour restant||{0} jours restants
+Only for this payment. The bill keeps its usual amount.	Pour ce paiement seulement. La facture garde son montant habituel.
+One-tap expense	Dépense en un geste
+Tap a button to save the expense. Hold it to change the amount.	Touchez un bouton pour enregistrer la dépense. Restez appuyé pour changer le montant.
+Spent today	Dépensé aujourd'hui
+New button	Nouveau bouton
+Edit button	Modifier le bouton
+Which button do you want to change?	Quel bouton voulez-vous modifier ?
+{0} · {1} added ✓	{0} · {1} ajouté ✓
+Undo	Annuler
+Only for this expense. The button keeps its own amount.	Pour cette dépense seulement. Le bouton garde son montant.
+e.g. Tea	ex. Thé
+Tea	Thé
+Meal	Repas
+Fare	Transport
+Petrol	Essence
+Mobile load	Recharge
+Backup	Sauvegarde
+Save a backup file of all your data to your phone.	Enregistrez sur votre téléphone une sauvegarde de toutes vos données.
+Last backup: {0}	Dernière sauvegarde : {0}
+Create backup file	Créer une sauvegarde
+Restore	Restaurer
+Load a backup file. This replaces all data currently in the app.	Charge un fichier de sauvegarde. Il remplace toutes les données actuelles de l'application.
+Restore from backup	Restaurer une sauvegarde
+Export to Excel	Exporter vers Excel
+All expenses as a CSV file that opens in Excel or Google Sheets.	Toutes les dépenses dans un fichier CSV qui s'ouvre dans Excel ou Google Sheets.
+Export expenses (CSV)	Exporter les dépenses (CSV)
+Backup & restore	Sauvegarde et restauration
+Backup saved	Sauvegarde enregistrée
+Expenses exported	Dépenses exportées
+This is not a Budget App backup file	Ce fichier n'est pas une sauvegarde de Budget App
+Restore backup?	Restaurer la sauvegarde ?
+This replaces all current data with the backup from {0}.	Toutes les données actuelles seront remplacées par la sauvegarde du {0}.
+Backup restored	Sauvegarde restaurée
+Restore failed: {0}	Échec de la restauration : {0}
+Cancel	Annuler
+Something went wrong: {0}	Un problème est survenu : {0}
+Water	Eau
+Change or remove PIN	Modifier ou supprimer le code PIN
+Set app PIN	Définir un code PIN
+The app will ask for this PIN when you open it. If you forget it, you'll need to clear the app's data, so keep a backup.	L'application demandera ce code à l'ouverture. Si vous l'oubliez, il faudra effacer les données de l'application : gardez une sauvegarde.
+New PIN (4-8 digits)	Nouveau code PIN (4 à 8 chiffres)
+Repeat PIN	Répétez le code PIN
+Remove PIN	Supprimer le code PIN
+PIN removed	Code PIN supprimé
+PIN must be 4 to 8 digits	Le code PIN doit avoir de 4 à 8 chiffres
+PINs don't match	Les codes PIN ne correspondent pas
+PIN set	Code PIN défini
+Credit card bill	Facture de carte de crédit
+Credit card spending	Dépenses par carte de crédit
+Credit card	Carte de crédit
+Card	Carte
+{0} balance	Solde de {0}
+{0} balance reduced	Solde de {0} réduit
+Which card did you pay?	Quelle carte avez-vous payée ?
+None	Aucune
+What's new in v{0}	Nouveautés de la version {0}
+OK	OK
+What's new	Nouveautés
+Groceries	Courses
+Rent	Loyer
+Electricity	Électricité
+Gas	Gaz
+WiFi / Internet	Wi-Fi / Internet
+Fuel / Transport	Carburant / Transport
+Mobile	Mobile
+Food & Dining	Repas et restaurants
+Health	Santé
+Education	Éducation
+Family support	Aide à la famille
+Shopping	Achats
+Other	Autre
+Emergency fund	Fonds d'urgence
+Not set	Non défini
+Clear	Effacer
+Type the description	Saisissez la description
+Save	Enregistrer
+Delete	Supprimer
+Delete this item?	Supprimer cet élément ?
+Please enter a valid amount	Saisissez un montant valide
+Please enter {0}	Saisissez {0}
+Yes	Oui
+No	Non
+Not Paid	Non payé
+Paid	Payé
+New website	Nouveau site web
+Website redesign	Refonte de site web
+Website migration	Migration de site web
+Website fix	Correction de site web
+Website maintenance	Maintenance de site web
+Total ({0} project{1})	Total ({0} projet)||Total ({0} projets)
+Company work this month	Travail pour entreprises ce mois-ci
+Open ›	Ouvrir ›
+Total	Total
++ Project	+ Projet
+Companies	Entreprises
++ Company	+ Entreprise
+Add the company you make websites for, then add its projects.	Ajoutez l'entreprise pour laquelle vous créez des sites, puis ses projets.
+Not Paid {0}	Non payé {0}
+All clear	Tout est payé
+{0} project{1} · {2}	{0} projet · {2}||{0} projets · {2}
+Projects in {0}	Projets de {0}
+No projects added for this month.	Aucun projet ajouté ce mois-ci.
+📄 PDF report	📄 Rapport PDF
+Company work	Travail pour entreprises
+Projects	Projets
+No projects yet.	Aucun projet pour l'instant.
+Edit	Modifier
+Website project	Projet web
+Mark as {0}	Marquer comme {0}
+Edit project	Modifier le projet
+Project	Projet
+New company	Nouvelle entreprise
+Edit company	Modifier l'entreprise
+Company name	Nom de l'entreprise
+the company name	le nom de l'entreprise
+Add a company first	Ajoutez d'abord une entreprise
+Add project	Ajouter un projet
+Company	Entreprise
+Website / project	Site web / projet
+e.g. abcstore.com	ex. abcstore.com
+Description	Description
+Amount (Rs)	Montant (Rs)
+Date	Date
+Status	Statut
+the website or project name	le nom du site ou du projet
+{0} added to income	{0} ajouté aux revenus
+All companies	Toutes les entreprises
+PDF report	Rapport PDF
+From	Du
+To	Au
+Create PDF	Créer le PDF
+'To' must be after 'From'	La date « Au » doit suivre la date « Du »
+Couldn't create PDF: {0}	Impossible de créer le PDF : {0}
+PDF ready	PDF prêt
+Send on WhatsApp	Envoyer sur WhatsApp
+Open	Ouvrir
+No PDF viewer found	Aucun lecteur PDF trouvé
+Share / Save	Partager / Enregistrer
+Share PDF	Partager le PDF
+WhatsApp isn't installed. Choose an app to share.	WhatsApp n'est pas installé. Choisissez une application pour partager.
+Home	Accueil
+Expenses	Dépenses
+Savings	Épargne
+Reports	Rapports
+More	Plus
+Enter your PIN	Saisissez votre code PIN
+Unlock	Déverrouiller
+Wrong PIN	Code PIN incorrect
+App design by Muhammad Shakeel	Conception de l'application : Muhammad Shakeel
+Bills, cards, loans and settings	Factures, cartes, prêts et réglages
+Recurring bills	Factures récurrentes
+Credit cards	Cartes de crédit
+Loans (per person)	Prêts (par personne)
+To-do list	Liste de tâches
+Next month expense plan	Plan de dépenses du mois prochain
+Company work & PDF reports	Travail pour entreprises et rapports PDF
+Categories & budgets	Catégories et budgets
+Salary & profile	Salaire et profil
+Backup, restore & export	Sauvegarde, restauration et export
+App lock (PIN)	Verrouillage (code PIN)
+Check for updates	Rechercher des mises à jour
+About Budget App	À propos de Budget App
+Budget App v{0}	Budget App v{0}
+Overdue	En retard
+Today	Aujourd'hui
+{0} day{1}	{0} jour||{0} jours
+Paid · next due {0}	Payée · prochaine échéance {0}
+Mark as not paid	Marquer comme non payée
+Edit bill	Modifier la facture
+Mark as paid (adds an expense)	Marquer comme payée (ajoute une dépense)
+Cash	Espèces
+{0} paid · expense added	{0} payée · dépense ajoutée
+Monthly bills	Factures mensuelles
+Total {0}	Total {0}
+Add Electric, Gas, Water, WiFi, rent, school fees or subscriptions. You'll get a reminder before each due date.	Ajoutez électricité, gaz, eau, Wi-Fi, loyer, frais scolaires ou abonnements. Vous recevrez un rappel avant chaque échéance.
+Quick add	Ajout rapide
++ Add	+ Ajouter
+Electric	Électricité
+WiFi	Wi-Fi
+Add {0} bill	Ajouter la facture : {0}
+Add bill	Ajouter une facture
+Bill name	Nom de la facture
+e.g. Electricity	ex. Électricité
+Usual amount (Rs)	Montant habituel (Rs)
+Due day of month (1-31)	Jour d'échéance (1-31)
+Due month	Mois d'échéance
+Pick the month you have to pay in. For example, December's bill due on 3 January: day 3, month January. After you mark it paid, it moves to the next month.	Choisissez le mois où vous devez payer. Par exemple, la facture de décembre due le 3 janvier : jour 3, mois janvier. Une fois payée, elle passe au mois suivant.
+Category	Catégorie
+a bill name	un nom de facture
+Due day must be 1 to 31	Le jour doit être entre 1 et 31
+Limit {0}	Plafond {0}
+Outstanding balance	Solde dû
+{0}% of limit used	{0}% du plafond utilisé
+Available {0}	Disponible {0}
+Payment due	Échéance
+Minimum due	Minimum dû
+Pay in full	Paiement total
+Record a payment to the card	Enregistrer un paiement sur la carte
+Add a card purchase	Ajouter un achat par carte
+Edit card	Modifier la carte
+Choose this card under "Paid with"	Choisissez cette carte dans « Payé avec »
+Add your credit card to track its outstanding balance, limit and payment due date. Spending on the card, and its current balance, also goes to Expenses.	Ajoutez votre carte de crédit pour suivre son solde, son plafond et son échéance. Les dépenses de la carte et son solde actuel vont aussi dans Dépenses.
++ Add credit card	+ Ajouter une carte de crédit
+Recent spending	Dépenses récentes
+No spending on this card yet. Everything you add here also goes to Expenses.	Aucune dépense sur cette carte. Tout ce que vous ajoutez ici va aussi dans Dépenses.
+Payments made	Paiements effectués
++ Pay bill	+ Payer la carte
+No bill payments yet.	Aucun paiement pour l'instant.
+Payment	Paiement
+Add credit card	Ajouter une carte de crédit
+Card name	Nom de la carte
+e.g. My Visa	ex. Ma Visa
+Last 4 digits (optional)	4 derniers chiffres (facultatif)
+Credit limit (Rs)	Plafond de crédit (Rs)
+Payment due day of month	Jour de paiement du mois
+Minimum payment %	Paiement minimum %
+Current outstanding balance (Rs)	Solde dû actuel (Rs)
+This balance is added to Expenses as Credit card spending.	Ce solde est ajouté aux Dépenses comme dépense par carte de crédit.
+a card name	un nom de carte
+Pay {0}	Payer {0}
+Edit payment	Modifier le paiement
+Amount paid (Rs)	Montant payé (Rs)
+Note (optional)	Note (facultatif)
+Also count this payment as an expense	Compter aussi ce paiement comme une dépense
+Your card spending is already in Expenses, so leave this off to avoid counting it twice.	Les dépenses de la carte sont déjà dans Dépenses ; laissez décoché pour ne pas les compter deux fois.
+{0} bill	Facture {0}
+Bank	Banque
+{0} of {1} paid	{0} sur {1} payés
+{0} of {1} received	{0} sur {1} reçus
+ · fully paid ✓	 · entièrement payé ✓
+ · fully received ✓	 · entièrement reçu ✓
+ · next {0} on {1}	 · prochain {0} le {1}
+ · next on {0}	 · prochain le {0}
+ · {0}/month	 · {0}/mois
+Record a repayment	Enregistrer un remboursement
+Add payment to to-do list	Ajouter le paiement aux tâches
+See repayments	Voir les remboursements
+Edit loan	Modifier le prêt
+Record money received	Enregistrer l'argent reçu
+Add to to-do list	Ajouter aux tâches
+See money received	Voir l'argent reçu
+Repay {0} to {1}	Rembourser {0} à {1}
+Collect {0} from {1}	Récupérer {0} auprès de {1}
+This loan is fully paid	Ce prêt est entièrement remboursé
+This loan is fully received	Ce prêt est entièrement récupéré
+To-do	Tâche
+Due date	Échéance
+Add	Ajouter
+a title	un titre
+Added to {0} to-do list	Ajouté aux tâches de {0}
+No repayments yet	Aucun remboursement pour l'instant
+Nothing received yet	Rien reçu pour l'instant
+Repayments to {0}	Remboursements à {0}
+Received from {0}	Reçu de {0}
+Close	Fermer
++ Money I borrowed	+ Argent que j'ai emprunté
++ Money someone borrowed from me	+ Argent que j'ai prêté
+You owe	Vous devez
+Add money you borrowed from a friend, relative, or a salary advance from your office, and track repayments per person.	Ajoutez l'argent emprunté à un ami ou un proche, ou une avance sur salaire, et suivez les remboursements par personne.
+Repayments are counted as money going out in the month you pay them.	Les remboursements comptent comme argent sorti le mois où vous les payez.
+Others owe you	On vous doit
+Add money someone borrowed from you, and track what they pay back.	Ajoutez l'argent que vous avez prêté et suivez ce qui vous est rendu.
+This is a record only. It doesn't change your income, expenses or remaining money.	C'est un simple suivi. Il ne change ni vos revenus, ni vos dépenses, ni l'argent restant.
+Loans	Prêts
+Add loan	Ajouter un prêt
+I borrowed money	J'ai emprunté de l'argent
+Someone borrowed from me	J'ai prêté de l'argent
+Money you borrowed	Argent que vous avez emprunté
+Money someone borrowed from you	Argent que vous avez prêté
+Person / lender	Personne / prêteur
+Who borrowed from you?	À qui avez-vous prêté ?
+e.g. Imran	ex. Karim
+Relation (optional)	Relation (facultatif)
+friend, brother, office…	ami, frère, bureau…
+friend, brother, colleague…	ami, frère, collègue…
+Total amount borrowed (Rs)	Montant total emprunté (Rs)
+Total amount you gave (Rs)	Montant total prêté (Rs)
+Monthly installment (Rs, optional)	Mensualité (Rs, facultatif)
+Next payment date (optional)	Date du prochain paiement (facultatif)
+Date they will pay you (optional)	Date à laquelle on vous paiera (facultatif)
+Add the next payment to my to-do list	Ajouter le prochain paiement à mes tâches
+Add collecting this to my to-do list	Ajouter cette récupération à mes tâches
+the person's name	le nom de la personne
+Repay {0}	Remboursement à {0}
+Edit repayment	Modifier le remboursement
+Edit money received	Modifier l'argent reçu
+{0} of {1} done	{0} sur {1} faites
+Nothing yet. Add things like "Pay electricity bill" or "Return money to Imran".	Rien pour l'instant. Ajoutez par exemple « Payer l'électricité » ou « Rendre l'argent à Karim ».
+{0} unfinished from last month	{0} non terminées du mois dernier
+Move here	Déplacer ici
+Add to-do	Ajouter une tâche
+Edit to-do	Modifier la tâche
+What needs doing?	Que faut-il faire ?
+e.g. Pay electricity bill	ex. Payer l'électricité
+Due date (optional)	Échéance (facultatif)
+Monthly budgets	Budgets mensuels
+Tap a category to set its monthly limit. You'll be warned at 80% and when you go over.	Touchez une catégorie pour fixer sa limite mensuelle. Vous serez averti à 80% et en cas de dépassement.
+No limit	Sans limite
+New category	Nouvelle catégorie
+Edit category	Modifier la catégorie
+Name	Nom
+Emoji icon	Icône emoji
+Monthly budget (Rs, 0 = no limit)	Budget mensuel (Rs, 0 = sans limite)
+a name	un nom
+Your name	Votre nom
+Monthly salary (take-home, Rs)	Salaire mensuel (net, Rs)
+Salary day of month (1-28)	Jour de paie du mois (1-28)
+Monthly savings target (Rs, optional)	Objectif d'épargne mensuel (Rs, facultatif)
+Start	Commencer
+Salary day must be 1 to 28	Le jour de paie doit être entre 1 et 28
+Version {0}	Version {0}
+A simple, private budget planner for salaried people. All your data stays on this phone. No account, no internet needed.	Un planificateur de budget simple et privé pour les salariés. Toutes vos données restent sur ce téléphone. Ni compte, ni internet.
+Credits	Crédits
+Chat on WhatsApp	Discuter sur WhatsApp
+WhatsApp isn't installed	WhatsApp n'est pas installé
+About	À propos
+Plan for {0}	Plan de {0}
+Edit ›	Modifier ›
+Plan next month's expenses before your salary arrives: bills, groceries, fees, and anything else.	Planifiez les dépenses du mois prochain avant votre salaire : factures, courses, frais et le reste.
+Income	Revenus
+Planned	Prévu
+Left over	Reste
+ (this month)	 (ce mois-ci)
+ (next month)	 (mois prochain)
+Expected income	Revenus attendus
+Planned expenses	Dépenses prévues
+Savings target	Objectif d'épargne
+Short by	Il manque
+Your plan is more than your income. Reduce some items or the savings target.	Votre plan dépasse vos revenus. Réduisez une dépense ou l'objectif d'épargne.
+Income = your monthly salary. Extra income added for this month is included automatically.	Revenus = votre salaire mensuel. Les revenus supplémentaires de ce mois sont inclus automatiquement.
+Quick fill	Remplissage rapide
+Add my bills	Ajouter mes factures
+Copy last plan	Copier le dernier plan
+Use {0} spending	Reprendre les dépenses de {0}
+Planned items	Dépenses du plan
+No items yet. Use Quick fill or tap + Add.	Rien pour l'instant. Utilisez Remplissage rapide ou touchez + Ajouter.
+spent {0} / {1}	dépensé {0} / {1}
+Turn plan into budgets	Transformer le plan en budgets
+Set each category's monthly budget to its planned total, so you get warnings at 80% and when you go over.	Fixe le budget mensuel de chaque catégorie selon le plan, pour être averti à 80% et en cas de dépassement.
+Use this plan as my budgets	Utiliser ce plan comme budgets
+Expense plan	Plan de dépenses
+Add to {0} plan	Ajouter au plan de {0}
+Edit planned item	Modifier la dépense prévue
+What for?	Pour quoi ?
+e.g. Monthly groceries	ex. Courses du mois
+what it's for	à quoi cela sert
+No new bills to add (add them in More → Recurring bills)	Aucune nouvelle facture à ajouter (ajoutez-les dans Plus → Factures récurrentes)
+Added {0} item{1}	{0} élément ajouté||{0} éléments ajoutés
+No plan for {0}	Aucun plan pour {0}
+Copied {0} item{1}	{0} élément copié||{0} éléments copiés
+No spending recorded in {0}	Aucune dépense enregistrée en {0}
+Added {0} categor{1} (rounded up to the nearest {2})	{0} catégorie ajoutée (arrondi supérieur à {2})||{0} catégories ajoutées (arrondi supérieur à {2})
+Set category budgets from the {0} plan? Categories that aren't in the plan keep their current budget.	Fixer les budgets d'après le plan de {0} ? Les catégories absentes du plan gardent leur budget actuel.
+Budgets updated for {0} categor{1}	Budget mis à jour pour {0} catégorie||Budgets mis à jour pour {0} catégories
+today	aujourd'hui
+in {0} day{1}	dans {0} jour||dans {0} jours
+{0} {1} due {2}	{0} : {1} à payer {2}
+{0} payment {1} due {2}	Paiement {0} : {1} à payer {2}
+Repay {0} {1} {2}	Rembourser {0} : {1} {2}
+Repay {0} {1}	Rembourser {0} {1}
+{0} is due to pay you back {1} {2}	{0} doit vous rendre {1} {2}
+To-do: {0}	Tâche : {0}
+{0} reminders today	{0} rappels aujourd'hui
+Bill & payment reminders	Rappels de factures et paiements
+Income {0}	Revenus {0}
+Payday in {0} day{1} ({2})	Paie dans {0} jour ({2})||Paie dans {0} jours ({2})
+Remaining this month	Restant ce mois-ci
+after expenses, loan payments and savings	après dépenses, prêts et épargne
+Spent	Dépensé
+Saved	Épargné
+{0}% of income used	{0}% des revenus utilisés
+Day {0} of {1}	Jour {0} sur {1}
+{0} / day	{0} / jour
+Safe to spend each day until payday	À dépenser par jour jusqu'à la paie
+Reports ›	Rapports ›
+Recent expenses	Dépenses récentes
+See all ›	Tout voir ›
+Expense	Dépense
+Loan	Prêt
+Bill	Facture
+Uncategorised	Sans catégorie
+To-do this month	À faire ce mois-ci
+Nothing planned. Add reminders like bills to pay or money to return.	Rien de prévu. Ajoutez des rappels : factures à payer, argent à rendre.
+See all {0} ›	Voir les {0} ›
+Details ›	Détails ›
+Loans to pay	Prêts à rembourser
+Loans to receive	Prêts à récupérer
+All ›	Tous ›
+Total you owe	Total que vous devez
+Total others owe you	Total qu'on vous doit
+Spending by category	Dépenses par catégorie
+No spending recorded this month.	Aucune dépense ce mois-ci.
+Others	Autres
+Budgets	Budgets
+Over budget	Dépassé
+{0}% used	{0}% utilisé
+Upcoming bills	Factures à venir
+Spent in {0}	Dépensé en {0}
+Income in {0}	Revenus en {0}
+All	Tout
+No expenses for this month yet. Tap + to add one.	Aucune dépense ce mois-ci. Touchez + pour en ajouter une.
+Monthly salary	Salaire mensuel
+Counted every month · payday on day {0}	Compté chaque mois · paie le {0}
+Company projects	Projets d'entreprises
+Every company project you add is counted here as income, in the month of its date.	Chaque projet ajouté compte ici comme revenu, le mois de sa date.
+{0} project{1} in {2}	{0} projet en {2}||{0} projets en {2}
+Other income	Autres revenus
+Bonus, freelance, profit or gifts go here.	Primes, freelance, bénéfices ou cadeaux vont ici.
+Bank / Debit card	Banque / Carte de débit
+Add expense	Ajouter une dépense
+Edit expense	Modifier la dépense
+Paid with	Payé avec
+e.g. Supermarket	ex. Supermarché
+Amount can't be zero	Le montant ne peut pas être zéro
+⚠️ {0} is over budget ({1} of {2})	⚠️ {0} dépasse le budget ({1} sur {2})
+{0}: {1}% of budget used	{0} : {1}% du budget utilisé
+Add income	Ajouter un revenu
+Edit income	Modifier le revenu
+Source	Source
+Bonus, freelance, profit…	Prime, freelance, bénéfice…
+Your money set aside	L'argent que vous mettez de côté
+Total savings	Épargne totale
+{0} this month	{0} ce mois-ci
+ · target {0}	 · objectif {0}
+This month's target	Objectif de ce mois
+{0} of {1}	{0} sur {1}
+Set how much you want to save every month.	Fixez combien vous voulez épargner chaque mois.
++ Add to savings	+ Ajouter à l'épargne
+− Withdraw	− Retirer
+Savings goals	Objectifs d'épargne
++ New goal	+ Nouvel objectif
+ · by {0}	 · d'ici {0}
+ · no fixed target	 · sans objectif fixe
+Save {0}/month to reach it	Épargnez {0}/mois pour y arriver
+Create goals like Emergency fund, Bike or Travel.	Créez des objectifs : fonds d'urgence, moto ou voyage.
+Saved per month	Épargne par mois
+Recent activity	Activité récente
+No savings yet.	Aucune épargne pour l'instant.
+Added to {0}	Ajouté à {0}
+Withdrawn from {0}	Retiré de {0}
+savings	épargne
+Monthly savings target	Objectif d'épargne mensuel
+Amount to save each month (Rs)	Montant à épargner chaque mois (Rs)
+Add money	Ajouter de l'argent
+Withdraw	Retirer
+Edit goal	Modifier l'objectif
+Create a savings goal first	Créez d'abord un objectif d'épargne
+Edit entry	Modifier l'entrée
+Add to savings	Ajouter à l'épargne
+Withdraw from savings	Retirer de l'épargne
+Goal	Objectif
+New savings goal	Nouvel objectif d'épargne
+Goal name	Nom de l'objectif
+e.g. New bike	ex. Nouvelle moto
+Target amount (Rs, optional)	Montant visé (Rs, facultatif)
+Amount you'll add each month (Rs, optional)	Montant ajouté chaque mois (Rs, facultatif)
+Example: a laptop for 150,000 at 10,000 a month takes 15 months.	Exemple : un ordinateur à 150,000 avec 10,000 par mois prend 15 mois.
+{0}/month · {1} month{2} left ({3})	{0}/mois · {1} mois restant ({3})||{0}/mois · {1} mois restants ({3})
+Target date (optional)	Date visée (facultatif)
+a goal name	un nom d'objectif
+Where your money goes	Où va votre argent
+Net for {0}	Net de {0}
+Income {0} · Spent {1}	Revenus {0} · Dépensé {1}
+Category details	Détail par catégorie
+No data for this month.	Aucune donnée pour ce mois.
+{0}% of spending	{0}% des dépenses
+{0} vs last month	{0} par rapport au mois dernier
+new this month	nouveau ce mois-ci
+Last 6 months	6 derniers mois
+Spent {0}	Dépensé {0}
+Saved {0}	Épargné {0}
+Export	Exporter
+Save all your expenses as a CSV file you can open in Excel or Google Sheets.	Enregistrez toutes vos dépenses dans un fichier CSV à ouvrir dans Excel ou Google Sheets.
+Export expenses to Excel (CSV)	Exporter les dépenses vers Excel (CSV)
+Yesterday	Hier
+Later	Plus tard
++ Add spending	+ Ajouter un achat
+Email	E-mail
+Contact us from More → About: chat on WhatsApp or send an email.	Contact dans Plus → À propos : discussion WhatsApp ou e-mail.
+Fixed: the keyboard no longer closes by itself during the first setup.	Corrigé : le clavier ne se ferme plus tout seul pendant la première configuration.

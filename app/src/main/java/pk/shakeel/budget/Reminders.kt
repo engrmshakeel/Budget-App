@@ -48,14 +48,14 @@ object Reminders {
         }
         for (l in db.loans()) {
             val nd = Ui.parse(l.s("next_date")) ?: continue
-            if (l.d("total") - l.d("paid") <= 0.5) continue
+            if (l.d("total") - l.d("paid") <= Cur.tiny) continue
             val days = ChronoUnit.DAYS.between(today, nd)
             if (days in 0..2) lines.add(if (l.d("installment") > 0) tr("Repay {0} {1} {2}", l.s("person"), Ui.money(l.d("installment")), inDays(days)) else tr("Repay {0} {1}", l.s("person"), inDays(days)))
         }
         for (l in db.loans(LoanSide.LENT)) {
             val nd = Ui.parse(l.s("next_date")) ?: continue
             val left = l.d("total") - l.d("paid")
-            if (left <= 0.5) continue
+            if (left <= Cur.tiny) continue
             val days = ChronoUnit.DAYS.between(today, nd)
             val amt = if (l.d("installment") > 0) Math.min(l.d("installment"), left) else left
             if (days in 0..2) lines.add(tr("{0} is due to pay you back {1} {2}", l.s("person"), Ui.money(amt), inDays(days)))
